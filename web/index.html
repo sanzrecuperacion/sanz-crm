@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SANZ Recuperación · Terapias y recuperación a domicilio en Valencia y Castellón</title>
+<meta name="description" content="Osteopatía, terapia manual, acupuntura, recuperación muscular y neuromodulación en tu casa. Terapeutas titulados y cuatro generaciones de oficio. Urgencias 24 h en Valencia y Castellón.">
+<meta name="theme-color" content="#0f1730">
+<!-- EDITAR: cuando tengas dominio, añade <link rel="canonical" href="https://TU-DOMINIO/"> -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="SANZ Recuperación · El cuidado llama a tu puerta">
+<meta property="og:description" content="Terapias y recuperación a domicilio en Valencia y Castellón. Urgencias 24 h.">
+<!-- EDITAR: <meta property="og:image" content="https://TU-DOMINIO/og.jpg"> (1200×630, foto real de la familia o de una sesión) -->
+<link rel="icon" href="../icons/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- En WordPress: aloja estas fuentes en tu propio servidor (RGPD + velocidad). -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.className+=' js';</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"MedicalBusiness",
+  "name":"SANZ Recuperación",
+  "description":"Terapias y recuperación a domicilio: osteopatía, terapia manual, acupuntura, recuperación muscular, masaje deportivo y neuromodulación.",
+  "telephone":"+34650000671",
+  "email":"sanz.recuperacion@gmail.com",
+  "areaServed":[{"@type":"City","name":"Valencia"},{"@type":"City","name":"Castellón de la Plana"}],
+  "openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"},
+  "slogan":"El cuidado llama a tu puerta."
+}
+</script>
+<style>
+  :root{
+    --ink:#0f1730; --ink2:#142139; --ink3:#1d2c47;
+    --gold:#c2a36b; --gold2:#dcc391; --golddk:#8a6d36; --goldsoft:rgba(194,163,107,.14);
+    --bone:#f4eee3; --bone2:#ebe3d4; --paper:#fbf8f2;
+    --soft:#a3aec3; --char:#5b6680;
+    --line:rgba(194,163,107,.22); --lineink:rgba(15,23,48,.12);
+    --display:'Fraunces',Georgia,serif; --body:'Manrope',system-ui,-apple-system,sans-serif;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{background:var(--ink);color:var(--bone);font-family:var(--body);font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img,svg{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  .eyebrow{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;letter-spacing:-.015em}
+  em{font-style:italic}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ---------- Botones ---------- */
+  .btn{font-family:var(--body);font-weight:600;font-size:.84rem;letter-spacing:.03em;padding:14px 26px;border-radius:100px;border:1px solid var(--gold);color:var(--ink);background:var(--gold);transition:background .3s,color .3s,border-color .3s,transform .3s var(--ease);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;line-height:1}
+  .btn:hover{background:var(--gold2);border-color:var(--gold2);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--bone);border-color:rgba(244,238,227,.32)}
+  .btn.ghost:hover{border-color:var(--gold);color:var(--gold2);background:var(--goldsoft)}
+  .btn svg{width:16px;height:16px;flex:none}
+  .btn.sm{padding:11px 20px;font-size:.78rem}
+
+  /* ---------- Header ---------- */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;padding:22px 0;transition:padding .4s,background .4s,border-color .4s;border-bottom:1px solid transparent}
+  header.scrolled{background:rgba(13,20,42,.82);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);padding:12px 0;border-bottom-color:var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{display:inline-flex;flex-direction:column;align-items:center;font-family:var(--display);letter-spacing:.42em;color:var(--bone);line-height:1}
+  .brand .bz{font-size:1.4rem;margin-right:-.42em}
+  .brand small{font-family:var(--body);font-size:.52rem;letter-spacing:.34em;margin-right:-.34em;color:var(--gold);font-weight:600;margin-top:5px}
+  .menu{display:flex;gap:34px;font-size:.84rem;color:var(--soft)}
+  .menu a{position:relative;transition:color .25s}
+  .menu a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .3s var(--ease)}
+  .menu a:hover{color:var(--bone)}.menu a:hover::after{transform:scaleX(1)}
+  .nav-cta{display:flex;align-items:center;gap:18px}
+  .nav-tel{font-size:.82rem;color:var(--soft);transition:color .25s}
+  .nav-tel:hover{color:var(--gold)}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:100px;color:var(--bone);width:44px;height:44px;cursor:pointer;align-items:center;justify-content:center}
+  .menu-btn span{display:block;width:16px;height:1px;background:currentColor;position:relative;transition:.3s}
+  .menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:16px;height:1px;background:currentColor;transition:.3s}
+  .menu-btn span::before{top:-5px}.menu-btn span::after{top:5px}
+  .menu-open .menu-btn span{background:transparent}
+  .menu-open .menu-btn span::before{top:0;transform:rotate(45deg)}
+  .menu-open .menu-btn span::after{top:0;transform:rotate(-45deg)}
+  .mnav{position:fixed;inset:0;z-index:45;background:rgba(10,16,34,.97);display:flex;flex-direction:column;justify-content:center;padding:100px 32px 40px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+  .menu-open .mnav{opacity:1;visibility:visible}
+  .mnav a{font-family:var(--display);font-size:2.2rem;color:var(--bone);padding:10px 0;border-bottom:1px solid var(--line)}
+  .mnav .btn{margin-top:32px;font-family:var(--body);font-size:.9rem;border-bottom:none}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:var(--ink);padding:120px 0 110px}
+  .hero-media{position:absolute;inset:0}
+  .hero-fx{position:absolute;inset:-6%;z-index:0;background:
+    radial-gradient(42% 52% at 22% 28%,rgba(46,78,140,.55),transparent 62%),
+    radial-gradient(46% 56% at 80% 24%,rgba(28,52,104,.5),transparent 62%),
+    radial-gradient(52% 62% at 60% 82%,rgba(64,96,158,.42),transparent 62%),
+    linear-gradient(180deg,#11192f,#0b1226);
+    animation:drift 22s ease-in-out infinite alternate}
+  @keyframes drift{0%{transform:scale(1) translate(0,0)}50%{transform:scale(1.08) translate(-2%,-1.2%)}100%{transform:scale(1.04) translate(2%,1.2%)}}
+  .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity .8s linear}
+  .hero-tint{position:absolute;inset:0;z-index:2;background:radial-gradient(120% 92% at 50% 30%,rgba(18,30,56,.55),rgba(8,14,30,.94))}
+  .hero-content{position:relative;z-index:3}
+  .hero-mark{display:inline-flex;flex-direction:column;align-items:center;margin-bottom:34px}
+  .hero-mark svg{width:clamp(78px,10vw,104px);height:auto;filter:drop-shadow(0 0 30px rgba(194,163,107,.28))}
+  .hero-mark .wm{margin-top:18px;font-family:var(--display);font-size:1.35rem;letter-spacing:.5em;margin-right:-.5em;color:var(--bone);line-height:1}
+  .hero-mark .wm2{margin-top:7px;font-size:.56rem;letter-spacing:.42em;margin-right:-.42em;color:var(--gold);font-weight:600}
+  .hero .eyebrow{display:block;margin-bottom:22px}
+  .hero h1{font-weight:300;font-size:clamp(2.5rem,6.4vw,5rem);color:var(--bone);max-width:14ch;margin:0 auto}
+  .hero h1 em{color:var(--gold2);font-weight:300}
+  .hero-lead{max-width:52ch;margin:24px auto 36px;color:var(--soft);font-size:clamp(1rem,1.4vw,1.1rem)}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  .note{display:inline-flex;align-items:center;gap:10px;font-size:.84rem;color:var(--soft);margin-top:30px}
+  .note a{color:var(--gold2);border-bottom:1px solid var(--line)}
+  .pulse{width:7px;height:7px;border-radius:50%;background:#7fd49a;box-shadow:0 0 0 0 rgba(127,212,154,.6);animation:pulse 2.2s infinite;flex:none}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(127,212,154,.55)}70%{box-shadow:0 0 0 9px rgba(127,212,154,0)}100%{box-shadow:0 0 0 0 rgba(127,212,154,0)}}
+  .js .fade-seq>*{opacity:0;animation:rise 1s var(--ease) forwards}
+  .fade-seq>*:nth-child(1){animation-delay:.1s}.fade-seq>*:nth-child(2){animation-delay:.22s}
+  .fade-seq>*:nth-child(3){animation-delay:.34s}.fade-seq>*:nth-child(4){animation-delay:.46s}
+  .fade-seq>*:nth-child(5){animation-delay:.58s}.fade-seq>*:nth-child(6){animation-delay:.7s}
+  @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  .scrollcue{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:3;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:10px}
+  .scrollcue .ln{width:1px;height:42px;background:linear-gradient(var(--gold),transparent);animation:drop 2.4s infinite}
+  @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* ---------- Franja de confianza ---------- */
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink2)}
+  .strip ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}
+  .strip li{padding:28px 20px;text-align:center;font-size:.8rem;color:var(--soft);border-right:1px solid var(--line)}
+  .strip li:last-child{border-right:none}
+  .strip b{display:block;font-family:var(--display);color:var(--gold2);font-weight:400;font-size:1.3rem;margin-bottom:2px}
+
+  /* ---------- Secciones ---------- */
+  .js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .js .reveal.in{opacity:1;transform:none}
+  section{padding:128px 0}
+  .sec-head{max-width:62ch}
+  .sec-head h2{font-size:clamp(2.1rem,4.6vw,3.3rem);margin:18px 0 20px}
+  .sec-head p{color:var(--soft);font-size:1.06rem;max-width:56ch}
+  .center{text-align:center;margin-left:auto;margin-right:auto}
+  .center p{margin-left:auto;margin-right:auto}
+
+  .light{background:var(--bone);color:var(--ink)}
+  .light .eyebrow{color:var(--golddk)}
+  .light .sec-head p{color:var(--char)}
+
+  /* Tratamientos */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:64px;background:var(--lineink);border:1px solid var(--lineink);border-radius:6px;overflow:hidden}
+  .card{background:var(--bone);padding:44px 36px 40px;transition:background .4s;display:flex;flex-direction:column}
+  .card:hover{background:var(--paper)}
+  .card .num{font-family:var(--display);font-size:.88rem;color:var(--golddk);letter-spacing:.1em}
+  .card h3{font-size:1.5rem;margin:18px 0 12px}
+  .card p{color:var(--char);font-size:.95rem}
+  .card .for{margin-top:auto;padding-top:22px;font-size:.78rem;color:var(--ink);opacity:.75;letter-spacing:.01em}
+  .card .for::before{content:"Ideal para · ";color:var(--golddk);font-weight:600}
+
+  .feature{margin-top:56px;display:grid;grid-template-columns:auto 1fr auto;gap:34px;align-items:center;background:var(--ink);border-radius:8px;padding:44px 48px;color:var(--bone)}
+  .feature .feature-icon{width:48px;height:48px;color:var(--gold)}
+  .feature .eyebrow{color:var(--gold)}
+  .feature h3{font-size:1.8rem;margin:12px 0 10px}
+  .feature p{color:var(--soft);font-size:1rem;max-width:60ch}
+
+  .techs-head{text-align:center;margin-top:88px}
+  .techs-head h3{font-size:clamp(1.5rem,2.6vw,1.9rem);margin-top:14px}
+  .techs{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;list-style:none}
+  .techs li{border:1px solid rgba(15,23,48,.16);padding:10px 18px;border-radius:100px;font-size:.84rem;transition:.3s}
+  .techs li:hover{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+  .more-line{text-align:center;margin-top:34px;color:var(--char);font-size:1.02rem}
+  .more-line a{color:var(--ink);border-bottom:1px solid var(--golddk);font-weight:500}
+
+  /* Cómo funciona */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:72px;counter-reset:s}
+  .step{border-top:1px solid var(--line);padding-top:28px}
+  .step .si{font-family:var(--display);font-size:2.8rem;color:var(--gold);line-height:1;font-weight:300}
+  .step h3{font-size:1.4rem;margin:18px 0 10px}
+  .step p{color:var(--soft);font-size:.96rem}
+  .assure{margin-top:80px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .assure div{background:var(--ink);padding:28px 30px;display:flex;gap:16px;align-items:flex-start}
+  .assure svg{width:22px;height:22px;color:var(--gold);flex:none;margin-top:2px}
+  .assure b{display:block;font-weight:600;font-size:.95rem;color:var(--bone);margin-bottom:4px}
+  .assure span{font-size:.88rem;color:var(--soft)}
+
+  /* Familia */
+  .heritage{background:linear-gradient(180deg,var(--ink) 0%,var(--ink2) 100%)}
+  .heritage .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:80px;align-items:center}
+  .heritage h2{font-size:clamp(2.1rem,4.2vw,3.1rem);margin:18px 0 26px}
+  .heritage p{color:var(--soft);margin-bottom:18px;max-width:54ch}
+  .heritage blockquote{font-family:var(--display);font-style:italic;font-weight:300;font-size:1.35rem;color:var(--bone);border-left:1px solid var(--gold);padding-left:22px;margin:30px 0}
+  .gens{display:flex;margin-top:36px;border-top:1px solid var(--line);padding-top:26px}
+  .gen{flex:1;text-align:center;border-right:1px solid var(--line)}
+  .gen:last-child{border:none}
+  .gen b{font-family:var(--display);font-weight:300;display:block;font-size:1.8rem;color:var(--gold)}
+  .gen span{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+  .portrait{position:relative;aspect-ratio:4/5;border-radius:6px;background:linear-gradient(135deg,#1e2d4c,#121b30);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--soft);font-size:.8rem;letter-spacing:.1em;text-align:center;padding:24px;overflow:hidden}
+  .portrait::after{content:"";position:absolute;inset:14px;border:1px solid var(--line);border-radius:3px;pointer-events:none}
+
+  /* El Círculo */
+  .circle{background:radial-gradient(120% 100% at 50% 0%,#17264a 0%,#0a1228 72%);text-align:center;position:relative;overflow:hidden}
+  .circle .ringc{position:absolute;width:720px;height:720px;border:1px solid rgba(194,163,107,.12);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+  .circle .ringc.b{width:460px;height:460px;border-color:rgba(194,163,107,.2)}
+  .circle .inner{position:relative;max-width:60ch;margin:0 auto}
+  .lock{width:30px;height:30px;margin:0 auto 26px;opacity:.85}
+  .circle h2{font-size:clamp(2.1rem,4.6vw,3.3rem);margin:18px 0 24px}
+  .circle h2 em{color:var(--gold)}
+  .circle p{color:var(--soft);font-size:1.06rem;max-width:48ch;margin:0 auto 14px}
+  .circle .seal{margin:30px 0 30px;font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:12px;border:1px solid var(--line);padding:12px 24px;border-radius:100px}
+  .circle-actions{display:flex;flex-direction:column;align-items:center;gap:18px}
+  .linkbtn{background:none;border:none;color:var(--soft);font-family:var(--body);font-size:.84rem;cursor:pointer;border-bottom:1px solid var(--line);padding-bottom:2px}
+  .linkbtn:hover{color:var(--gold2)}
+  .cv-login{margin:8px auto 0;display:none;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:300px}
+  .cv-login.open{display:flex;animation:rise .6s var(--ease)}
+  .cv-login input{width:100%;background:rgba(15,23,48,.55);border:1px solid var(--line);border-radius:8px;padding:13px 16px;color:var(--bone);font-family:var(--body);font-size:.92rem;text-align:center}
+  .cv-login input:focus{outline:none;border-color:var(--gold);background:rgba(15,23,48,.85)}
+  .cv-login input::placeholder{color:#6d7891}
+  .cv-login .btn{width:100%}
+  .cv-err{min-height:1.1em;font-size:.8rem;color:#e09a9a}
+
+  /* Testimonios */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:64px}
+  .quote{padding:38px 34px;border:1px solid var(--lineink);background:var(--paper);border-radius:6px;display:flex;flex-direction:column}
+  .quote .stars{color:var(--golddk);letter-spacing:.2em;font-size:.82rem}
+  .quote p{font-family:var(--display);font-size:1.22rem;line-height:1.42;margin:18px 0 24px;color:var(--ink)}
+  .quote .who{margin-top:auto;font-size:.82rem;color:var(--char);padding-top:18px;border-top:1px solid var(--lineink)}
+
+  /* FAQ */
+  .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:start}
+  .faq-list{border-top:1px solid var(--line)}
+  .faq-list details{border-bottom:1px solid var(--line)}
+  .faq-list summary{list-style:none;cursor:pointer;padding:24px 40px 24px 0;font-family:var(--display);font-size:1.22rem;position:relative;color:var(--bone)}
+  .faq-list summary::-webkit-details-marker{display:none}
+  .faq-list summary::after{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;border-right:1px solid var(--gold);border-bottom:1px solid var(--gold);transform:translateY(-70%) rotate(45deg);transition:transform .3s var(--ease)}
+  .faq-list details[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+  .faq-list details p{color:var(--soft);padding:0 40px 26px 0;max-width:62ch}
+
+  /* Contacto */
+  .final{background:var(--ink2)}
+  .final-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+  .final h2{font-size:clamp(2.1rem,4.4vw,3.3rem);max-width:15ch;margin:18px 0 22px}
+  .final p{color:var(--soft);max-width:44ch;margin-bottom:30px}
+  .contact-list{list-style:none;display:grid;gap:14px;margin-top:8px}
+  .contact-list a{display:flex;align-items:center;gap:14px;color:var(--bone);font-size:.98rem}
+  .contact-list a:hover{color:var(--gold2)}
+  .contact-list .ic{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);flex:none}
+  .contact-list .ic svg{width:17px;height:17px}
+  .contact-list small{display:block;color:var(--soft);font-size:.76rem}
+
+  .form{background:var(--ink3);border:1px solid var(--line);border-radius:10px;padding:40px 36px;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+  .form h3{font-size:1.55rem;margin-bottom:6px}
+  .form .sub{color:var(--soft);font-size:.9rem;margin-bottom:26px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;font-weight:600}
+  .field input,.field textarea,.field select{width:100%;background:rgba(15,23,48,.55);border:1px solid var(--line);border-radius:8px;padding:13px 15px;color:var(--bone);font-family:var(--body);font-size:1rem;transition:border-color .25s,background .25s}
+  .field select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 15px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+  .field select option{background:var(--ink3)}
+  .field input::placeholder,.field textarea::placeholder{color:#6d7891}
+  .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold);outline:none;background:rgba(15,23,48,.8)}
+  .field textarea{min-height:116px;resize:vertical}
+  .form .btn{width:100%;margin-top:6px;padding:16px}
+  .form .legal{font-size:.74rem;color:var(--soft);margin-top:16px;text-align:center;opacity:.8}
+  .form .legal a{border-bottom:1px solid var(--line)}
+
+  /* Footer */
+  footer{background:var(--ink);border-top:1px solid var(--line);padding:72px 0 40px}
+  .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+  .foot small{color:var(--soft);display:block;margin-top:18px;line-height:1.8;font-size:.84rem}
+  .foot .col h4{font-family:var(--body);font-weight:600;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+  .foot .col a{display:block;color:var(--soft);font-size:.88rem;margin-bottom:10px;transition:color .2s}
+  .foot .col a:hover{color:var(--gold2)}
+  .copy{margin-top:56px;border-top:1px solid var(--line);padding-top:24px;color:var(--soft);font-size:.76rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;opacity:.85}
+  .copy nav{display:flex;gap:20px;flex-wrap:wrap}
+  .copy a:hover{color:var(--gold2)}
+
+  /* WhatsApp flotante (escritorio) + barra de acción (móvil) */
+  .wa{position:fixed;right:26px;bottom:26px;z-index:40;background:#16223c;border:1px solid var(--gold);color:var(--gold2);padding:13px 20px;border-radius:100px;font-size:.82rem;font-weight:600;box-shadow:0 16px 40px rgba(0,0,0,.45);transition:background .3s,color .3s,opacity .4s,transform .4s var(--ease);display:inline-flex;align-items:center;gap:10px;opacity:0;transform:translateY(16px);pointer-events:none}
+  .wa.on{opacity:1;transform:none;pointer-events:auto}
+  .wa svg{width:18px;height:18px}
+  .wa:hover{background:var(--gold);color:var(--ink)}
+  .mbar{display:none}
+
+  @media(max-width:960px){
+    .menu,.nav-tel,.nav-cta .btn{display:none}
+    .menu-btn{display:inline-flex}
+    .cards{grid-template-columns:1fr 1fr}
+    .feature{grid-template-columns:1fr;text-align:left;padding:36px 30px;gap:20px}
+    .heritage .wrap,.final-grid,.faq-grid{grid-template-columns:1fr;gap:48px}
+    .foot{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:720px){
+    section{padding:88px 0}
+    .wrap{padding:0 22px}
+    .cards,.steps,.quotes,.assure{grid-template-columns:1fr}
+    .steps{gap:36px}
+    .strip ul{grid-template-columns:1fr 1fr}
+    .strip li:nth-child(2){border-right:none}
+    .strip li:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .hero-cta .btn{width:100%}
+    .hero-cta{max-width:340px;margin:0 auto}
+    .scrollcue{display:none}
+    .hero{padding:96px 0 64px}
+    .hero-mark{margin-bottom:22px}.hero-mark svg{width:64px}.hero-mark .wm,.hero-mark .wm2{display:none}
+    .hero .eyebrow{letter-spacing:.2em;font-size:.64rem;margin-bottom:16px}
+    .hero-lead{margin:18px auto 28px}
+    .row2{grid-template-columns:1fr}
+    .form{padding:30px 22px}
+    .foot{grid-template-columns:1fr}
+    .wa{display:none}
+    .mbar{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(13,20,42,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .4s var(--ease)}
+    .mbar.on{transform:none}
+    .mbar .btn{width:100%;padding:14px 10px}
+    body{padding-bottom:0}
+    footer{padding-bottom:110px}
+    .circle .ringc{width:520px;height:520px}.circle .ringc.b{width:330px;height:330px}
+  }
+
+  /* ---------- EL CÍRCULO — inmersión ---------- */
+  .cv-overlay{position:fixed;inset:0;z-index:200;background:radial-gradient(120% 100% at 50% 42%,#16264a 0%,#070c1c 72%);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s}
+  .cv-overlay.show{opacity:1;visibility:visible}
+  .cv-stage{position:relative;width:100%;height:100%;overflow:hidden}
+  .cv-mark{position:absolute;left:50%;top:50%;width:300px;height:300px;transform:translate(-50%,-50%);opacity:0;transition:opacity .5s ease;filter:drop-shadow(0 0 34px rgba(194,163,107,.42))}
+  .cv-overlay.show .cv-mark{opacity:1}
+  .cv-mark .cv-svg{width:100%;height:100%;overflow:visible}
+  .cv-svg g{transform-box:view-box;transform-origin:281px 281px;transition:transform 1.2s cubic-bezier(.45,0,.15,1),opacity .8s ease}
+  #cvFlows.go{transform:translateY(-160px) scale(1.5) rotate(8deg);opacity:0}
+  #cvHandU.go{transform:translate(-60px,-210px) rotate(-15deg);opacity:0}
+  #cvHandL.go{transform:translate(60px,210px) rotate(-15deg);opacity:0}
+  #cvRing2.go{transform:scale(9);opacity:0}
+  @media(max-width:560px){.cv-mark{width:240px;height:240px}}
+  .cv-welcome{position:absolute;left:50%;top:50%;width:min(560px,86vw);text-align:center;opacity:0;visibility:hidden;transform:translate(-50%,-46%);transition:opacity .9s ease,transform .9s var(--ease),visibility .9s}
+  .cv-welcome.show{opacity:1;visibility:visible;transform:translate(-50%,-50%)}
+  .cv-welcome .cv-wseal{width:60px;height:60px;margin:0 auto 22px;filter:drop-shadow(0 0 26px rgba(194,163,107,.55))}
+  .cv-welcome h2{font-size:2.1rem;color:var(--bone);margin:14px 0 18px;line-height:1.12}
+  .cv-welcome h2 em{color:var(--gold)}
+  .cv-welcome p{color:var(--soft);font-size:1.02rem;line-height:1.75;max-width:46ch;margin:0 auto 30px}
+  @media(max-width:560px){.cv-welcome h2{font-size:1.6rem}.cv-welcome p{font-size:.95rem}}
+  .cv-burst{position:absolute;left:50%;top:50%;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);opacity:0}
+  .cv-burst.go{animation:cvBurst 1.15s ease-out forwards}
+  @keyframes cvBurst{0%{opacity:.65;box-shadow:0 0 0 0 rgba(194,163,107,.4)}100%{opacity:0;box-shadow:0 0 0 60vmax rgba(194,163,107,0)}}
+  .cv-ring{position:absolute;left:50%;top:50%;border:1px solid rgba(194,163,107,.18);border-radius:50%;transform:translate(-50%,-50%) scale(.3);opacity:0;transition:transform 1s ease,opacity 1s ease}
+  .cv-ring.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  .cv-circle{position:absolute;left:50%;top:50%;opacity:0;transition:opacity .6s ease}
+  .cv-circle.show{opacity:1}
+  .cv-center{position:absolute;left:0;top:0;transform:translate(-50%,-50%);text-align:center;width:140px}
+  .cv-center .emb{width:78px;height:78px;margin:0 auto;filter:drop-shadow(0 0 26px rgba(194,163,107,.45))}
+  .cv-center span{display:block;margin-top:8px;font-family:var(--display);font-style:italic;color:var(--gold);font-size:1rem}
+  .cv-node{position:absolute;left:0;top:0;width:128px;text-align:center;transform:translate(-50%,-50%) scale(.2);opacity:0;transition:transform 1.3s var(--ease),opacity 1.1s ease}
+  .cv-node .emb{width:96px;height:96px;margin:0 auto;filter:drop-shadow(0 8px 20px rgba(0,0,0,.45))}
+  .cv-node span{display:block;margin-top:12px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+  .cv-title{position:absolute;top:42px;left:0;right:0;text-align:center;opacity:0;transition:opacity .9s ease .3s}
+  .cv-title.show{opacity:1}
+  .cv-title h3{font-size:1.6rem;color:var(--bone);margin-top:8px}
+  .cv-close{position:absolute;top:24px;right:24px;z-index:6;background:transparent;border:1px solid var(--line);color:var(--gold);padding:10px 20px;border-radius:100px;font-size:.76rem;letter-spacing:.08em;cursor:pointer;font-family:var(--body);font-weight:600;transition:.3s}
+  .cv-close:hover{background:var(--gold);color:var(--ink)}
+  @media(max-width:560px){.cv-node{width:98px}.cv-node .emb{width:70px;height:70px}.cv-node span{font-size:.6rem;letter-spacing:.1em}.cv-center .emb{width:60px;height:60px}}
+
+  /* Movimiento reducido: sin animaciones, pero TODO visible */
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .js .fade-seq>*,.js .reveal{opacity:1!important;transform:none!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- Iconos reutilizables -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M21 16.4v2.9a1.9 1.9 0 0 1-2.1 1.9A18.8 18.8 0 0 1 2.8 5.1 1.9 1.9 0 0 1 4.7 3h2.9a1.9 1.9 0 0 1 1.9 1.6c.1.9.4 1.8.7 2.7a1.9 1.9 0 0 1-.4 2L8.5 10.6a15.2 15.2 0 0 0 4.9 4.9l1.3-1.3a1.9 1.9 0 0 1 2-.4c.9.3 1.8.6 2.7.7a1.9 1.9 0 0 1 1.6 1.9Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></g></symbol>
+</svg>
+
+<!-- Marca SANZ (vectorial: nítida en cualquier pantalla y sin pesar nada) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><g id="sanz-struct"><path d="M479.7,82.3C426.62,29.23,356.06,0,281,0S135.38,29.230,82.3,82.3C29.23,135.38,0,205.94,0,281s29.23,145.62,82.3,198.7c53.07,53.07,123.64,82.3,198.7,82.3s145.620-29.23,198.7-82.3c53.07-53.07,82.3-123.64,82.3-198.7s-29.230-145.62-82.3-198.7ZM471.21,471.21c-50.81,50.81-118.36,78.79-190.21,78.79s-138.4-27.58-189.08-77.68c6.23-11.9,22.21-14.64,35.62-14.64,4.45,0,9.33.29,14.51.87,11.28,1.25,20.7,4.08,30.68,7.080,15.78,4.74,33.65,10.1,63.34,10.1,1.79,0,3.64-.02,5.48-.06,28.72-.61,57.86-16.34,77.24-29.43,22.64-15.29,37.77-30.87,39.24-34.15.68-1.53.48-2.73-.63-3.78-1.6-1.52-4.8-2.46-8.35-2.46-2.41,0-6.1.42-9.99,2.42-2.54,1.3-6.67,4.03-11.91,7.48-17.67,11.66-47.2,31.15-69.9,31.38-.13,0-.27,0-.41,0-18.54,0-41.95-12.98-51.15-18.55-13.69-8.3-30.05-20.71-31.08-28.39l-.05-.4-.22-1.61,1.53-.54.38-.14c3.53-1.25,7.880-1.83,13.7-1.83,4.13,0,8.45.28,13.02.58,4.85.31,9.86.64,14.930.64,7.58,0,13.57-.73,18.86-2.29,17.34-5.13,26.07-14.41,23.53-24.92-.56-.13-1.85-.3-4.69-.3-3.8,0-8.91.31-13.86.6-6.72.4-14.34.86-21.64.86-8.05,0-15.65-2.53-24.46-5.45-11.13-3.7-23.73-7.88-40.44-7.88-3.08,0-6.25.14-9.44.43-18.78,1.67-31.79,9.48-44.37,17.04-11.91,7.15-23.15,13.91-38.83,16.17-3,.43-5.94.65-8.75.65-8.5,0-15.11-2.01-20.13-4.670-14.2-33.09-21.68-69.02-21.68-106.11,0-71.85,27.98-139.4,78.79-190.21C141.6,39.98,209.15,12,281,12s132.53,25.23,182.34,71.25c-1.89,5.38-4.92,9.72-9.11,12.93-5.95,4.57-14.25,6.88-24.66,6.88-2.94,0-6.11-.19-9.41-.55-11.28-1.25-20.71-4.08-30.69-7.08-15.77-4.73-33.64-10.1-63.33-10.1-1.79,0-3.64.02-5.48.06-28.72.61-57.86,16.34-77.24,29.43-22.64,15.29-37.77,30.87-39.24,34.15-.69,1.55-.5,2.71.63,3.78,1.6,1.52,4.8,2.46,8.35,2.46,2.41,0,6.1-.42,9.99-2.41,2.54-1.3,6.69-4.04,11.93-7.5,17.65-11.65,47.17-31.13,69.88-31.37h.33c18.62,0,42.03,12.97,51.24,18.55,13.69,8.3,30.05,20.71,31.08,28.39l.05.4.22,1.61-1.53.54-.38.14c-3.53,1.25-7.88,1.83-13.7,1.83-4.13,0-8.45-.28-13.02-.58-4.86-.31-9.86-.64-14.93-.64-7.58,0-13.57.73-18.86,2.29-17.34,5.13-26.07,14.41-23.53,24.92.56.13,1.84.3,4.68.3,3.79,0,8.89-.31,13.83-.6,6.76-.41,14.39-.86,21.68-.86,8.05,0,15.66,2.53,24.47,5.46,11.12,3.69,23.72,7.88,40.43,7.88,3.08,0,6.25-.14,9.44-.43,18.59-1.65,31.28-10.56,43.54-19.17,11.77-8.27,22.89-16.07,38.74-18.36,2.58-.37,5.14-.56,7.59-.56,8.2,0,14.69,2.1,19.62,4.77-.04-.19-.09-.38-.13-.57,15.83,34.63,24.18,72.55,24.18,111.76,0,71.85-27.98,139.4-78.79,190.21Z"/><path d="M330.61,389.56c-4.53,0-8.84,1.38-12.45,3.99-5.66,4.09-14.57,11.33-24,19-13.08,10.63-26.55,21.58-34.44,26.71,19.18-.9,57.73-26.84,76.42-39.42,3.35-2.25,5.99-4.03,7.89-5.24.12-.08.18-.19.19-.33,0-.15-.06-.27-.18-.36-3.7-2.76-8.59-4.34-13.43-4.34Z"/><path d="M308.7,389.75c-.77-1.1-2.34-2.42-5.48-2.42-2.39,0-5.31.75-8.67,2.22-5.54,2.42-12.3,8.28-20.14,15.06-11.57,10.01-24.65,21.33-39.67,27.07,2.35,1.58,6.48,3.73,11.6,3.73,3.97,0,7.97-1.28,11.87-3.8,14.8-9.56,37.96-30.07,50.45-41.44.11-.1.13-.29.04-.41Z"/><path d="M231.61,171.49c4.53,0,8.84-1.38,12.45-3.99,5.66-4.08,14.57-11.33,24-19,13.08-10.63,26.55-21.59,34.44-26.71-19.18.9-57.73,26.84-76.42,39.42-3.35,2.25-5.99,4.03-7.89,5.24-.12.08-.18.19-.19.33,0,.15.06.27.18.36,3.7,2.76,8.59,4.34,13.43,4.34Z"/><path d="M253.52,171.3c.77,1.1,2.34,2.420,5.48,2.42,2.39,0,5.31-.75,8.67-2.22,5.54-2.42,12.3-8.28,20.14-15.06,11.57-10.01,24.65-21.33,39.67-27.07-2.35-1.58-6.48-3.73-11.6-3.73-3.97,0-7.97,1.28-11.87,3.8-14.8,9.56-37.96,30.07-50.45,41.44-.11.1-.13.29-.04.41Z"/></g><g id="sanz-flows"><path d="M298.77,362.28c.72-6.05,1.27-15.45,0-26.37-2.11-18.02-9.78-44.17-34.28-66.4-2.85-2.58-7.22-6.18-12.75-10.74-25.26-20.81-72.29-59.56-79.23-89.91-5.64-24.65-3.9-43.71,5.81-63.72,6.43-13.25,19.6-27.07,37.06-38.89,7.61-5.15,15.73-9.69,23.83-13.35-12.57,2.14-28.46,5.96-44.28,12.79-20.8,8.98-37.53,21.3-49.74,36.63-15.24,19.14-23.48,43.11-24.48,71.27-2.67,74.72,58.990,107.87,108.54,134.5,16.37,8.8,31.83,17.11,42.83,25.91,13.58,10.87,21.96,21.25,26.7,28.28Z"/><path d="M399.01,296.98c-24.52-22.44-55.39-37.93-77.93-49.25-4.19-2.11-8.13-4.08-11.7-5.94-23.75-12.34-41.49-32.43-48.83-41.63-1.12,3.96-2.18,10.49-1.04,19.32,1.92,14.76,10.5,39.01,40.5,70.7,7.22,7.63,16.86,15.51,27.07,23.85,26.53,21.68,56.59,46.25,62.36,80.11,4.51,26.51.8,49.63-11.03,68.72-10.05,16.21-25.56,29.44-47.42,40.46-4.45,2.24-12.93,5.2-20.95,7.67,21.75-1.04,52.67-9,79.54-28.78,21.77-16.03,48.16-45.48,50.27-94.78.78-18.26-2.8-35.59-10.64-51.49-6.76-13.71-16.91-26.82-30.19-38.97Z"/></g><clipPath id="clipU"><path d="M33,281 A248,248 0 0,0 529,281 Z"/></clipPath><clipPath id="clipL"><path d="M33,281 A248,248 0 0,1 529,281 Z"/></clipPath><clipPath id="clipRing"><path clip-rule="evenodd" d="M281,281 m-295,0 a295,295 0 1,0 590,0 a295,295 0 1,0 -590,0 M281,281 m-249,0 a249,249 0 1,1 498,0 a249,249 0 1,1 -498,0"/></clipPath></defs></svg>
+
+<header id="hd">
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="SANZ Recuperación — inicio"><span class="bz">SANZ</span><small>RECUPERACIÓN</small></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#tratamientos">Tratamientos</a>
+      <a href="#como">Cómo funciona</a>
+      <a href="#familia">La Familia</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="tel:+34650000671" class="nav-tel">650 00 06 71</a>
+      <a href="https://wa.me/34650000671?text=Hola%20SANZ%2C%20me%20gustar%C3%ADa%20pedir%20cita.%20Te%20cuento%20mi%20caso%3A%20" class="btn sm" target="_blank" rel="noopener">Pedir cita</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><span></span></button>
+    </div>
+  </div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Menú móvil">
+  <a href="#tratamientos">Tratamientos</a>
+  <a href="#como">Cómo funciona</a>
+  <a href="#familia">La Familia</a>
+  <a href="#preguntas">Preguntas</a>
+  <a href="#contacto">Contacto</a>
+  <a href="https://wa.me/34650000671?text=Hola%20SANZ%2C%20me%20gustar%C3%ADa%20pedir%20cita.%20Te%20cuento%20mi%20caso%3A%20" class="btn" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir cita por WhatsApp</a>
+</nav>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-media" aria-hidden="true">
+    <div class="hero-fx"></div>
+    <video id="heroVidA" class="hero-video" muted playsinline preload="none" tabindex="-1"></video>
+    <video id="heroVidB" class="hero-video" muted playsinline preload="none" tabindex="-1"></video>
+    <div class="hero-tint"></div>
+  </div>
+  <div class="wrap hero-content fade-seq">
+    <div class="hero-mark" role="img" aria-label="SANZ Recuperación">
+      <svg viewBox="0 0 562 562" aria-hidden="true"><use href="#sanz-struct" fill="#c2a36b"/><use href="#sanz-flows" fill="#dcc391"/></svg>
+      <span class="wm">SANZ</span><span class="wm2">RECUPERACIÓN</span>
+    </div>
+    <p class="eyebrow">Terapias a domicilio · Valencia &amp; Castellón</p>
+    <h1>El cuidado llama <em>a tu puerta.</em></h1>
+    <p class="hero-lead">Osteopatía, terapia manual, acupuntura y recuperación muscular en tu casa, a la hora que te venga bien. Terapeutas titulados con cuatro generaciones de oficio detrás.</p>
+    <div class="hero-cta">
+      <a href="https://wa.me/34650000671?text=Hola%20SANZ%2C%20me%20gustar%C3%ADa%20pedir%20cita.%20Te%20cuento%20mi%20caso%3A%20" class="btn" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir cita por WhatsApp</a>
+      <a href="tel:+34650000671" class="btn ghost"><svg aria-hidden="true"><use href="#i-tel"/></svg>Llamar ahora</a>
+    </div>
+    <p class="note"><span class="pulse" aria-hidden="true"></span>Urgencias y fuera de horario: atendemos 24 h.</p>
+  </div>
+  <div class="scrollcue" aria-hidden="true"><span>Descubre</span><span class="ln"></span></div>
+</section>
+
+<!-- CONFIANZA -->
+<div class="strip">
+  <ul class="wrap">
+    <li><b>4 generaciones</b>cuidando personas</li>
+    <li><b>Titulados</b>terapeutas en tu casa</li>
+    <li><b>24 h</b>urgencias y fuera de horario</li>
+    <li><b>Valencia &amp; Castellón</b>y alrededores</li>
+  </ul>
+</div>
+
+<!-- TRATAMIENTOS -->
+<section id="tratamientos" class="light">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Tratamientos</p>
+      <h2>Cada dolor tiene su técnica. Nosotros las dominamos.</h2>
+      <p>Escuchamos tu caso, elegimos el tratamiento exacto y te enviamos a quien mejor lo aplica. Sin salas de espera, sin desplazamientos: la recuperación empieza en tu salón.</p>
+    </div>
+    <div class="cards reveal">
+      <article class="card"><div class="num">01</div><h3>Recuperación muscular</h3><p>Devolvemos a tu cuerpo su rango, su fuerza y su descanso tras una lesión, el deporte o el desgaste diario.</p><p class="for">contracturas, sobrecargas, post-entreno</p></article>
+      <article class="card"><div class="num">02</div><h3>Osteopatía</h3><p>Tratamos el origen y no solo el síntoma, para que el alivio dure y tu cuerpo vuelva a funcionar como debe.</p><p class="for">espalda, cuello, ciática, tensión crónica</p></article>
+      <article class="card"><div class="num">03</div><h3>Terapia manual</h3><p>El poder de unas buenas manos: liberamos tensión, recuperamos movilidad y aceleramos tu vuelta a la normalidad.</p><p class="for">rigidez, movilidad reducida, bloqueos</p></article>
+      <article class="card"><div class="num">04</div><h3>Acupuntura</h3><p>Equilibrio, alivio del dolor y descanso profundo a través de una técnica milenaria en manos expertas.</p><p class="for">dolor persistente, estrés, insomnio</p></article>
+      <article class="card"><div class="num">05</div><h3>Masaje deportivo</h3><p>Preparamos, descargamos y recuperamos tu musculatura para que rindas y te recuperes a otro nivel.</p><p class="for">antes y después de competir, descarga</p></article>
+      <article class="card"><div class="num">06</div><h3>Neuromodulación</h3><p>Tecnología aplicada al dolor y a la función nerviosa, para llegar donde las manos solas no llegan.</p><p class="for">dolor que no termina de irse</p></article>
+    </div>
+
+    <div class="feature reveal">
+      <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
+      <div>
+        <p class="eyebrow">Recuperación deportiva</p>
+        <h3>Viajamos contigo a competir.</h3>
+        <p>Acompañamos a deportistas y equipos a sus competiciones: activación, recuperación y tratamiento in situ, el mismo día y en el mismo lugar donde te lo juegas todo.</p>
+      </div>
+      <a class="btn ghost" href="https://wa.me/34650000671?text=Hola%20SANZ%2C%20me%20interesa%20el%20acompa%C3%B1amiento%20en%20competici%C3%B3n." target="_blank" rel="noopener">Hablemos</a>
+    </div>
+
+    <div class="techs-head reveal">
+      <p class="eyebrow">Y mucho más</p>
+      <h3>Cada cuerpo necesita su técnica. Las tenemos todas.</h3>
+    </div>
+    <ul class="techs reveal">
+      <li>Punción seca</li><li>Roturas fibrilares</li><li>Ajustes articulares</li><li>Vendaje funcional</li><li>Electroterapia</li><li>Drenaje linfático</li><li>Estiramientos asistidos</li><li>Rehabilitación post-lesión</li><li>Movilizaciones articulares</li><li>Terapia del dolor</li>
+    </ul>
+    <p class="more-line reveal">¿Buscas una técnica concreta? <a href="https://wa.me/34650000671?text=Hola%20SANZ%2C%20%C2%BFhac%C3%A9is%20esta%20t%C3%A9cnica%3F%20" target="_blank" rel="noopener">Pregúntanos</a>: lo más probable es que la tengamos.</p>
+  </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section id="como">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Tan sencillo como debería ser</p>
+      <h2>Tú nos cuentas. Nosotros vamos.</h2>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><div class="si">01</div><h3>Cuéntanos qué te pasa</h3><p>Un WhatsApp, una llamada o el formulario. Dos líneas bastan para empezar.</p></div>
+      <div class="step"><div class="si">02</div><h3>Diseñamos tu tratamiento</h3><p>Elegimos al profesional y la técnica exacta para tu caso. Día y hora a tu medida, también fuera de horario.</p></div>
+      <div class="step"><div class="si">03</div><h3>Abrimos tu puerta</h3><p>Llegamos con todo lo necesario. Tú solo tienes que dejarte cuidar.</p></div>
+    </div>
+    <div class="assure reveal">
+      <div><svg aria-hidden="true"><use href="#i-check"/></svg><p><b>Sin salas de espera</b><span>Ni tráfico, ni aparcamiento, ni desplazamientos con dolor.</span></p></div>
+      <div><svg aria-hidden="true"><use href="#i-check"/></svg><p><b>Profesionales titulados</b><span>La técnica que necesitas, en manos de quien mejor la domina.</span></p></div>
+      <div><svg aria-hidden="true"><use href="#i-check"/></svg><p><b>A cualquier hora</b><span>Urgencias 24 h, también noches y fines de semana.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAMILIA -->
+<section id="familia" class="heritage">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">La Familia SANZ</p>
+      <h2>Cuatro generaciones. Un mismo apellido en tu puerta.</h2>
+      <p>Todo empezó con una mujer que cuidaba a su gente con sus propias manos. Aquel don pasó de madre a hijo, y de hijo a hijo, sin un solo anuncio: solo el boca a boca de quien se sintió bien cuidado.</p>
+      <p>Hoy ese cuidado lleva un nombre, SANZ, y una misión: llevarlo a cada hogar.</p>
+      <blockquote>Cuando abres tu puerta, no recibes a un desconocido. Recibes una herencia.</blockquote>
+      <div class="gens">
+        <div class="gen"><b>I</b><span>La bisabuela</span></div>
+        <div class="gen"><b>II</b><span>El abuelo</span></div>
+        <div class="gen"><b>III</b><span>El padre</span></div>
+        <div class="gen"><b>IV</b><span>Hoy</span></div>
+      </div>
+    </div>
+    <!-- EDITAR: sustituir por una foto REAL (idealmente en blanco y negro cálido, 1200×1500, WebP < 180 KB):
+         <img src="familia.webp" alt="La familia Sanz, cuatro generaciones" width="1200" height="1500" loading="lazy"> -->
+    <div class="reveal"><div class="portrait">[ Retrato real de la familia ]</div></div>
+  </div>
+</section>
+
+<!-- EL CÍRCULO -->
+<section id="circulo" class="circle">
+  <div class="ringc" aria-hidden="true"></div><div class="ringc b" aria-hidden="true"></div>
+  <div class="wrap inner reveal">
+    <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="#c2a36b" stroke-width="1.3" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+    <p class="eyebrow">Por invitación</p>
+    <h2>Para algunos, el cuidado no termina <em>en una sesión.</em></h2>
+    <p>Existe un acompañamiento completo, continuo y discreto, reservado a un círculo reducido de pacientes.</p>
+    <p>No se anuncia. No aparece en ningún menú. Se concede.</p>
+    <span class="seal">El Círculo SANZ · Plazas limitadas</span>
+    <div class="circle-actions">
+      <a class="btn" href="https://wa.me/34650000671?text=Hola%20SANZ%2C%20me%20gustar%C3%ADa%20solicitar%20una%20invitaci%C3%B3n%20a%20El%20C%C3%ADrculo." target="_blank" rel="noopener">Solicitar invitación</a>
+      <button type="button" class="linkbtn" id="cvToggle" aria-expanded="false" aria-controls="cvLogin">Ya tengo invitación</button>
+      <form class="cv-login" id="cvLogin" autocomplete="off">
+        <label class="sr" for="cvUser">Usuario</label>
+        <input id="cvUser" type="text" placeholder="Usuario" autocomplete="off" spellcheck="false">
+        <label class="sr" for="cvPass">Contraseña</label>
+        <input id="cvPass" type="password" placeholder="Contraseña" autocomplete="off">
+        <button type="submit" class="btn">Entrar</button>
+        <p class="cv-err" id="cvErr" role="alert"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="light" id="opiniones">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Quienes ya nos abrieron su puerta</p>
+      <h2>La confianza no se pide. Se gana.</h2>
+    </div>
+    <!-- EDITAR: sustituir por reseñas REALES de Google (nombre + inicial, tratamiento, ciudad) y enlazar a la ficha de Google. -->
+    <div class="quotes reveal">
+      <figure class="quote"><div class="stars" aria-label="5 de 5">★★★★★</div><p>“Llegaron a casa en menos de un día. Volví a dormir sin dolor por primera vez en meses.”</p><figcaption class="who">Paciente · Recuperación muscular · Castellón</figcaption></figure>
+      <figure class="quote"><div class="stars" aria-label="5 de 5">★★★★★</div><p>“Trato impecable y profesional. Cuidaron a mi madre como si fuera de su propia familia.”</p><figcaption class="who">Paciente · Atención a domicilio · Valencia</figcaption></figure>
+      <figure class="quote"><div class="stars" aria-label="5 de 5">★★★★★</div><p>“La comodidad de recuperarme en mi salón, con un nivel que no había visto en ninguna clínica.”</p><figcaption class="who">Paciente · Osteopatía · Castellón</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- PREGUNTAS -->
+<!-- EDITAR: revisa que cada respuesta sea exacta para tu servicio antes de publicar. -->
+<section id="preguntas">
+  <div class="wrap faq-grid">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Antes de escribirnos</p>
+      <h2>Lo que todos nos preguntan.</h2>
+      <p>Y si tu duda no está aquí, escríbenos. Respondemos personalmente, nunca un robot.</p>
+    </div>
+    <div class="faq-list reveal">
+      <details><summary>¿En qué zonas atendéis?</summary><p>En Valencia, Castellón y sus alrededores. Si vives algo más lejos, pregúntanos: muchas veces podemos organizarlo.</p></details>
+      <details><summary>¿Cuánto cuesta una sesión?</summary><p>Depende del tratamiento y de la zona. Te damos un precio cerrado antes de la visita, para que no haya sorpresas.</p></details>
+      <details><summary>¿Necesito preparar algo en casa?</summary><p>No. Llegamos con todo el material necesario. Solo necesitas un espacio tranquilo donde estar cómodo.</p></details>
+      <details><summary>¿Quién viene a mi casa?</summary><p>Un terapeuta titulado, elegido según la técnica que necesita tu caso. Antes de la visita sabrás quién es.</p></details>
+      <details><summary>¿Atendéis urgencias?</summary><p>Sí, las 24 horas. Llámanos o escríbenos por WhatsApp y priorizamos tu caso.</p></details>
+      <details><summary>¿Atendéis a personas mayores o con movilidad reducida?</summary><p>Sí. Precisamente para ellas la atención a domicilio marca la diferencia: sin desplazamientos, en su entorno y a su ritmo.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="final">
+  <div class="wrap final-grid">
+    <div class="reveal">
+      <p class="eyebrow">Tu recuperación empieza hoy</p>
+      <h2>Cuéntanos qué te pasa. Vamos a tu casa.</h2>
+      <p>Rellena el formulario y se abrirá WhatsApp con tu mensaje ya escrito. Si prefieres, llámanos o escríbenos directamente.</p>
+      <ul class="contact-list">
+        <li><a href="tel:+34650000671"><span class="ic"><svg aria-hidden="true"><use href="#i-tel"/></svg></span><span>650 00 06 71<small>Llamadas · urgencias 24 h</small></span></a></li>
+        <li><a href="https://wa.me/34650000671?text=Hola%20SANZ%2C%20me%20gustar%C3%ADa%20informaci%C3%B3n." target="_blank" rel="noopener"><span class="ic"><svg aria-hidden="true"><use href="#i-wa"/></svg></span><span>WhatsApp<small>La forma más rápida de pedir cita</small></span></a></li>
+        <li><a href="mailto:sanz.recuperacion@gmail.com"><span class="ic"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span>sanz.recuperacion@gmail.com<small>Para consultas sin prisa</small></span></a></li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <form class="form" id="leadForm">
+        <h3>Pide tu cita</h3>
+        <p class="sub">Te respondemos por WhatsApp en cuanto leemos tu caso.</p>
+        <div class="row2">
+          <div class="field"><label for="f_name">Nombre</label><input id="f_name" type="text" autocomplete="name" placeholder="Tu nombre" required></div>
+          <div class="field"><label for="f_zone">Zona</label>
+            <select id="f_zone"><option>Valencia</option><option>Castellón</option><option>Otra zona</option></select></div>
+        </div>
+        <div class="field"><label for="f_msg">¿Qué te ocurre?</label><textarea id="f_msg" placeholder="Ej.: dolor lumbar desde hace dos semanas, me cuesta agacharme…" required></textarea></div>
+        <button type="submit" class="btn"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar por WhatsApp</button>
+        <p class="legal">Se abrirá WhatsApp con tu mensaje. Esta web no almacena tus datos. <a href="#">Política de privacidad</a></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#top" class="brand" aria-label="SANZ Recuperación"><span class="bz">SANZ</span><small>RECUPERACIÓN</small></a>
+        <small>Terapias y recuperación a domicilio · 24 h<br>Valencia &amp; Castellón<br>Cuatro generaciones cuidando personas.</small>
+      </div>
+      <div class="col"><h4>Tratamientos</h4><a href="#tratamientos">Recuperación muscular</a><a href="#tratamientos">Osteopatía</a><a href="#tratamientos">Terapia manual</a><a href="#tratamientos">Acupuntura</a><a href="#tratamientos">Neuromodulación</a><a href="#tratamientos">Deporte y competición</a></div>
+      <div class="col"><h4>SANZ</h4><a href="#familia">La Familia</a><a href="#circulo">El Círculo</a><a href="#opiniones">Opiniones</a><a href="#preguntas">Preguntas frecuentes</a></div>
+      <div class="col"><h4>Contacto</h4><a href="tel:+34650000671">650 00 06 71</a><a href="https://wa.me/34650000671?text=Hola%20SANZ%2C%20me%20gustar%C3%ADa%20pedir%20cita." target="_blank" rel="noopener">WhatsApp</a><a href="mailto:sanz.recuperacion@gmail.com">sanz.recuperacion@gmail.com</a></div>
+    </div>
+    <div class="copy">
+      <span>© <span id="yr"></span> SANZ Recuperación · Hecho con cuidado, generación tras generación.</span>
+      <!-- EDITAR: enlazar a las páginas legales (obligatorias por LSSI y RGPD) -->
+      <nav aria-label="Legal"><a href="#">Aviso legal</a><a href="#">Privacidad</a><a href="#">Cookies</a></nav>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" id="waFloat" href="https://wa.me/34650000671?text=Hola%20SANZ%2C%20me%20gustar%C3%ADa%20pedir%20cita.%20Te%20cuento%20mi%20caso%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir cita</a>
+<div class="mbar" id="mbar">
+  <a class="btn ghost" href="tel:+34650000671"><svg aria-hidden="true"><use href="#i-tel"/></svg>Llamar</a>
+  <a class="btn" href="https://wa.me/34650000671?text=Hola%20SANZ%2C%20me%20gustar%C3%ADa%20pedir%20cita.%20Te%20cuento%20mi%20caso%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+</div>
+
+<!-- EL CÍRCULO — universo interior (inmersión) -->
+<div class="cv-overlay" id="cvOverlay" aria-hidden="true" role="dialog" aria-label="El Círculo SANZ">
+  <button class="cv-close" id="cvClose">Salir ✕</button>
+  <div class="cv-stage">
+    <div class="cv-title" id="cvTitle"><span class="eyebrow">Por invitación</span><h3>El Círculo SANZ</h3></div>
+    <span class="cv-burst" id="cvBurst"></span>
+    <div class="cv-mark" id="cvMark">
+      <svg class="cv-svg" viewBox="0 0 562 562">
+        <g id="cvRing2" clip-path="url(#clipRing)"><use href="#sanz-struct" fill="#d2af6f"/></g>
+        <g id="cvHandU" clip-path="url(#clipU)"><use href="#sanz-struct" fill="#d2af6f"/></g>
+        <g id="cvHandL" clip-path="url(#clipL)"><use href="#sanz-struct" fill="#d2af6f"/></g>
+        <g id="cvFlows"><use href="#sanz-flows" fill="#dcc391"/></g>
+      </svg>
+    </div>
+    <div class="cv-ring" id="cvRing"></div>
+    <div class="cv-welcome" id="cvWelcome">
+      <svg class="cv-wseal" viewBox="0 0 562 562"><use href="#sanz-struct" fill="#d2af6f"/><use href="#sanz-flows" fill="#d2af6f"/></svg>
+      <span class="eyebrow">Acceso concedido</span>
+      <h2>Bienvenido a <em>El Círculo.</em></h2>
+      <p>A partir de hoy formas parte de un grupo muy reducido. Aquí el cuidado es total, continuo y sin horarios. Gracias por tu confianza: estaremos a tu lado siempre que nos necesites.</p>
+      <button type="button" class="btn" id="cvContinue">Descubrir El Círculo</button>
+    </div>
+    <div class="cv-circle" id="cvCircle">
+      <div class="cv-center"><svg class="emb" viewBox="0 0 562 562"><use href="#sanz-struct" fill="#d2af6f"/><use href="#sanz-flows" fill="#d2af6f"/></svg><span>El Círculo</span></div>
+      <div class="cv-node"><svg class="emb" viewBox="0 0 562 562"><use href="#sanz-struct" fill="#d2af6f"/><use href="#sanz-flows" fill="#d2af6f"/></svg><span>Recuperación muscular</span></div>
+      <div class="cv-node"><svg class="emb" viewBox="0 0 562 562"><use href="#sanz-struct" fill="#d2af6f"/><use href="#sanz-flows" fill="#a796c3"/></svg><span>Fisioterapia</span></div>
+      <div class="cv-node"><svg class="emb" viewBox="0 0 562 562"><use href="#sanz-struct" fill="#d2af6f"/><use href="#sanz-flows" fill="#9aa35f"/></svg><span>Nutrición</span></div>
+      <div class="cv-node"><svg class="emb" viewBox="0 0 562 562"><use href="#sanz-struct" fill="#d2af6f"/><use href="#sanz-flows" fill="#5b7c99"/></svg><span>Psicología</span></div>
+      <div class="cv-node"><svg class="emb" viewBox="0 0 562 562"><use href="#sanz-struct" fill="#d2af6f"/><use href="#sanz-flows" fill="#b87652"/></svg><span>Entrenamiento personal</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Header + botones de acción al hacer scroll
+  var hd=document.getElementById('hd'), wa=document.getElementById('waFloat'), mbar=document.getElementById('mbar');
+  function onScroll(){
+    var y=scrollY, past=y>innerHeight*.7;
+    hd.classList.toggle('scrolled',y>40);
+    wa.classList.toggle('on',past); mbar.classList.toggle('on',past);
+  }
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  // Menú móvil
+  var mb=document.getElementById('menuBtn');
+  function setMenu(open){
+    document.body.classList.toggle('menu-open',open);
+    mb.setAttribute('aria-expanded',open); mb.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');
+    document.body.style.overflow=open?'hidden':'';
+  }
+  mb.addEventListener('click',function(){ setMenu(!document.body.classList.contains('menu-open')); });
+  document.querySelectorAll('#mnav a').forEach(function(a){ a.addEventListener('click',function(){ setMenu(false); }); });
+
+  // Aparición de secciones
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  } else document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  // Formulario -> WhatsApp
+  document.getElementById('leadForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('f_name').value.trim();
+    var z=document.getElementById('f_zone').value;
+    var m=document.getElementById('f_msg').value.trim();
+    var text='Hola SANZ, soy '+n+' ('+z+'). Te cuento mi caso: '+m;
+    window.open('https://wa.me/34650000671?text='+encodeURIComponent(text),'_blank','noopener');
+  });
+
+  // ▼▼ EL CÍRCULO — acceso + inmersión ▼▼
+  var toggle=document.getElementById('cvToggle'), form=document.getElementById('cvLogin');
+  toggle.addEventListener('click',function(){
+    var open=!form.classList.contains('open');
+    form.classList.toggle('open',open); toggle.setAttribute('aria-expanded',open);
+    if(open) document.getElementById('cvUser').focus();
+  });
+  var overlay=document.getElementById('cvOverlay'),
+      mark=document.getElementById('cvMark'),
+      ringL=document.getElementById('cvRing2'),
+      handU=document.getElementById('cvHandU'),
+      handL=document.getElementById('cvHandL'),
+      flows=document.getElementById('cvFlows'),
+      burst=document.getElementById('cvBurst'),
+      circle=document.getElementById('cvCircle'),
+      ring=document.getElementById('cvRing'),
+      title=document.getElementById('cvTitle'),
+      err=document.getElementById('cvErr'),
+      welcome=document.getElementById('cvWelcome'),
+      nodes=[].slice.call(circle.querySelectorAll('.cv-node')),
+      parts=[ringL,handU,handL,flows], curR=200, timers=[];
+
+  // ⚠ DEMO VISUAL: estas claves son visibles en el código. No es seguridad real.
+  //   En WordPress, El Círculo debe ser una zona privada con login de servidor.
+  var VIP={ 'cliente':'sanz2026', 'demo':'circulo' };
+
+  function later(fn,ms){ timers.push(setTimeout(fn,ms)); }
+  function layout(){
+    var vw=innerWidth, vh=innerHeight, topLimit=200, botLimit=vh-110;
+    if(botLimit<topLimit+220) botLimit=topLimit+220;
+    var cy=(topLimit+botLimit)/2;
+    var R=Math.max(118,Math.min((botLimit-topLimit)/2,vw*.34,250));
+    ring.style.width=ring.style.height=(R*2)+'px';
+    ring.style.top=cy+'px'; circle.style.top=cy+'px';
+    return R;
+  }
+  function reset(){
+    timers.forEach(clearTimeout); timers=[];
+    overlay.classList.remove('show'); overlay.setAttribute('aria-hidden','true');
+    circle.classList.remove('show'); ring.classList.remove('show'); title.classList.remove('show'); welcome.classList.remove('show');
+    parts.forEach(function(p){ p.classList.remove('go'); });
+    mark.style.opacity=''; burst.classList.remove('go');
+    nodes.forEach(function(n){ n.style.transform='translate(-50%,-50%) scale(.2)'; n.style.opacity='0'; });
+    document.body.style.overflow='';
+    toggle.focus();
+  }
+  function enter(){
+    document.body.style.overflow='hidden';
+    overlay.classList.add('show'); overlay.setAttribute('aria-hidden','false');
+    curR=layout();
+    later(function(){ flows.classList.add('go'); },480);
+    later(function(){ handU.classList.add('go'); handL.classList.add('go'); },660);
+    later(function(){ ringL.classList.add('go'); burst.classList.add('go'); },1080);
+    later(function(){ mark.style.opacity='0'; welcome.classList.add('show'); document.getElementById('cvContinue').focus(); },reduced?200:1750);
+  }
+  function revealCircle(){
+    welcome.classList.remove('show');
+    later(function(){
+      circle.classList.add('show'); ring.classList.add('show'); title.classList.add('show');
+      nodes.forEach(function(n,k){
+        var ang=(-90+k*(360/nodes.length))*Math.PI/180, x=Math.cos(ang)*curR, y=Math.sin(ang)*curR;
+        later(function(){
+          n.style.transform='translate(calc(-50% + '+x.toFixed(1)+'px), calc(-50% + '+y.toFixed(1)+'px)) scale(1)';
+          n.style.opacity='1';
+        }, reduced?0:500+900*k);
+      });
+    },560);
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var u=(document.getElementById('cvUser').value||'').trim().toLowerCase();
+    var p=(document.getElementById('cvPass').value||'').trim();
+    if(VIP[u] && VIP[u]===p){ err.textContent=''; document.getElementById('cvPass').value=''; enter(); }
+    else { err.textContent='Usuario o contraseña incorrectos.'; }
+  });
+  document.getElementById('cvClose').addEventListener('click',reset);
+  document.getElementById('cvContinue').addEventListener('click',revealCircle);
+  addEventListener('keydown',function(e){
+    if(e.key!=='Escape') return;
+    if(overlay.classList.contains('show')) reset();
+    else if(document.body.classList.contains('menu-open')) setMenu(false);
+  });
+
+  // ▼▼ MONTAJE DE VÍDEOS DE LA CABECERA ▼▼
+  // Solo en escritorio, con buena conexión y sin "reducir movimiento".
+  // En móvil se ve el fondo animado: carga instantánea y sin gastar datos.
+  // RECOMENDADO: sustituir estos clips por UN vídeo propio (10–15 s, 1280 px, < 3 MB) alojado en tu servidor.
+  var a=document.getElementById('heroVidA'), b=document.getElementById('heroVidB');
+  var conn=navigator.connection||{};
+  var canPlay=!reduced && matchMedia('(min-width: 961px)').matches && !conn.saveData && !/(^|-)2g$/.test(conn.effectiveType||'');
+  if(!canPlay) return;
+  var CLIPS=[
+    { src:'https://videos.pexels.com/video-files/6629719/6629719-uhd_2732_1440_25fps.mp4', start:0,  dur:5 }, // Masaje
+    { src:'https://videos.pexels.com/video-files/29807382/12805176_2560_1440_30fps.mp4',   start:0,  dur:7 }, // Ventosas
+    { src:'https://videos.pexels.com/video-files/9421219/9421219-hd_1920_1080_25fps.mp4',   start:0,  dur:6 }, // Acupuntura
+    { src:'https://videos.pexels.com/video-files/6023199/6023199-uhd_2560_1440_25fps.mp4',  start:0,  dur:5 }, // Ejercicio
+    { src:'https://videos.pexels.com/video-files/7342153/7342153-uhd_2732_1440_25fps.mp4',  start:12, dur:6 }  // Vendaje
+  ];
+  var els=[a,b], vis=0, idx=0, timer=null, running=false;
+  function prep(el,clip,onReady){
+    var done=false;
+    function ready(){ if(done)return; done=true; try{ if(clip.start>0) el.currentTime=clip.start; }catch(e){} if(onReady) onReady(); }
+    el.preload='auto'; el.src=clip.src; el.load();
+    el.addEventListener('loadeddata',ready,{once:true});
+    setTimeout(ready,2500);
+  }
+  function schedule(){ clearTimeout(timer); timer=setTimeout(swap,CLIPS[idx].dur*1000); }
+  function preloadOther(){ prep(els[1-vis],CLIPS[(idx+1)%CLIPS.length]); }
+  function swap(){
+    idx=(idx+1)%CLIPS.length; vis=1-vis;
+    var cur=els[vis], prev=els[1-vis];
+    cur.style.opacity='1'; var p=cur.play(); if(p&&p.catch)p.catch(function(){});
+    prev.style.opacity='0';
+    schedule();
+    setTimeout(function(){ try{prev.pause();}catch(e){} preloadOther(); },900);
+  }
+  function pause(){ clearTimeout(timer); els.forEach(function(v){ try{v.pause();}catch(e){} }); running=false; }
+  function resume(){ if(running) return; running=true; var p=els[vis].play(); if(p&&p.catch)p.catch(function(){}); schedule(); }
+  // Arranca cuando el navegador está libre, para no competir con la carga de la página
+  (window.requestIdleCallback||function(f){setTimeout(f,1200)})(function(){
+    prep(a,CLIPS[0],function(){ a.style.opacity='1'; running=true; var p=a.play(); if(p&&p.catch)p.catch(function(){}); schedule(); preloadOther(); });
+  });
+  // Ahorro: pausa cuando la cabecera no se ve o la pestaña está oculta
+  new IntersectionObserver(function(es){ es[0].isIntersecting?resume():pause(); }).observe(document.getElementById('top'));
+  document.addEventListener('visibilitychange',function(){ document.hidden?pause():resume(); });
+})();
+</script>
+</body>
+</html>
