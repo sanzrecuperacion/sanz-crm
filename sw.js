@@ -2,7 +2,7 @@
    - Librerías (React, Firebase, Recharts, fuentes): versión fija → caché primero (instantáneo).
    - La página (index.html): red primero con 3s de margen; si la red va lenta o no hay, usa la copia guardada.
    - Firebase (datos) NUNCA pasa por aquí: lo gestiona Firestore con su propia caché offline. */
-const CACHE = 'sanz-crm-v2';
+const CACHE = 'sanz-crm-v3';
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
