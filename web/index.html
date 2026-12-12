@@ -100,12 +100,17 @@
   .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity .8s linear}
   .hero-tint{position:absolute;inset:0;z-index:2;background:radial-gradient(120% 92% at 50% 30%,rgba(18,30,56,.55),rgba(8,14,30,.94))}
   .hero-content{position:relative;z-index:3}
-  .hero-mark{display:inline-flex;flex-direction:column;align-items:center;margin-bottom:34px}
-  .hero-mark svg{width:clamp(78px,10vw,104px);height:auto;filter:drop-shadow(0 0 30px rgba(194,163,107,.28))}
-  .hero-mark .wm{margin-top:18px;font-family:var(--display);font-size:1.35rem;letter-spacing:.5em;margin-right:-.5em;color:var(--bone);line-height:1}
-  .hero-mark .wm2{margin-top:7px;font-size:.56rem;letter-spacing:.42em;margin-right:-.42em;color:var(--gold);font-weight:600}
+  .hero-mark{display:inline-flex;flex-direction:column;align-items:center;margin-bottom:44px}
+  .hero-mark svg{width:clamp(190px,22vw,270px);height:auto;filter:drop-shadow(0 0 60px rgba(194,163,107,.32))}
+  .hero-mark .wm{margin-top:30px;font-family:var(--display);font-weight:400;font-size:clamp(2rem,3.6vw,2.8rem);letter-spacing:.5em;margin-right:-.5em;color:var(--bone);line-height:1}
+  .hero-mark .wm2{margin-top:14px;font-size:clamp(.6rem,.9vw,.72rem);letter-spacing:.34em;margin-right:-.34em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .hero h1+.hero-cta{margin-top:40px}
+  .hero-mark .mbr{display:none}
+  /* En la portada, el logo grande es la marca: el del menú aparece al bajar */
+  header .brand{transition:opacity .4s}
+  header:not(.scrolled) .brand{opacity:0;pointer-events:none}
   .hero .eyebrow{display:block;margin-bottom:22px}
-  .hero h1{font-weight:300;font-size:clamp(2.5rem,6.4vw,5rem);color:var(--bone);max-width:14ch;margin:0 auto}
+  .hero h1{font-weight:300;font-size:clamp(2.2rem,5vw,4rem);color:var(--bone);max-width:14ch;margin:0 auto}
   .hero h1 em{color:var(--gold2);font-weight:300}
   .hero-lead{max-width:52ch;margin:24px auto 36px;color:var(--soft);font-size:clamp(1rem,1.4vw,1.1rem)}
   .hero-cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
@@ -321,7 +326,8 @@
     .hero-cta{max-width:340px;margin:0 auto}
     .scrollcue{display:none}
     .hero{padding:96px 0 64px}
-    .hero-mark{margin-bottom:22px}.hero-mark svg{width:64px}.hero-mark .wm,.hero-mark .wm2{display:none}
+    .hero-mark{margin-bottom:30px}.hero-mark svg{width:min(190px,52vw)}.hero-mark .wm{margin-top:22px}.hero-mark .wm2{letter-spacing:.24em;margin-right:-.24em;line-height:2}.hero-mark .sep{display:none}.hero-mark .mbr{display:inline}
+    .hero h1+.hero-cta{margin-top:30px}
     .hero .eyebrow{letter-spacing:.2em;font-size:.64rem;margin-bottom:16px}
     .hero-lead{margin:18px auto 28px}
     .row2{grid-template-columns:1fr}
@@ -432,13 +438,11 @@
     <div class="hero-tint"></div>
   </div>
   <div class="wrap hero-content fade-seq">
-    <div class="hero-mark" role="img" aria-label="SANZ Recuperación">
+    <div class="hero-mark" role="img" aria-label="SANZ, recuperación a domicilio en Valencia y Castellón">
       <svg viewBox="0 0 562 562" aria-hidden="true"><use href="#sanz-struct" fill="#c2a36b"/><use href="#sanz-flows" fill="#dcc391"/></svg>
-      <span class="wm">SANZ</span><span class="wm2">RECUPERACIÓN</span>
+      <span class="wm">SANZ</span><span class="wm2">Recuperación a domicilio<span class="sep"> · </span><br class="mbr">Valencia y Castellón</span>
     </div>
-    <p class="eyebrow">Terapias a domicilio · Valencia &amp; Castellón</p>
     <h1>El cambio llama <em>a tu puerta.</em></h1>
-    <p class="hero-lead">Terapia manual, acupuntura, neuromodulación y osteopatía en tu casa, a la hora que te venga bien. Terapeutas titulados con cuatro generaciones de oficio detrás.</p>
     <div class="hero-cta">
       <a href="https://wa.me/34650000671?text=Hola%20SANZ%2C%20me%20gustar%C3%ADa%20pedir%20cita.%20Te%20cuento%20mi%20caso%3A%20" class="btn" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir cita por WhatsApp</a>
       <a href="tel:+34650000671" class="btn ghost"><svg aria-hidden="true"><use href="#i-tel"/></svg>Llamar ahora</a>
