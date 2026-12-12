@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SANZ Recuperación · Terapias y recuperación a domicilio en Valencia y Castellón</title>
-<meta name="description" content="Terapia manual, acupuntura, neuromodulación y osteopatía en tu casa. Terapeutas titulados y cuatro generaciones de oficio. Urgencias 24 h en Valencia y Castellón.">
+<meta name="description" content="Terapia manual, acupuntura, neuromodulación, osteopatía y fisioterapia, sin salir de casa. Terapeutas titulados y cuatro generaciones de oficio. Urgencias 24 h en Valencia y Castellón.">
 <meta name="theme-color" content="#0f1730">
 <!-- EDITAR: cuando tengas dominio, añade <link rel="canonical" href="https://TU-DOMINIO/"> -->
 <meta property="og:type" content="website">
@@ -23,7 +23,7 @@
   "@context":"https://schema.org",
   "@type":"MedicalBusiness",
   "name":"SANZ Recuperación",
-  "description":"Terapias y recuperación a domicilio: terapia manual, acupuntura, neuromodulación y osteopatía.",
+  "description":"Terapias y recuperación sin salir de casa: terapia manual, acupuntura, neuromodulación, osteopatía y fisioterapia.",
   "telephone":"+34650000671",
   "email":"sanz.recuperacion@gmail.com",
   "areaServed":[{"@type":"City","name":"Valencia"},{"@type":"City","name":"Castellón de la Plana"}],
@@ -144,7 +144,9 @@
   .light .sec-head p{color:var(--char)}
 
   /* Tratamientos */
-  .tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:64px}
+  .tgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:22px;margin-top:64px}
+  .tgrid .tcard{grid-column:span 2}
+  .tgrid .tcard:nth-child(n+4){grid-column:span 3;aspect-ratio:16/11}
   .tcard{position:relative;aspect-ratio:3/4.3;border-radius:10px;overflow:hidden;color:var(--bone);isolation:isolate;
     background:radial-gradient(80% 60% at 70% 20%,rgba(194,163,107,.28),transparent 60%),linear-gradient(160deg,#1e2d4c,#0d1530)}
   .tcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease),filter .6s;filter:saturate(.85)}
@@ -300,7 +302,7 @@
   @media(max-width:960px){
     .menu,.nav-tel,.nav-cta .btn{display:none}
     .menu-btn{display:inline-flex}
-    .tgrid{grid-template-columns:1fr 1fr}
+    .tgrid{grid-template-columns:1fr 1fr}.tgrid .tcard,.tgrid .tcard:nth-child(n+4){grid-column:auto;aspect-ratio:3/4}.tgrid .tcard:last-child{grid-column:1/-1;aspect-ratio:16/10}
     .feature{grid-template-columns:1fr;text-align:left;padding:36px 30px;gap:20px}
     .heritage .wrap,.final-grid,.faq-grid{grid-template-columns:1fr;gap:48px}
     .foot{grid-template-columns:1fr 1fr}
@@ -309,7 +311,7 @@
     section{padding:88px 0}
     .wrap{padding:0 22px}
     .tgrid,.steps,.quotes,.assure{grid-template-columns:1fr}
-    .tcard{aspect-ratio:4/4.4}
+    .tgrid .tcard,.tgrid .tcard:nth-child(n+4),.tgrid .tcard:last-child{grid-column:auto;aspect-ratio:4/4.4}
     .guarantee{grid-template-columns:1fr;text-align:center;padding:40px 26px}.guarantee .gseal{margin:0 auto}
     .steps{gap:36px}
     .strip ul{grid-template-columns:1fr 1fr}
@@ -488,10 +490,15 @@
         <div class="tbody"><div class="num">04</div><h3>Osteopatía</h3>
           <div class="tmore"><div><p>Tratamos el origen y no solo el síntoma, para que el alivio dure y tu cuerpo vuelva a funcionar como debe.</p><p class="for">espalda, cuello, ciática, tensión crónica</p></div></div></div>
       </article>
+      <article class="tcard" tabindex="0">
+        <img src="https://images.pexels.com/videos/6023199/pictures/preview-0.jpg" alt="Paciente realizando ejercicios de rehabilitación guiados" loading="lazy" decoding="async" onerror="this.remove()">
+        <div class="tbody"><div class="num">05</div><h3>Fisioterapia</h3>
+          <div class="tmore"><div><p>Un fisioterapeuta colegiado diseña tu plan de recuperación, te guía en cada ejercicio y sigue tu evolución de cerca, sin que tengas que salir de casa.</p><p class="for">rehabilitación, lesiones, dolor que vuelve</p></div></div></div>
+      </article>
     </div>
 
     <div class="feature reveal">
-      <img src="https://images.pexels.com/videos/6023199/pictures/preview-0.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+      <img src="https://images.pexels.com/videos/7342153/pictures/preview-0.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">
       <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
       <div>
         <p class="eyebrow">Recuperación deportiva</p>
@@ -665,7 +672,7 @@
         <a href="#top" class="brand" aria-label="SANZ Recuperación"><span class="bz">SANZ</span><small>RECUPERACIÓN</small></a>
         <small>Terapias y recuperación a domicilio · 24 h<br>Valencia &amp; Castellón<br>Cuatro generaciones cuidando personas.</small>
       </div>
-      <div class="col"><h4>Tratamientos</h4><a href="#tratamientos">Terapia manual</a><a href="#tratamientos">Acupuntura</a><a href="#tratamientos">Neuromodulación</a><a href="#tratamientos">Osteopatía</a><a href="#tratamientos">Y más</a></div>
+      <div class="col"><h4>Tratamientos</h4><a href="#tratamientos">Terapia manual</a><a href="#tratamientos">Acupuntura</a><a href="#tratamientos">Neuromodulación</a><a href="#tratamientos">Osteopatía</a><a href="#tratamientos">Fisioterapia</a><a href="#tratamientos">Y más</a></div>
       <div class="col"><h4>SANZ</h4><a href="#familia">La Familia</a><a href="#circulo">El Círculo</a><a href="#opiniones">Opiniones</a><a href="#preguntas">Preguntas frecuentes</a><a href="garantia.html">Garantía de mejora</a></div>
       <div class="col"><h4>Contacto</h4><a href="tel:+34650000671">650 00 06 71</a><a href="https://wa.me/34650000671?text=Hola%20SANZ%2C%20me%20gustar%C3%ADa%20pedir%20cita." target="_blank" rel="noopener">WhatsApp</a><a href="mailto:sanz.recuperacion@gmail.com">sanz.recuperacion@gmail.com</a></div>
     </div>
