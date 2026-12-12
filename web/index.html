@@ -204,6 +204,39 @@
   .guarantee .cond{font-size:.72rem;color:var(--soft);opacity:.7;border-bottom:1px solid var(--line);white-space:nowrap}
   @media(max-width:960px){.guarantee{grid-template-columns:auto 1fr}.guarantee .cond{grid-column:1/-1}}
 
+  /* El dolor */
+  .pain{background:linear-gradient(180deg,var(--ink2) 0%,var(--ink) 100%);position:relative;overflow:hidden}
+  .pain-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+  .pain h2{font-size:clamp(2.2rem,4.8vw,3.6rem);margin:18px 0 26px;max-width:14ch}
+  .pain h2 em{color:var(--gold2)}
+  .pain .agit{color:var(--soft);font-size:1.08rem;max-width:46ch;margin-bottom:16px}
+  .pain .agit strong{color:var(--bone);font-weight:600}
+  .moments{list-style:none;border-top:1px solid var(--line)}
+  .moments li{padding:22px 0 22px 34px;border-bottom:1px solid var(--line);font-family:var(--display);font-size:clamp(1.15rem,1.8vw,1.4rem);font-weight:300;line-height:1.35;position:relative;color:var(--bone)}
+  .moments li::before{content:"";position:absolute;left:0;top:50%;width:16px;height:1px;background:var(--gold)}
+  .turn{margin-top:90px;text-align:center}
+  .turn p{font-family:var(--display);font-weight:300;font-size:clamp(1.7rem,3.6vw,2.7rem);line-height:1.2;max-width:24ch;margin:0 auto 34px}
+  .turn p em{color:var(--gold2)}
+
+  /* Comparativa */
+  .vs-table{margin-top:64px;border-radius:10px;overflow:hidden;border:1px solid var(--lineink)}
+  .vs-row{display:grid;grid-template-columns:1fr 1fr}
+  .vs-row>div{padding:24px 32px;display:flex;gap:14px;align-items:flex-start;font-size:.98rem}
+  .vs-row>div:first-child{background:var(--paper);color:var(--char)}
+  .vs-row>div:last-child{background:var(--ink);color:var(--bone)}
+  .vs-row+.vs-row>div:first-child{border-top:1px solid var(--lineink)}
+  .vs-row+.vs-row>div:last-child{border-top:1px solid var(--line)}
+  .vs-head>div{font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;font-weight:600;padding-top:20px;padding-bottom:20px}
+  .vs-head>div:last-child{color:var(--gold2)}
+  .vs-row .x,.vs-row .ok{flex:none;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;margin-top:1px}
+  .vs-row .x{border:1px solid rgba(15,23,48,.2);color:var(--char)}
+  .vs-row .ok{background:var(--gold);color:var(--ink);font-weight:700}
+  .vs-row b{font-weight:600}
+  .vs-row a{color:var(--gold2);border-bottom:1px solid var(--line)}
+  .vs-close{text-align:center;margin-top:40px;font-family:var(--display);font-size:clamp(1.3rem,2.4vw,1.7rem);color:var(--ink)}
+  @media(max-width:960px){.pain-grid{grid-template-columns:1fr;gap:40px}}
+  @media(max-width:720px){.vs-row>div{padding:16px 12px;gap:8px;font-size:.86rem;line-height:1.5}.vs-row .x,.vs-row .ok{width:18px;height:18px;font-size:.6rem}.vs-head>div{font-size:.6rem;letter-spacing:.16em}.turn{margin-top:64px}}
+
   /* Familia */
   .heritage{background:linear-gradient(180deg,var(--ink) 0%,var(--ink2) 100%)}
   .heritage .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:80px;align-items:center}
@@ -406,6 +439,7 @@
     <nav class="menu" aria-label="Principal">
       <a href="#tratamientos">Tratamientos</a>
       <a href="#como">Cómo funciona</a>
+      <a href="#diferencia">Por qué SANZ</a>
       <a href="#familia">La Familia</a>
       <a href="#preguntas">Preguntas</a>
       <a href="#contacto">Contacto</a>
@@ -420,6 +454,7 @@
 <nav class="mnav" id="mnav" aria-label="Menú móvil">
   <a href="#tratamientos">Tratamientos</a>
   <a href="#como">Cómo funciona</a>
+  <a href="#diferencia">Por qué SANZ</a>
   <a href="#familia">La Familia</a>
   <a href="#preguntas">Preguntas</a>
   <a href="#contacto">Contacto</a>
@@ -459,6 +494,31 @@
     <li><b>Valencia &amp; Castellón</b>y alrededores</li>
   </ul>
 </div>
+
+<!-- EL DOLOR -->
+<section class="pain" id="dolor">
+  <div class="wrap">
+    <div class="pain-grid">
+      <div class="reveal">
+        <p class="eyebrow">Lo sabemos</p>
+        <h2>Ese dolor no es normal. <em>Aunque ya te hayas acostumbrado.</em></h2>
+        <p class="agit">Empezó como una molestia. Algo que se iría solo. Pero no se fue: <strong>se quedó a vivir contigo</strong>.</p>
+        <p class="agit">Y mientras esperas a que mejore, tu cuerpo compensa. Otra zona carga más, cambias tu forma de moverte, y lo que era un dolor puntual se convierte, poco a poco, <strong>en tu nueva normalidad</strong>.</p>
+      </div>
+      <ul class="moments reveal">
+        <li>Te levantas y lo primero que notas no es el día. Es la espalda.</li>
+        <li>Has dejado de hacer cosas que te gustaban, «hasta que mejore».</li>
+        <li>Duermes peor, rindes menos y tienes menos paciencia.</li>
+        <li>Te tomas algo para aguantar el día. Y mañana, otra vez.</li>
+        <li>Y lo vas dejando, porque ir a una clínica con dolor es otra carga más.</li>
+      </ul>
+    </div>
+    <div class="turn reveal">
+      <p>No tiene por qué seguir así. <em>El cambio llama a tu puerta.</em></p>
+      <a href="https://wa.me/34650000671?text=Hola%20SANZ%2C%20me%20gustar%C3%ADa%20pedir%20cita.%20Te%20cuento%20mi%20caso%3A%20" class="btn" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Quiero dejar de convivir con mi dolor</a>
+    </div>
+  </div>
+</section>
 
 <!-- TRATAMIENTOS -->
 <section id="tratamientos" class="light">
@@ -549,6 +609,28 @@
       </div>
       <a class="cond" href="garantia.html">Ver condiciones</a>
     </div>
+  </div>
+</section>
+
+<!-- COMPARATIVA -->
+<!-- Comparamos con el modelo de clínica tradicional en general, sin nombrar a nadie: así es publicidad comparativa legal. -->
+<section class="light" id="diferencia">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">La diferencia</p>
+      <h2>La clínica de siempre te pide que vayas. Nosotros venimos.</h2>
+      <p>Durante años nos han hecho creer que recuperarse es esto: coger el coche con dolor, esperar tu turno y volver a casa peor de lo que llegaste. Hay otra manera.</p>
+    </div>
+    <div class="vs-table reveal" role="table" aria-label="Clínica tradicional frente a SANZ">
+      <div class="vs-row vs-head" role="row"><div role="columnheader">Lo de siempre</div><div role="columnheader">SANZ</div></div>
+      <div class="vs-row" role="row"><div role="cell"><span class="x" aria-hidden="true">✕</span><span>Conducir con dolor, buscar aparcamiento y esperar en una sala.</span></div><div role="cell"><span class="ok" aria-hidden="true">✓</span><span><b>Vamos a tu casa.</b> Tu única tarea es abrir la puerta.</span></div></div>
+      <div class="vs-row" role="row"><div role="cell"><span class="x" aria-hidden="true">✕</span><span>Horario de oficina. Si te duele un domingo, a esperar al lunes.</span></div><div role="cell"><span class="ok" aria-hidden="true">✓</span><span><b>24 horas</b>, también urgencias, noches y fines de semana.</span></div></div>
+      <div class="vs-row" role="row"><div role="cell"><span class="x" aria-hidden="true">✕</span><span>Te aplican la técnica que domina quien te toque ese día.</span></div><div role="cell"><span class="ok" aria-hidden="true">✓</span><span><b>La técnica exacta</b> para tu caso, en manos de quien mejor la domina.</span></div></div>
+      <div class="vs-row" role="row"><div role="cell"><span class="x" aria-hidden="true">✕</span><span>Terminas la sesión y hasta la próxima. Entre medias, estás solo.</span></div><div role="cell"><span class="ok" aria-hidden="true">✓</span><span><b>Ejercicios antes y seguimiento después.</b> Nunca te dejamos solo.</span></div></div>
+      <div class="vs-row" role="row"><div role="cell"><span class="x" aria-hidden="true">✕</span><span>Pagas igual, mejores o no.</span></div><div role="cell"><span class="ok" aria-hidden="true">✓</span><span><b>Si no notas mejoría, te devolvemos el dinero.</b> <a href="garantia.html">Ver condiciones</a></span></div></div>
+      <div class="vs-row" role="row"><div role="cell"><span class="x" aria-hidden="true">✕</span><span>Un número de historia más en una lista.</span></div><div role="cell"><span class="ok" aria-hidden="true">✓</span><span><b>Una familia</b> que lleva cuatro generaciones cuidando personas.</span></div></div>
+    </div>
+    <p class="vs-close reveal">No somos una clínica más. Por eso no tenemos clínica.</p>
   </div>
 </section>
 
