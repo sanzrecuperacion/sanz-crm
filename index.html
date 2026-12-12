@@ -15,9 +15,9 @@
   <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/react-is@18.2.0/umd/react-is.production.min.js">
   <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/prop-types@15.8.1/prop-types.min.js">
   <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/recharts@2.12.7/umd/Recharts.js">
-  <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js">
-  <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js">
-  <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js">
+  <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/12.19.0/firebase-app-compat.js">
+  <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/12.19.0/firebase-auth-compat.js">
+  <link rel="preload" as="script" href="https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore-compat.js">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Fuentes sin bloquear el pintado (antes, si Google Fonts tardaba, la pantalla se quedaba en blanco) -->
@@ -79,16 +79,16 @@
       tryNext(0);
     });
   }
-  var J = 'https://cdn.jsdelivr.net/npm/', U = 'https://unpkg.com/', G = 'https://www.gstatic.com/firebasejs/10.12.0/';
+  var J = 'https://cdn.jsdelivr.net/npm/', U = 'https://unpkg.com/', G = 'https://www.gstatic.com/firebasejs/12.19.0/';
   var LIBS = window.__SANZ_LIBS = {
     'React':      { urls: [J+'react@18.2.0/umd/react.production.min.js', U+'react@18.2.0/umd/react.production.min.js'], check: function(){ return typeof React !== 'undefined' && !!React.createElement; } },
     'react-is':   { urls: [J+'react-is@18.2.0/umd/react-is.production.min.js', U+'react-is@18.2.0/umd/react-is.production.min.js'], check: function(){ return typeof ReactIs !== 'undefined'; } },
     'PropTypes':  { urls: [J+'prop-types@15.8.1/prop-types.min.js', U+'prop-types@15.8.1/prop-types.min.js'], check: function(){ return typeof PropTypes !== 'undefined'; } },
-    'Firebase App':{ urls: [G+'firebase-app-compat.js', J+'firebase@10.12.0/firebase-app-compat.js'], check: function(){ return typeof firebase !== 'undefined' && !!firebase.initializeApp; } },
+    'Firebase App':{ urls: [G+'firebase-app-compat.js', J+'firebase@12.19.0/firebase-app-compat.js'], check: function(){ return typeof firebase !== 'undefined' && !!firebase.initializeApp; } },
     'ReactDOM':   { urls: [J+'react-dom@18.2.0/umd/react-dom.production.min.js', U+'react-dom@18.2.0/umd/react-dom.production.min.js'], check: function(){ return typeof ReactDOM !== 'undefined' && !!ReactDOM.createRoot; } },
     'Recharts':   { urls: [J+'recharts@2.12.7/umd/Recharts.js', U+'recharts@2.12.7/umd/Recharts.js'], check: function(){ return typeof Recharts !== 'undefined' && !!Recharts.BarChart; } },
-    'Firebase Auth':{ urls: [G+'firebase-auth-compat.js', J+'firebase@10.12.0/firebase-auth-compat.js'], check: function(){ return typeof firebase !== 'undefined' && !!firebase.auth; } },
-    'Firebase Firestore':{ urls: [G+'firebase-firestore-compat.js', J+'firebase@10.12.0/firebase-firestore-compat.js'], check: function(){ return typeof firebase !== 'undefined' && !!firebase.firestore; } }
+    'Firebase Auth':{ urls: [G+'firebase-auth-compat.js', J+'firebase@12.19.0/firebase-auth-compat.js'], check: function(){ return typeof firebase !== 'undefined' && !!firebase.auth; } },
+    'Firebase Firestore':{ urls: [G+'firebase-firestore-compat.js', J+'firebase@12.19.0/firebase-firestore-compat.js'], check: function(){ return typeof firebase !== 'undefined' && !!firebase.firestore; } }
   };
   Object.keys(LIBS).forEach(function(k){ LIBS[k].name = k; });
   function grupo(names) {
@@ -131,7 +131,7 @@ window.__startSanzApp = function() {
    ═══════════════════════════════════════════════════════════════════ *//* ── PALETA ─────────────────────────────────────────────────────── */const N='#0a1628',NL='#0f1e35',NM='#162942',ND='#050b16';const G='#c9a840',GX='#f5e7bd',GY='#6a7f98';const RD='#d14848',GN='#3fa978',BL='#4a8edb',PR='#9b7fd4';const FD='"Playfair Display",Georgia,serif';const FB='"Manrope",-apple-system,sans-serif';/* ── CONSTANTES ─────────────────────────────────────────────────── */const SVCS=['Masaje deportivo','Masaje relajante','Masaje terapéutico','Liberación miofascial','Punción seca','Electroterapia','Termoterapia','Crioterapia','Vendaje neuromuscular','Movilización articular','Estiramientos','Rehabilitación','Masaje descontracturante','Drenaje linfático','Otro'];const DURS=[30,45,60,75,90,120];const MES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];const MES_S=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];const DDS=['Lu','Ma','Mi','Ju','Vi','Sá','Do'];const HRS=Array.from({length:24},(_,i)=>{const _h=(i+8)%24;return String(_h).padStart(2,'0')+':00';});/* Horario comercial: 9-14 y 16-21. Todo lo demás es urgencia. */const isUrgencia=(hora,fecha)=>{const h=parseInt((hora||'').slice(0,2));if(isNaN(h))return false;let _dow=1;if(fecha){try{const _d=new Date(fecha+'T00:00:00');if(!isNaN(_d.getTime()))_dow=_d.getDay();}catch(e){}}if(_dow===0)return true;if(_dow===6)return h<8||h>=13;return h<8||h>=20;};/* Especialidades del equipo */const ESPECIALIDADES=['Recuperación muscular','Quiromasaje','Fisioterapia','Psicología','Entrenamiento personal','Nutrición','Osteopatía','Marketing','Otros'];/* Modalidades de sesión */const MODALIDADES=[{k:'presencial',l:'🏠 Presencial',c:'#3fa978'},{k:'online',l:'💻 Online',c:'#4a8edb'},{k:'domicilio',l:'🚗 A domicilio',c:'#9b7fd4'}];/* Paleta de colores para asignar a terapeutas */const COLORES_TERAPEUTA=['#c9a840','#3fa978','#4a8edb','#d14848','#9b7fd4','#e8c870','#6a7f98','#f57f5e','#2ab3b3','#d97ab8'];/* Terapeuta por defecto (el titular / dueño del negocio) */const TERAPEUTA_DEFAULT={id:'main',nombre:'Principal',especialidad:'Recuperación muscular',color:'#c9a840',telefono:'',email:'',comision:100,/* el titular se queda el 100% */activo:true,notas:'',rol:'admin'/* admin o terapeuta */};/* ═══ MODELOS DE COBRO PARA PERSONA DE MARKETING ═══
    El admin elige cómo paga al marketinero. Los 4 modelos cubren las opciones más comunes. */const MKT_MODELOS=[{k:'fijo',l:'Fijo mensual',desc:'Cobra una cantidad fija al mes'},{k:'por_cliente',l:'Por cliente nuevo captado',desc:'Cobra X € por cada cliente nuevo que entra'},{k:'porcentaje',l:'% sobre lo que facturan sus clientes la primera vez',desc:'Cobra un % sobre la primera facturación de cada cliente que captó'},{k:'mixto',l:'Mixto (base fija + bonus por cliente)',desc:'Base mensual + bonus por cliente captado'}];/* Mapeo: especialidad del terapeuta → key de sector del cliente */const ESPECIALIDAD_A_SECTOR={'Recuperación muscular':'recuperacion_muscular','Quiromasaje':'recuperacion_muscular','Fisioterapia':'fisioterapia','Psicología':'psicologia','Entrenamiento personal':'entrenamiento','Nutrición':'nutricion','Osteopatía':'recuperacion_muscular','Otros':null};/* Devuelve el sector (key) que corresponde a un terapeuta */const sectorDeTerapeuta=t=>{if(!t)return null;return ESPECIALIDAD_A_SECTOR[t.especialidad]||null;};/* Métodos de pago */const MET_PAGO=[{k:'efectivo',l:'💵 Efectivo',c:'#3fa978'},{k:'bizum',l:'📱 Bizum',c:'#4a8edb'},{k:'tarjeta',l:'💳 Tarjeta',c:'#9b7fd4'},{k:'transferencia',l:'🏦 Transferencia',c:'#c9a840'},{k:'paypal',l:'🅿️ PayPal',c:'#e8c870'},{k:'pendiente',l:'⏳ Pendiente',c:'#d14848'}];/* Ajustes de la empresa *//* Canales de adquisición de clientes — para analítica de marketing */const CANALES=[{k:'recomendacion',l:'👥 Recomendación',c:'#3fa978',desc:'Cliente trajo a otro'},{k:'instagram',l:'📸 Instagram',c:'#e1306c',desc:'Stories, posts, reels'},{k:'facebook',l:'📘 Facebook',c:'#1877f2',desc:'Posts, anuncios, grupos'},{k:'tiktok',l:'🎵 TikTok',c:'#ff0050',desc:'Vídeos virales'},{k:'google',l:'🔍 Google',c:'#4a8edb',desc:'Búsqueda + Google Maps'},{k:'google_ads',l:'💰 Google Ads',c:'#fbbc04',desc:'Anuncios pagados'},{k:'whatsapp',l:'💬 WhatsApp',c:'#25d366',desc:'Estado, grupos'},{k:'web',l:'🌐 Web propia',c:'#9b7fd4',desc:'Visita y contacta'},{k:'folleto',l:'📄 Folleto/Cartel',c:'#c9a840',desc:'Físico, impreso'},{k:'evento',l:'🎪 Evento/Feria',c:'#f57f5e',desc:'Stand, demostración'},{k:'gimnasio',l:'💪 Gimnasio',c:'#2ab3b3',desc:'Acuerdo con gym'},{k:'medico',l:'🩺 Médico/Fisio',c:'#e83e8c',desc:'Derivación profesional'},{k:'pasaba',l:'🚶 Pasaba por aquí',c:'#6a7f98',desc:'Ve el local'},{k:'otro',l:'❓ Otro',c:'#888',desc:'Sin clasificar'}];const CANALES_PAGO=['google_ads','instagram','facebook','tiktok','folleto','evento'];/* Etiquetas predefinidas para clientes (ampliable) *//* Especialidades de la ficha del cliente — cada una despliega sus preguntas */const ESPECIALIDADES_CLIENTE=[{k:'recuperacion_muscular',l:'💪 Recuperación muscular',c:'#c9a840',desc:'Masaje, descarga, recuperación post-esfuerzo'},{k:'fisioterapia',l:'🩺 Fisioterapia',c:'#9b7fd4',desc:'Tratamiento por fisioterapeuta colegiado'},{k:'nutricion',l:'🥗 Nutrición',c:'#3fa978',desc:'Plan nutricional por dietista-nutricionista'},{k:'entrenamiento',l:'🏋️ Entrenamiento personal',c:'#d14848',desc:'Plan de entrenamiento personalizado'},{k:'psicologia',l:'🧠 Psicología',c:'#7fc8e8',desc:'Atención por psicólogo colegiado'}];const ETIQUETAS_CLIENTE=[{k:'vip',l:'⭐ VIP',c:'#c9a840'},{k:'amigos',l:'💛 Amigos',c:'#ffb74d'},{k:'deportista',l:'🏃 Deportista',c:'#3fa978'},{k:'mayor',l:'👴 Mayor 65',c:'#9b7fd4'},{k:'embarazada',l:'🤰 Embarazada',c:'#e83e8c'},{k:'postcirugia',l:'🩹 Post-cirugía',c:'#d14848'},{k:'frecuente',l:'🔁 Frecuente',c:'#4a8edb'},{k:'nuevo',l:'🆕 Nuevo',c:'#2ab3b3'},{k:'corporativo',l:'🏢 Corporativo',c:'#6a7f98'},{k:'familia',l:'👨‍👩‍👧 Familia',c:'#f57f5e'},{k:'recomendador',l:'🤝 Recomienda',c:'#fbbc04'}];/* ═══ VERSIÓN Y CHANGELOG ═══
    Al lanzar una versión nueva, AÑADIR aquí arriba con los cambios.
-   Si el usuario tiene una "ultimaVersionVista" anterior, le sale el cartelito. */const VERSION_CRM='2026.12.13';const CHANGELOG=[{v:'2026.12.13',fecha:'2026-12-12',cambios:['📊 Finanzas: el beneficio neto y el margen restan ahora las comisiones que ha generado cada terapeuta ese mes (igual que el panel de inicio), no solo lo que ya les has pagado.','👥 Equipo: si pones 0% en el porcentaje de un colaborador ya no se trata como 100%.','📲 WhatsApp: los teléfonos guardados sin +34, con guiones o con 0034 se abren bien en WhatsApp.','🧾 Facturas y tickets: la numeración mira también las facturas existentes, para que nunca salgan dos con el mismo número aunque uses dos dispositivos. Las facturas con IVA 0% ya no se imprimen como 21%.','📅 Inicio: «Citas hoy» ya no cuenta las canceladas ni la lista de espera.','⭐ Encuestas: el contador de Mi panel y el de Inicio coinciden con la pestaña Encuestas (solo tratamientos cerrados y aún sin enviar).','📣 Marketing, Reactivación y Seguimiento: las citas canceladas, ausencias y lista de espera ya no cuentan como visitas.']},{v:'2026.12.12',fecha:'2026-12-12',cambios:[
+   Si el usuario tiene una "ultimaVersionVista" anterior, le sale el cartelito. */const VERSION_CRM='2026.12.14';const CHANGELOG=[{v:'2026.12.14',fecha:'2026-12-12',cambios:['🛠️ Arreglado el aviso rojo «Error guardando settings: INTERNAL ASSERTION FAILED» que salía en iPhone: se actualiza Firebase a una versión que corrige varios fallos de Safari.','📥 Bandeja de salida: cada cambio se apunta primero en el dispositivo y solo se borra cuando la nube lo confirma. Si la conexión con Firebase se cuelga, el CRM se reconecta solo y vuelve a subir lo pendiente: no se pierde nada.']},{v:'2026.12.13',fecha:'2026-12-12',cambios:['📊 Finanzas: el beneficio neto y el margen restan ahora las comisiones que ha generado cada terapeuta ese mes (igual que el panel de inicio), no solo lo que ya les has pagado.','👥 Equipo: si pones 0% en el porcentaje de un colaborador ya no se trata como 100%.','📲 WhatsApp: los teléfonos guardados sin +34, con guiones o con 0034 se abren bien en WhatsApp.','🧾 Facturas y tickets: la numeración mira también las facturas existentes, para que nunca salgan dos con el mismo número aunque uses dos dispositivos. Las facturas con IVA 0% ya no se imprimen como 21%.','📅 Inicio: «Citas hoy» ya no cuenta las canceladas ni la lista de espera.','⭐ Encuestas: el contador de Mi panel y el de Inicio coinciden con la pestaña Encuestas (solo tratamientos cerrados y aún sin enviar).','📣 Marketing, Reactivación y Seguimiento: las citas canceladas, ausencias y lista de espera ya no cuentan como visitas.']},{v:'2026.12.12',fecha:'2026-12-12',cambios:[
 '📋 Copiar cita en VARIAS fechas: al pulsar Copiar, la cita se queda copiada 15 minutos (aunque cambies de pestaña). Toca todos los huecos que quieras y pulsa Terminar al acabar.',
 '💶 Pack + factura ya no duplica el ingreso: al registrar el pago de un pack se crea un ticket; si luego haces la factura de ese cliente, te ofrece CONVERTIR ese ticket en factura en vez de sumar otra. Y si hiciste la factura antes, al pagar el pack te ofrece vincularla.',
 '🔗 Al completar una cita que gasta sesión de un pack, la cita queda vinculada al pack (antes se perdía el vínculo).']},{v:'2026.12.11',fecha:'2026-12-11',cambios:[
@@ -661,27 +661,86 @@ function _commitLocal(key,val){
   _mem[key]=val;
   try{localStorage.setItem('sanz_'+key,JSON.stringify(val));}catch(e){}
 }
+/* ===== Bandeja de salida (outbox) =====
+   Cada cambio se apunta en este dispositivo ANTES de subirlo y solo se borra
+   cuando Firebase confirma. Si la subida falla (sin red, Firebase colgado en
+   Safari...), se vuelve a aplicar sola al abrir el CRM otra vez. */
+const _FATAL=/INTERNAL ASSERTION|Unexpected state|Indexed ?D(ata)?b(ase)?|database server lost|client has already been terminated/i;
+function _pendGet(key){try{const v=localStorage.getItem('sanz_pend_'+key);return v?JSON.parse(v):null;}catch(e){return null;}}
+function _pendPut(key,p){try{if(p)localStorage.setItem('sanz_pend_'+key,JSON.stringify(p));else localStorage.removeItem('sanz_pend_'+key);}catch(e){}}
+function _pendMerge(key,mode,delta){
+  let p=_pendGet(key);
+  if(!p||p.m!==mode)p={m:mode,u:[],d:[],s:{},x:[],n:0};
+  const S=x=>String(x);
+  if(mode==='array'){
+    const um=new Map((p.u||[]).map(it=>[S(it.id),it]));let dl=(p.d||[]).slice();
+    delta.u.forEach(it=>{um.set(S(it.id),it);dl=dl.filter(x=>S(x)!==S(it.id));});
+    delta.d.forEach(id=>{um.delete(S(id));if(!dl.some(x=>S(x)===S(id)))dl.push(id);});
+    p.u=[...um.values()];p.d=dl;
+  }else{
+    p.s=p.s||{};p.x=p.x||[];
+    Object.keys(delta.s).forEach(k=>{p.s[k]=delta.s[k];p.x=p.x.filter(x=>x!==k);});
+    delta.x.forEach(k=>{delete p.s[k];if(!p.x.includes(k))p.x.push(k);});
+  }
+  p.n=(p.n||0)+1;
+  _pendPut(key,p);
+  return p;
+}
+function _pendDone(key,n){const p=_pendGet(key);if(p&&p.n===n)_pendPut(key,null);}
+let _fsRecovering=false;const _bootT=Date.now();
+function _fsRecover(why){
+  console.warn('[SANZ] Firebase se ha bloqueado:',why);
+  if(_fsRecovering)return;_fsRecovering=true;
+  let last=0;try{last=+sessionStorage.getItem('sanz_fsreload')||0;}catch(e){}
+  const reload=()=>{try{sessionStorage.setItem('sanz_fsreload',String(Date.now()));}catch(e){}location.reload();};
+  /* Recién abierto: recargamos solos (no hay nada a medio escribir). */
+  if(Date.now()-_bootT<25000&&Date.now()-last>120000){setTimeout(reload,600);return;}
+  try{
+    const el=document.createElement('div');
+    el.textContent='🔄 Conexión con la nube interrumpida. Tus cambios están a salvo en este dispositivo. Toca aquí para reconectar.';
+    el.style.cssText='position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:99999;background:#c98a1b;color:#fff;padding:12px 18px;border-radius:12px;font:600 14px system-ui;max-width:90vw;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer;text-align:center';
+    el.onclick=reload;document.body.appendChild(el);
+  }catch(e){}
+  /* Al volver a la app desde segundo plano, reconectamos solos. */
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reload();});
+}
+window.addEventListener('unhandledrejection',ev=>{const m=String((ev.reason&&ev.reason.message)||ev.reason||'');if(_FATAL.test(m)&&/firestore|indexed/i.test(m))_fsRecover(m);});
+window.addEventListener('error',ev=>{const m=String(ev.message||'');if(_FATAL.test(m)&&/firestore|indexed/i.test(m))_fsRecover(m);});
 async function _doSet(key,value,opts){
   const user=firebase.auth().currentUser;
   if(!user)return;
   const replace=opts&&opts.replace;
-  const mode=replace?'replace':_isIdArray(value)?'array':(_isPlainObj(value)?'obj':'replace');
-  const plan=mode==='array'?_plan(key,value):null;
-  const prevObj=mode==='obj'?_mem[key]:null;
+  const flush=opts&&opts.flush;
+  let pend=null,plan=null,mode;
+  if(flush){pend=_pendGet(key);if(!pend)return;mode=pend.m;}
+  else{
+    mode=replace?'replace':_isIdArray(value)?'array':(_isPlainObj(value)?'obj':'replace');
+    plan=mode==='array'?_plan(key,value):null;
+    const prevObj=mode==='obj'?_mem[key]:null;
+    if(mode==='array'){
+      const conv=key==='clients'?_lightItem:(x=>x);
+      pend=_pendMerge(key,'array',{u:[...plan.ups.values()].map(conv),d:[...plan.dels]});
+    }else if(mode==='obj'){
+      const p=_isPlainObj(prevObj)?prevObj:{};const ds={},dx=[];
+      new Set([...Object.keys(p),...Object.keys(value)]).forEach(k=>{if(JSON.stringify(p[k])!==JSON.stringify(value[k])){if(value[k]===undefined)dx.push(k);else ds[k]=value[k];}});
+      pend=_pendMerge(key,'obj',{s:ds,x:dx});
+    }else _pendPut(key,null);
+  }
+  const pendN=pend?pend.n:0;
   const compute=server=>{
-    if(mode==='array')return _applyPlan(key,server,plan);
-    if(mode==='obj')return _applyObj(server,prevObj,value);
+    if(mode==='array')return _applyPlan(key,server,{ups:new Map((pend.u||[]).map(it=>[it.id,it])),dels:new Set(pend.d||[])});
+    if(mode==='obj'){const out={...(_isPlainObj(server)?server:{})};Object.assign(out,pend.s||{});(pend.x||[]).forEach(k=>{delete out[k];});return out;}
     return key==='clients'&&Array.isArray(value)?value.map(_lightItem):value;
   };
   /* firmas de los clientes tocados */
-  if(key==='clients'&&Array.isArray(value)){
+  if(!flush&&key==='clients'&&Array.isArray(value)){
     const touched=mode==='array'?[...plan.ups.values()]:value;
     const {sigs}=_splitClients(touched);
     _writeFirmaDocs(_ref,sigs).catch(()=>{});
   }
   let result;
   const online=typeof navigator==='undefined'||navigator.onLine!==false;
-  let ok=false;
+  let ok=false,fatal=false;
   if(online){
     try{
       await _db().runTransaction(async tx=>{
@@ -696,10 +755,12 @@ async function _doSet(key,value,opts){
         _writeOps(key,result,prevParts).forEach(o=>o.del?tx.delete(o.ref):tx.set(o.ref,o.data));
       });
       ok=true;
+      _pendDone(key,pendN);
     }catch(e){
       const code=(e&&e.code)||'';
+      if(_FATAL.test((e&&e.message)||'')){fatal=true;_fsRecover(e&&e.message);}
       if(code==='permission-denied'){_syncError('Firebase ha rechazado el guardado de "'+key+'" (permisos). Revisa las reglas de Firestore.');return;}
-      if(code==='invalid-argument'||/longer than|exceeds|maximum/i.test((e&&e.message)||'')){_syncError('No se pudo guardar "'+key+'": un registro es demasiado grande ('+((e&&e.message)||'')+')');return;}
+      if(code==='invalid-argument'||/longer than|exceeds|maximum/i.test((e&&e.message)||'')){_pendPut(key,null);_syncError('No se pudo guardar "'+key+'": un registro es demasiado grande ('+((e&&e.message)||'')+')');return;}
       console.warn('STORE transacción '+key+' falló ('+code+'), uso escritura sin conexión:',e&&e.message);
     }
   }
@@ -710,15 +771,17 @@ async function _doSet(key,value,opts){
     if(base===undefined){try{const v=localStorage.getItem('sanz_'+key);if(v)base=JSON.parse(v);}catch(e){}}
     if(key==='clients'&&Array.isArray(base))base=base.map(_lightItem);
     result=compute(base);
-    let prevParts=0;try{const c=await _ref(key).get({source:'cache'});if(c.exists)prevParts=c.data().parts||0;}catch(e){}
-    const b=_db().batch();
-    _writeOps(key,result,prevParts).forEach(o=>o.del?b.delete(o.ref):b.set(o.ref,o.data));
-    b.commit().catch(e=>_syncError('No se pudo guardar "'+key+'" en la nube: '+((e&&e.message)||e)));
+    let prevParts=0;if(!fatal){try{const c=await _ref(key).get({source:'cache'});if(c.exists)prevParts=c.data().parts||0;}catch(e){}}
+    if(!fatal)try{
+      const b=_db().batch();
+      _writeOps(key,result,prevParts).forEach(o=>o.del?b.delete(o.ref):b.set(o.ref,o.data));
+      b.commit().then(()=>_pendDone(key,pendN)).catch(e=>{if(_FATAL.test((e&&e.message)||''))_fsRecover(e.message);else _syncError('No se pudo guardar "'+key+'" en la nube: '+((e&&e.message)||e));});
+    }catch(e){if(_FATAL.test((e&&e.message)||''))_fsRecover(e.message);else throw e;}
   }
   /* Registrar lo que este guardado subió con la generación de su base: así un
      guardado posterior hecho con esta misma lista no borra lo que otros
      añadieron mientras tanto. */
-  if(mode==='array'){
+  if(mode==='array'&&plan){
     const g=plan.maxG<0?0:plan.maxG;
     const seen=_seen[key]||(_seen[key]=new Map());
     plan.ups.forEach((it,id)=>{try{_reg.set(it,{g,f:JSON.stringify(it)});}catch(e){}if(!seen.has(id))seen.set(id,g);});
@@ -727,7 +790,7 @@ async function _doSet(key,value,opts){
   _register(key,full);
   _commitLocal(key,full);
 }
-const STORE={
+const _flushed={};const STORE={
 async get(key){
   /* 1) Memoria (último snapshot en tiempo real). 2) Copia local → instantáneo.
      3) Solo si no hay nada local, se pregunta a Firebase. */
@@ -757,7 +820,7 @@ async set(key,value,opts){
   try{localStorage.setItem('sanz_'+key,JSON.stringify(value));}catch(e){console.warn('STORE.set localStorage:',e.message);}
   /* Cola por clave: los guardados se aplican en orden */
   const prev=_queues[key]||Promise.resolve();
-  const p=prev.catch(()=>{}).then(()=>_doSet(key,value,opts)).catch(e=>{_syncError('Error guardando "'+key+'": '+((e&&e.message)||e));});
+  const p=prev.catch(()=>{}).then(()=>_doSet(key,value,opts)).catch(e=>{const m=(e&&e.message)||String(e);if(_FATAL.test(m)){_fsRecover(m);return;}_syncError('Error guardando "'+key+'": '+m);});
   _queues[key]=p;
   /* No bloqueamos la interfaz más de 4s aunque la red vaya lenta: el guardado sigue en segundo plano */
   await Promise.race([p,new Promise(r=>setTimeout(r,4000))]);
@@ -766,6 +829,7 @@ subscribe(key,callback){
   try{
     const user=firebase.auth().currentUser;
     if(!user)return()=>{};
+    if(_pendGet(key)&&!_flushed[key]){_flushed[key]=true;setTimeout(()=>{const prev=_queues[key]||Promise.resolve();_queues[key]=prev.catch(()=>{}).then(()=>_doSet(key,undefined,{flush:true})).catch(e=>console.warn('STORE reenvío',key,e&&e.message));},1500);}
     let mainData=null;const partData=[];const partUnsubs=[];let alive=true;
     const deliver=async()=>{
       let val=_assemble(mainData,partData);
@@ -787,7 +851,7 @@ subscribe(key,callback){
       for(let i=partUnsubs.length;i<n;i++){
         const idx=i;
         partUnsubs.push(_ref(key+'__p'+idx).onSnapshot(d=>{partData[idx]=d.exists?d.data():null;deliver();},
-          err=>console.warn('STORE.subscribe parte',key,idx,err.message)));
+          err=>{console.warn('STORE.subscribe parte',key,idx,err.message);if(_FATAL.test(err.message||''))_fsRecover(err.message);}));
       }
     };
     const unsubMain=_ref(key).onSnapshot(doc=>{
@@ -795,7 +859,7 @@ subscribe(key,callback){
       mainData=doc.data();
       syncParts(mainData.parts>0?mainData.parts:0);
       deliver();
-    },err=>console.warn('STORE.subscribe error en',key,':',err.message));
+    },err=>{console.warn('STORE.subscribe error en',key,':',err.message);if(_FATAL.test(err.message||''))_fsRecover(err.message);});
     return()=>{alive=false;try{unsubMain();}catch(e){}partUnsubs.forEach(u=>{try{u();}catch(e){}});};
   }catch(e){console.warn('STORE.subscribe:',e.message);return()=>{};}
 }
