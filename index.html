@@ -141,7 +141,7 @@ window.__startSanzApp = function() {
    ═══════════════════════════════════════════════════════════════════ *//* ── PALETA ─────────────────────────────────────────────────────── */const N='#0a1628',NL='#0f1e35',NM='#162942',ND='#050b16';const G='#c9a840',GX='#f5e7bd',GY='#6a7f98';const RD='#d14848',GN='#3fa978',BL='#4a8edb',PR='#9b7fd4';const FD='"Playfair Display",Georgia,serif';const FB='"Manrope",-apple-system,sans-serif';/* ── CONSTANTES ─────────────────────────────────────────────────── */const SVCS=['Masaje deportivo','Masaje relajante','Masaje terapéutico','Liberación miofascial','Punción seca','Electroterapia','Termoterapia','Crioterapia','Vendaje neuromuscular','Movilización articular','Estiramientos','Rehabilitación','Masaje descontracturante','Drenaje linfático','Otro'];const DURS=[30,45,60,75,90,120];const MES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];const MES_S=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];const DDS=['Lu','Ma','Mi','Ju','Vi','Sá','Do'];const HRS=Array.from({length:24},(_,i)=>{const _h=(i+8)%24;return String(_h).padStart(2,'0')+':00';});/* Horario comercial: 9-14 y 16-21. Todo lo demás es urgencia. */const isUrgencia=(hora,fecha)=>{const h=parseInt((hora||'').slice(0,2));if(isNaN(h))return false;let _dow=1;if(fecha){try{const _d=new Date(fecha+'T00:00:00');if(!isNaN(_d.getTime()))_dow=_d.getDay();}catch(e){}}if(_dow===0)return true;if(_dow===6)return h<8||h>=13;return h<8||h>=20;};/* Especialidades del equipo */const ESPECIALIDADES=['Recuperación muscular','Quiromasaje','Fisioterapia','Psicología','Entrenamiento personal','Nutrición','Osteopatía','Marketing','Otros'];/* Modalidades de sesión */const MODALIDADES=[{k:'presencial',l:'🏠 Presencial',c:'#3fa978'},{k:'online',l:'💻 Online',c:'#4a8edb'},{k:'domicilio',l:'🚗 A domicilio',c:'#9b7fd4'}];/* Paleta de colores para asignar a terapeutas */const COLORES_TERAPEUTA=['#c9a840','#3fa978','#4a8edb','#d14848','#9b7fd4','#e8c870','#6a7f98','#f57f5e','#2ab3b3','#d97ab8'];/* Terapeuta por defecto (el titular / dueño del negocio) */const TERAPEUTA_DEFAULT={id:'main',nombre:'Principal',especialidad:'Recuperación muscular',color:'#c9a840',telefono:'',email:'',comision:100,/* el titular se queda el 100% */activo:true,notas:'',rol:'admin'/* admin o terapeuta */};/* ═══ MODELOS DE COBRO PARA PERSONA DE MARKETING ═══
    El admin elige cómo paga al marketinero. Los 4 modelos cubren las opciones más comunes. */const MKT_MODELOS=[{k:'fijo',l:'Fijo mensual',desc:'Cobra una cantidad fija al mes'},{k:'por_cliente',l:'Por cliente nuevo captado',desc:'Cobra X € por cada cliente nuevo que entra'},{k:'porcentaje',l:'% sobre lo que facturan sus clientes la primera vez',desc:'Cobra un % sobre la primera facturación de cada cliente que captó'},{k:'mixto',l:'Mixto (base fija + bonus por cliente)',desc:'Base mensual + bonus por cliente captado'}];/* Mapeo: especialidad del terapeuta → key de sector del cliente */const ESPECIALIDAD_A_SECTOR={'Recuperación muscular':'recuperacion_muscular','Quiromasaje':'recuperacion_muscular','Fisioterapia':'fisioterapia','Psicología':'psicologia','Entrenamiento personal':'entrenamiento','Nutrición':'nutricion','Osteopatía':'recuperacion_muscular','Otros':null};/* Devuelve el sector (key) que corresponde a un terapeuta */const sectorDeTerapeuta=t=>{if(!t)return null;return ESPECIALIDAD_A_SECTOR[t.especialidad]||null;};/* Métodos de pago */const MET_PAGO=[{k:'efectivo',l:'💵 Efectivo',c:'#3fa978'},{k:'bizum',l:'📱 Bizum',c:'#4a8edb'},{k:'tarjeta',l:'💳 Tarjeta',c:'#9b7fd4'},{k:'transferencia',l:'🏦 Transferencia',c:'#c9a840'},{k:'paypal',l:'🅿️ PayPal',c:'#e8c870'},{k:'pendiente',l:'⏳ Pendiente',c:'#d14848'}];/* Ajustes de la empresa *//* Canales de adquisición de clientes — para analítica de marketing */const CANALES=[{k:'recomendacion',l:'👥 Recomendación',c:'#3fa978',desc:'Cliente trajo a otro'},{k:'instagram',l:'📸 Instagram',c:'#e1306c',desc:'Stories, posts, reels'},{k:'facebook',l:'📘 Facebook',c:'#1877f2',desc:'Posts, anuncios, grupos'},{k:'tiktok',l:'🎵 TikTok',c:'#ff0050',desc:'Vídeos virales'},{k:'google',l:'🔍 Google',c:'#4a8edb',desc:'Búsqueda + Google Maps'},{k:'google_ads',l:'💰 Google Ads',c:'#fbbc04',desc:'Anuncios pagados'},{k:'whatsapp',l:'💬 WhatsApp',c:'#25d366',desc:'Estado, grupos'},{k:'web',l:'🌐 Web propia',c:'#9b7fd4',desc:'Visita y contacta'},{k:'folleto',l:'📄 Folleto/Cartel',c:'#c9a840',desc:'Físico, impreso'},{k:'evento',l:'🎪 Evento/Feria',c:'#f57f5e',desc:'Stand, demostración'},{k:'gimnasio',l:'💪 Gimnasio',c:'#2ab3b3',desc:'Acuerdo con gym'},{k:'medico',l:'🩺 Médico/Fisio',c:'#e83e8c',desc:'Derivación profesional'},{k:'pasaba',l:'🚶 Pasaba por aquí',c:'#6a7f98',desc:'Ve el local'},{k:'otro',l:'❓ Otro',c:'#888',desc:'Sin clasificar'}];const CANALES_PAGO=['google_ads','instagram','facebook','tiktok','folleto','evento'];/* Etiquetas predefinidas para clientes (ampliable) *//* Especialidades de la ficha del cliente — cada una despliega sus preguntas */const ESPECIALIDADES_CLIENTE=[{k:'recuperacion_muscular',l:'💪 Recuperación muscular',c:'#c9a840',desc:'Masaje, descarga, recuperación post-esfuerzo'},{k:'fisioterapia',l:'🩺 Fisioterapia',c:'#9b7fd4',desc:'Tratamiento por fisioterapeuta colegiado'},{k:'nutricion',l:'🥗 Nutrición',c:'#3fa978',desc:'Plan nutricional por dietista-nutricionista'},{k:'entrenamiento',l:'🏋️ Entrenamiento personal',c:'#d14848',desc:'Plan de entrenamiento personalizado'},{k:'psicologia',l:'🧠 Psicología',c:'#7fc8e8',desc:'Atención por psicólogo colegiado'}];const ETIQUETAS_CLIENTE=[{k:'vip',l:'⭐ VIP',c:'#c9a840'},{k:'amigos',l:'💛 Amigos',c:'#ffb74d'},{k:'deportista',l:'🏃 Deportista',c:'#3fa978'},{k:'mayor',l:'👴 Mayor 65',c:'#9b7fd4'},{k:'embarazada',l:'🤰 Embarazada',c:'#e83e8c'},{k:'postcirugia',l:'🩹 Post-cirugía',c:'#d14848'},{k:'frecuente',l:'🔁 Frecuente',c:'#4a8edb'},{k:'nuevo',l:'🆕 Nuevo',c:'#2ab3b3'},{k:'corporativo',l:'🏢 Corporativo',c:'#6a7f98'},{k:'familia',l:'👨‍👩‍👧 Familia',c:'#f57f5e'},{k:'recomendador',l:'🤝 Recomienda',c:'#fbbc04'}];/* ═══ VERSIÓN Y CHANGELOG ═══
    Al lanzar una versión nueva, AÑADIR aquí arriba con los cambios.
-   Si el usuario tiene una "ultimaVersionVista" anterior, le sale el cartelito. */const VERSION_CRM='2026.12.16';const CHANGELOG=[{v:'2026.12.16',fecha:'2026-12-12',cambios:['🚨 Arreglado un fallo grave: un código antiguo de «migración» podía sobrescribir la nube con la copia vieja de un dispositivo si al arrancar no conseguía leer la nube. Queda desactivado para siempre.','🛟 Rescate automático: si la nube llega con clientes, citas u otros datos de menos respecto a lo que tenía este dispositivo, se guarda una copia y se recupera lo que falta. Si el borrado se hizo a propósito desde otro dispositivo, solo se avisa y tú decides.']},{v:'2026.12.15',fecha:'2026-12-12',cambios:['🚀 Arreglado el error «No se pudo cargar: window.__startSanzApp is not a function» al abrir el CRM en el móvil: ahora espera a que la página esté leída del todo antes de arrancar.']},{v:'2026.12.14',fecha:'2026-12-12',cambios:['🛠️ Arreglado el aviso rojo «Error guardando settings: INTERNAL ASSERTION FAILED» que salía en iPhone: se actualiza Firebase a una versión que corrige varios fallos de Safari.','📥 Bandeja de salida: cada cambio se apunta primero en el dispositivo y solo se borra cuando la nube lo confirma. Si la conexión con Firebase se cuelga, el CRM se reconecta solo y vuelve a subir lo pendiente: no se pierde nada.']},{v:'2026.12.13',fecha:'2026-12-12',cambios:['📊 Finanzas: el beneficio neto y el margen restan ahora las comisiones que ha generado cada terapeuta ese mes (igual que el panel de inicio), no solo lo que ya les has pagado.','👥 Equipo: si pones 0% en el porcentaje de un colaborador ya no se trata como 100%.','📲 WhatsApp: los teléfonos guardados sin +34, con guiones o con 0034 se abren bien en WhatsApp.','🧾 Facturas y tickets: la numeración mira también las facturas existentes, para que nunca salgan dos con el mismo número aunque uses dos dispositivos. Las facturas con IVA 0% ya no se imprimen como 21%.','📅 Inicio: «Citas hoy» ya no cuenta las canceladas ni la lista de espera.','⭐ Encuestas: el contador de Mi panel y el de Inicio coinciden con la pestaña Encuestas (solo tratamientos cerrados y aún sin enviar).','📣 Marketing, Reactivación y Seguimiento: las citas canceladas, ausencias y lista de espera ya no cuentan como visitas.']},{v:'2026.12.12',fecha:'2026-12-12',cambios:[
+   Si el usuario tiene una "ultimaVersionVista" anterior, le sale el cartelito. */const VERSION_CRM='2026.12.17';const CHANGELOG=[{v:'2026.12.17',fecha:'2026-12-12',cambios:['🛟 Nueva pantalla «Búsqueda de datos perdidos» (abre el CRM con #rescate al final de la dirección): revisa este dispositivo, la nube compartida y el espacio personal antiguo, enseña qué clientes y citas faltan y los recupera con un botón.']},{v:'2026.12.16',fecha:'2026-12-12',cambios:['🚨 Arreglado un fallo grave: un código antiguo de «migración» podía sobrescribir la nube con la copia vieja de un dispositivo si al arrancar no conseguía leer la nube. Queda desactivado para siempre.','🛟 Rescate automático: si la nube llega con clientes, citas u otros datos de menos respecto a lo que tenía este dispositivo, se guarda una copia y se recupera lo que falta. Si el borrado se hizo a propósito desde otro dispositivo, solo se avisa y tú decides.']},{v:'2026.12.15',fecha:'2026-12-12',cambios:['🚀 Arreglado el error «No se pudo cargar: window.__startSanzApp is not a function» al abrir el CRM en el móvil: ahora espera a que la página esté leída del todo antes de arrancar.']},{v:'2026.12.14',fecha:'2026-12-12',cambios:['🛠️ Arreglado el aviso rojo «Error guardando settings: INTERNAL ASSERTION FAILED» que salía en iPhone: se actualiza Firebase a una versión que corrige varios fallos de Safari.','📥 Bandeja de salida: cada cambio se apunta primero en el dispositivo y solo se borra cuando la nube lo confirma. Si la conexión con Firebase se cuelga, el CRM se reconecta solo y vuelve a subir lo pendiente: no se pierde nada.']},{v:'2026.12.13',fecha:'2026-12-12',cambios:['📊 Finanzas: el beneficio neto y el margen restan ahora las comisiones que ha generado cada terapeuta ese mes (igual que el panel de inicio), no solo lo que ya les has pagado.','👥 Equipo: si pones 0% en el porcentaje de un colaborador ya no se trata como 100%.','📲 WhatsApp: los teléfonos guardados sin +34, con guiones o con 0034 se abren bien en WhatsApp.','🧾 Facturas y tickets: la numeración mira también las facturas existentes, para que nunca salgan dos con el mismo número aunque uses dos dispositivos. Las facturas con IVA 0% ya no se imprimen como 21%.','📅 Inicio: «Citas hoy» ya no cuenta las canceladas ni la lista de espera.','⭐ Encuestas: el contador de Mi panel y el de Inicio coinciden con la pestaña Encuestas (solo tratamientos cerrados y aún sin enviar).','📣 Marketing, Reactivación y Seguimiento: las citas canceladas, ausencias y lista de espera ya no cuentan como visitas.']},{v:'2026.12.12',fecha:'2026-12-12',cambios:[
 '📋 Copiar cita en VARIAS fechas: al pulsar Copiar, la cita se queda copiada 15 minutos (aunque cambies de pestaña). Toca todos los huecos que quieras y pulsa Terminar al acabar.',
 '💶 Pack + factura ya no duplica el ingreso: al registrar el pago de un pack se crea un ticket; si luego haces la factura de ese cliente, te ofrece CONVERTIR ese ticket en factura en vez de sumar otra. Y si hiciste la factura antes, al pagar el pack te ofrece vincularla.',
 '🔗 Al completar una cita que gasta sesión de un pack, la cita queda vinculada al pack (antes se perdía el vínculo).']},{v:'2026.12.11',fecha:'2026-12-11',cambios:[
@@ -904,6 +904,95 @@ async function _rescRestos(){
   const res=Object.keys(_rescHechos).map(k=>_rescHechos[k]+' '+(_RESC_NOMBRES[k]||k));
   if(res.length)_rescAviso('✅ Datos recuperados: '+res.join(', ')+'. (toca para cerrar)','#1f8a5b');
 }
+/* ===== BUSCADOR DE DATOS PERDIDOS (abrir con #rescate o ?rescate) ===== */
+let _escanerAbierto=false;
+async function _rescEscaner(){
+  if(_escanerAbierto)return;_escanerAbierto=true;
+  const ov=document.createElement('div');
+  ov.style.cssText='position:fixed;inset:0;z-index:100000;background:#0b1424;color:#e8e2cf;overflow:auto;padding:18px 16px 60px;font:15px system-ui;line-height:1.45';
+  const h=document.createElement('div');h.innerHTML='<div style="font:700 20px system-ui;color:#d4af37;margin-bottom:6px">🛟 Búsqueda de datos perdidos</div><div style="opacity:.75;font-size:13px">No cambia nada hasta que pulses «Recuperar». Si algo no se entiende, haz captura de esta pantalla.</div>';ov.appendChild(h);
+  const cerrar=document.createElement('button');cerrar.textContent='Cerrar';cerrar.style.cssText='position:fixed;top:12px;right:12px;padding:8px 14px;border-radius:10px;border:none;font:700 14px system-ui;background:#d4af37;color:#111;z-index:100001';cerrar.onclick=()=>{ov.remove();_escanerAbierto=false;};ov.appendChild(cerrar);
+  const box=document.createElement('div');ov.appendChild(box);document.body.appendChild(ov);
+  const add=(html,st)=>{const d=document.createElement('div');d.style.cssText='margin:12px 0;padding:12px;border-radius:12px;background:#13203a;'+(st||'');d.innerHTML=html;box.appendChild(d);return d;};
+  const esc=t=>String(t==null?'':t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const cur={};_RESC_KEYS.forEach(k=>{cur[k]=Array.isArray(_mem[k])?_mem[k]:[];});
+  const curIds={};_RESC_KEYS.forEach(k=>{curIds[k]=new Set(cur[k].filter(x=>x&&x.id!=null).map(x=>String(x.id)));});
+  add('<b>Ahora mismo en la nube:</b> '+cur.clients.length+' clientes, '+cur.appointments.length+' citas, '+cur.invoices.length+' facturas/tickets, '+cur.packages.length+' packs.');
+  const fuentes=[];const todo={};
+  const esLista=v=>Array.isArray(v)&&v.some(x=>x&&typeof x==='object'&&x.id!=null);
+  /* 1) Este dispositivo */
+  try{
+    const loc={};
+    for(let i=0;i<localStorage.length;i++){
+      const lk=localStorage.key(i);if(!lk||lk.indexOf('sanz')!==0)continue;
+      let v;try{v=JSON.parse(localStorage.getItem(lk));}catch(e){continue;}
+      let key=null,items=null;
+      if(lk.indexOf('sanz_rescate_')===0){key=lk.slice(13);items=v&&v.items;}
+      else if(lk.indexOf('sanz_pend_')===0){key=lk.slice(10);items=v&&v.u;}
+      else if(lk.indexOf('sanz_')===0){key=lk.slice(5);items=v;}
+      if(key&&_RESC_KEYS.indexOf(key)>=0&&esLista(items)){loc[key]=(loc[key]||[]).concat(items);}
+    }
+    fuentes.push({nombre:'Este dispositivo (copia guardada)',data:loc});
+  }catch(e){add('No se pudo leer la copia de este dispositivo: '+esc(e.message));}
+  /* 2) Nube compartida: todos los documentos */
+  const db=_db();
+  const leerColeccion=async(ref,nombre)=>{
+    const snap=await ref.get();const data={};const firmas=[];const otros=[];const partes={};
+    snap.forEach(d=>{
+      const id=d.id;const v=d.data()||{};
+      if(id.indexOf('firma_')===0){firmas.push(id.slice(6));return;}
+      const m=id.match(/^(.+)__p(\d+)$/);
+      if(m){(partes[m[1]]=partes[m[1]]||[]).push(...(Array.isArray(v.value)?v.value:[]));return;}
+      if(_RESC_KEYS.indexOf(id)>=0&&esLista(v.value)){data[id]=v.value;return;}
+      if(esLista(v.value))otros.push(id+' ('+v.value.length+')');
+    });
+    const dataP={};Object.keys(partes).forEach(k=>{if(_RESC_KEYS.indexOf(k)>=0&&partes[k].length)dataP[k]=partes[k];});
+    return {data,dataP,firmas,otros,n:snap.size};
+  };
+  try{
+    const r=await leerColeccion(db.collection('sanz').doc(WORKSPACE).collection('data'),'nube');
+    if(Object.keys(r.dataP).length)fuentes.push({nombre:'Nube: restos de listas troceadas',data:r.dataP});
+    const sinCliente=r.firmas.filter(id=>!curIds.clients.has(String(id)));
+    add('<b>Nube compartida:</b> '+r.n+' documentos.'+(sinCliente.length?'<br>⚠️ Hay <b>'+sinCliente.length+'</b> firmas de clientes que ya no están en la lista (son los clientes perdidos; su ficha no está en la nube, solo su firma).':'')+(r.otros.length?'<br>Otros documentos con listas: '+esc(r.otros.join(', ')):''));
+    todo.nubeFirmasSinCliente=sinCliente;
+  }catch(e){add('No se pudo leer la nube compartida: '+esc(e.message),'background:#3a1a1a');}
+  /* 3) Espacios personales antiguos (anteriores al espacio compartido) */
+  const uids=new Set();try{const u=firebase.auth().currentUser;if(u&&u.uid)uids.add(u.uid);}catch(e){}
+  (Array.isArray(_mem.team)?_mem.team:[]).forEach(t=>{if(t&&t.uid)uids.add(t.uid);});
+  for(const u of uids){
+    try{const r=await leerColeccion(db.collection('sanz').doc(u).collection('data'),'personal');
+      const d={...r.data};Object.keys(r.dataP).forEach(k=>{d[k]=(d[k]||[]).concat(r.dataP[k]);});
+      if(r.n)fuentes.push({nombre:'Espacio personal antiguo ('+u.slice(0,6)+'…, '+r.n+' docs)',data:d});
+    }catch(e){add('Espacio personal '+esc(u.slice(0,6))+'…: no accesible ('+esc(e.code||e.message)+')','opacity:.7');}
+  }
+  /* Resultado por fuente */
+  let algo=false;
+  fuentes.forEach(f=>{
+    todo[f.nombre]=f.data;
+    const faltan={};let total=0;
+    Object.keys(f.data).forEach(k=>{const vistos=new Set();const it=(f.data[k]||[]).filter(x=>{if(!x||x.id==null)return false;const id=String(x.id);if(curIds[k].has(id)||vistos.has(id))return false;vistos.add(id);return true;});if(it.length){faltan[k]=it;total+=it.length;}});
+    const resumen=Object.keys(f.data).map(k=>(f.data[k]||[]).length+' '+(_RESC_NOMBRES[k]||k)).join(', ')||'nada';
+    const det=Object.keys(faltan).map(k=>'<b>'+faltan[k].length+' '+(_RESC_NOMBRES[k]||k)+'</b>').join(', ');
+    const d=add('<b>'+esc(f.nombre)+'</b><br><span style="opacity:.75;font-size:13px">Contiene: '+esc(resumen)+'</span><br>'+(total?'Tiene y falta en la nube: '+det:'✔️ No tiene nada que falte en la nube.'),total?'border:2px solid #1f8a5b':'');
+    if(faltan.clients&&faltan.clients.length){d.innerHTML+='<div style="font-size:13px;opacity:.85;margin-top:6px">'+faltan.clients.slice(0,80).map(c=>esc(((c.nombre||'')+' '+(c.apellido||c.apellidos||'')).trim()||c.id)).join(' · ')+'</div>';}
+    if(total){algo=true;const b=document.createElement('button');b.textContent='Recuperar estos datos';b.style.cssText='margin-top:10px;padding:10px 16px;border-radius:10px;border:none;font:700 15px system-ui;background:#1f8a5b;color:#fff';
+      b.onclick=async()=>{b.disabled=true;b.textContent='Recuperando…';const res=[];
+        for(const k of Object.keys(faltan)){try{_rescStash(k,faltan[k],'manual');const n=await _rescRecuperar(k);if(n)res.push(n+' '+(_RESC_NOMBRES[k]||k));}catch(e){res.push('error en '+k+': '+e.message);}}
+        b.textContent='✅ Recuperado: '+(res.join(', ')||'nada nuevo');};
+      d.appendChild(b);}
+  });
+  if(!algo)add('❌ No he encontrado en este dispositivo ni en la nube los datos que faltan. Abre esta misma pantalla en los otros dispositivos donde hayas usado el CRM (ordenador, icono de la pantalla de inicio, móviles del equipo).','background:#3a2a12');
+  const dl=document.createElement('button');dl.textContent='Descargar todo lo encontrado (copia .json)';dl.style.cssText='margin-top:6px;padding:10px 16px;border-radius:10px;border:1px solid #d4af37;background:transparent;color:#d4af37;font:600 14px system-ui';
+  dl.onclick=()=>{try{const blob=new Blob([JSON.stringify(todo)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sanz-rescate-'+new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')+'.json';document.body.appendChild(a);a.click();a.remove();}catch(e){alert(e.message);}};
+  box.appendChild(dl);
+}
+let _escanerProg=false;
+function _escanerSiPide(){
+  if(_escanerProg)return;
+  if(!/rescate/i.test((location.hash||'')+(location.search||'')))return;
+  _escanerProg=true;setTimeout(()=>{_rescEscaner().catch(e=>alert('Error en la búsqueda: '+e.message));},5000);
+}
+window.addEventListener('hashchange',()=>{_escanerProg=false;_escanerSiPide();});
 const _flushed={};const STORE={
 async get(key){
   /* 1) Memoria (último snapshot en tiempo real). 2) Copia local → instantáneo.
@@ -943,6 +1032,7 @@ subscribe(key,callback){
   try{
     const user=firebase.auth().currentUser;
     if(!user)return()=>{};
+    _escanerSiPide();
     if(!_restosProg){_restosProg=true;setTimeout(()=>{_rescRestos().catch(e=>console.warn('restos',e&&e.message));},6000);}
     if(_pendGet(key)&&!_flushed[key]){_flushed[key]=true;setTimeout(()=>{const prev=_queues[key]||Promise.resolve();_queues[key]=prev.catch(()=>{}).then(()=>_doSet(key,undefined,{flush:true})).catch(e=>console.warn('STORE reenvío',key,e&&e.message));},1500);}
     let mainData=null;const partData=[];const partUnsubs=[];let alive=true;
