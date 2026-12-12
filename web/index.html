@@ -9,7 +9,7 @@
 <!-- EDITAR: cuando tengas dominio, añade <link rel="canonical" href="https://TU-DOMINIO/"> -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<meta property="og:title" content="SANZ Recuperación · El cuidado llama a tu puerta">
+<meta property="og:title" content="SANZ Recuperación · El cambio llama a tu puerta">
 <meta property="og:description" content="Terapias y recuperación a domicilio en Valencia y Castellón. Urgencias 24 h.">
 <!-- EDITAR: <meta property="og:image" content="https://TU-DOMINIO/og.jpg"> (1200×630, foto real de la familia o de una sesión) -->
 <link rel="icon" href="../icons/favicon.png">
@@ -28,7 +28,7 @@
   "email":"sanz.recuperacion@gmail.com",
   "areaServed":[{"@type":"City","name":"Valencia"},{"@type":"City","name":"Castellón de la Plana"}],
   "openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"},
-  "slogan":"El cuidado llama a tu puerta."
+  "slogan":"El cambio llama a tu puerta."
 }
 </script>
 <style>
@@ -144,16 +144,25 @@
   .light .sec-head p{color:var(--char)}
 
   /* Tratamientos */
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:64px;background:var(--lineink);border:1px solid var(--lineink);border-radius:6px;overflow:hidden}
-  .card{background:var(--bone);padding:44px 36px 40px;transition:background .4s;display:flex;flex-direction:column}
-  .card:hover{background:var(--paper)}
-  .card .num{font-family:var(--display);font-size:.88rem;color:var(--golddk);letter-spacing:.1em}
-  .card h3{font-size:1.5rem;margin:18px 0 12px}
-  .card p{color:var(--char);font-size:.95rem}
-  .card .for{margin-top:auto;padding-top:22px;font-size:.78rem;color:var(--ink);opacity:.75;letter-spacing:.01em}
-  .card .for::before{content:"Ideal para · ";color:var(--golddk);font-weight:600}
-
-  .feature{margin-top:56px;display:grid;grid-template-columns:auto 1fr auto;gap:34px;align-items:center;background:var(--ink);border-radius:8px;padding:44px 48px;color:var(--bone)}
+  .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:64px}
+  .tcard{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;color:var(--bone);isolation:isolate;
+    background:radial-gradient(80% 60% at 70% 20%,rgba(194,163,107,.28),transparent 60%),linear-gradient(160deg,#1e2d4c,#0d1530)}
+  .tcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease),filter .6s;filter:saturate(.85)}
+  .tcard::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,16,34,.05) 30%,rgba(10,16,34,.55) 60%,rgba(10,16,34,.94) 100%)}
+  .tcard:hover img{transform:scale(1.06);filter:saturate(1)}
+  .tcard .tbody{position:absolute;left:0;right:0;bottom:0;padding:30px 28px 28px}
+  .tcard .num{font-family:var(--display);font-size:.84rem;color:var(--gold2);letter-spacing:.12em}
+  .tcard h3{font-size:1.6rem;margin:8px 0 0}
+  .tcard .tmore{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+  .tcard .tmore>div{overflow:hidden}
+  .tcard:hover .tmore,.tcard:focus-within .tmore{grid-template-rows:1fr}
+  .tcard p{color:rgba(244,238,227,.82);font-size:.93rem;margin-top:12px}
+  .tcard .for{font-size:.76rem;color:var(--gold2);margin-top:12px;letter-spacing:.02em}
+  .tcard .for::before{content:"Ideal para · ";font-weight:600}
+  @media(hover:none){.tcard .tmore{grid-template-rows:1fr}}
+  .feature{position:relative;overflow:hidden;isolation:isolate;margin-top:22px;display:grid;grid-template-columns:auto 1fr auto;gap:34px;align-items:center;background:var(--ink);border-radius:10px;padding:56px 52px;color:var(--bone)}
+  .feature>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.45}
+  .feature::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,23,48,.97) 35%,rgba(15,23,48,.6))}
   .feature .feature-icon{width:48px;height:48px;color:var(--gold)}
   .feature .eyebrow{color:var(--gold)}
   .feature h3{font-size:1.8rem;margin:12px 0 10px}
@@ -168,7 +177,8 @@
   .more-line a{color:var(--ink);border-bottom:1px solid var(--golddk);font-weight:500}
 
   /* Cómo funciona */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:72px;counter-reset:s}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;margin-top:72px}
+  @media(max-width:960px){.steps{grid-template-columns:1fr 1fr;gap:44px 36px}}
   .step{border-top:1px solid var(--line);padding-top:28px}
   .step .si{font-family:var(--display);font-size:2.8rem;color:var(--gold);line-height:1;font-weight:300}
   .step h3{font-size:1.4rem;margin:18px 0 10px}
@@ -178,6 +188,16 @@
   .assure svg{width:22px;height:22px;color:var(--gold);flex:none;margin-top:2px}
   .assure b{display:block;font-weight:600;font-size:.95rem;color:var(--bone);margin-bottom:4px}
   .assure span{font-size:.88rem;color:var(--soft)}
+
+  .guarantee{margin-top:72px;display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:44px 48px;background:linear-gradient(120deg,rgba(194,163,107,.10),rgba(194,163,107,.02))}
+  .gseal{width:118px;height:118px;border-radius:50%;border:1px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
+  .gseal::before{content:"";position:absolute;inset:6px;border:1px dashed rgba(194,163,107,.45);border-radius:50%}
+  .gseal b{font-family:var(--display);font-weight:300;font-size:2.1rem;color:var(--gold2);line-height:1}
+  .gseal span{font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-top:6px;font-weight:600}
+  .guarantee h3{font-size:clamp(1.6rem,2.6vw,2.1rem);margin:10px 0 10px}
+  .guarantee p{color:var(--soft);max-width:58ch}
+  .guarantee .cond{font-size:.72rem;color:var(--soft);opacity:.7;border-bottom:1px solid var(--line);white-space:nowrap}
+  @media(max-width:960px){.guarantee{grid-template-columns:auto 1fr}.guarantee .cond{grid-column:1/-1}}
 
   /* Familia */
   .heritage{background:linear-gradient(180deg,var(--ink) 0%,var(--ink2) 100%)}
@@ -280,7 +300,7 @@
   @media(max-width:960px){
     .menu,.nav-tel,.nav-cta .btn{display:none}
     .menu-btn{display:inline-flex}
-    .cards{grid-template-columns:1fr 1fr}
+    .tgrid{grid-template-columns:1fr 1fr}
     .feature{grid-template-columns:1fr;text-align:left;padding:36px 30px;gap:20px}
     .heritage .wrap,.final-grid,.faq-grid{grid-template-columns:1fr;gap:48px}
     .foot{grid-template-columns:1fr 1fr}
@@ -288,7 +308,9 @@
   @media(max-width:720px){
     section{padding:88px 0}
     .wrap{padding:0 22px}
-    .cards,.steps,.quotes,.assure{grid-template-columns:1fr}
+    .tgrid,.steps,.quotes,.assure{grid-template-columns:1fr}
+    .tcard{aspect-ratio:4/4.4}
+    .guarantee{grid-template-columns:1fr;text-align:center;padding:40px 26px}.guarantee .gseal{margin:0 auto}
     .steps{gap:36px}
     .strip ul{grid-template-columns:1fr 1fr}
     .strip li:nth-child(2){border-right:none}
@@ -413,7 +435,7 @@
       <span class="wm">SANZ</span><span class="wm2">RECUPERACIÓN</span>
     </div>
     <p class="eyebrow">Terapias a domicilio · Valencia &amp; Castellón</p>
-    <h1>El cuidado llama <em>a tu puerta.</em></h1>
+    <h1>El cambio llama <em>a tu puerta.</em></h1>
     <p class="hero-lead">Osteopatía, terapia manual, acupuntura y recuperación muscular en tu casa, a la hora que te venga bien. Terapeutas titulados con cuatro generaciones de oficio detrás.</p>
     <div class="hero-cta">
       <a href="https://wa.me/34650000671?text=Hola%20SANZ%2C%20me%20gustar%C3%ADa%20pedir%20cita.%20Te%20cuento%20mi%20caso%3A%20" class="btn" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir cita por WhatsApp</a>
@@ -442,16 +464,44 @@
       <h2>Cada dolor tiene su técnica. Nosotros las dominamos.</h2>
       <p>Escuchamos tu caso, elegimos el tratamiento exacto y te enviamos a quien mejor lo aplica. Sin salas de espera, sin desplazamientos: la recuperación empieza en tu salón.</p>
     </div>
-    <div class="cards reveal">
-      <article class="card"><div class="num">01</div><h3>Recuperación muscular</h3><p>Devolvemos a tu cuerpo su rango, su fuerza y su descanso tras una lesión, el deporte o el desgaste diario.</p><p class="for">contracturas, sobrecargas, post-entreno</p></article>
-      <article class="card"><div class="num">02</div><h3>Osteopatía</h3><p>Tratamos el origen y no solo el síntoma, para que el alivio dure y tu cuerpo vuelva a funcionar como debe.</p><p class="for">espalda, cuello, ciática, tensión crónica</p></article>
-      <article class="card"><div class="num">03</div><h3>Terapia manual</h3><p>El poder de unas buenas manos: liberamos tensión, recuperamos movilidad y aceleramos tu vuelta a la normalidad.</p><p class="for">rigidez, movilidad reducida, bloqueos</p></article>
-      <article class="card"><div class="num">04</div><h3>Acupuntura</h3><p>Equilibrio, alivio del dolor y descanso profundo a través de una técnica milenaria en manos expertas.</p><p class="for">dolor persistente, estrés, insomnio</p></article>
-      <article class="card"><div class="num">05</div><h3>Masaje deportivo</h3><p>Preparamos, descargamos y recuperamos tu musculatura para que rindas y te recuperes a otro nivel.</p><p class="for">antes y después de competir, descarga</p></article>
-      <article class="card"><div class="num">06</div><h3>Neuromodulación</h3><p>Tecnología aplicada al dolor y a la función nerviosa, para llegar donde las manos solas no llegan.</p><p class="for">dolor que no termina de irse</p></article>
+    <!-- IMÁGENES: ahora son fotogramas de los vídeos de Pexels que ya usabas.
+         Lo ideal: fotos PROPIAS de vuestras sesiones (1000×1250 px, WebP < 150 KB) en web/img/ y cambiar cada src.
+         Si una imagen no carga, la tarjeta muestra un fondo azul y dorado: nunca se ve un hueco roto. -->
+    <div class="tgrid reveal">
+      <article class="tcard" tabindex="0">
+        <img src="https://images.pexels.com/videos/29807382/pictures/preview-0.jpg" alt="Terapeuta aplicando ventosas en la espalda de un paciente" loading="lazy" decoding="async" onerror="this.remove()">
+        <div class="tbody"><div class="num">01</div><h3>Recuperación muscular</h3>
+          <div class="tmore"><div><p>Devolvemos a tu cuerpo su rango, su fuerza y su descanso tras una lesión, el deporte o el desgaste diario.</p><p class="for">contracturas, sobrecargas, post-entreno</p></div></div></div>
+      </article>
+      <article class="tcard" tabindex="0">
+        <img src="https://images.pexels.com/videos/6739383/pictures/preview-0.jpg" alt="Modelo anatómico de la columna vertebral" loading="lazy" decoding="async" onerror="this.remove()">
+        <div class="tbody"><div class="num">02</div><h3>Osteopatía</h3>
+          <div class="tmore"><div><p>Tratamos el origen y no solo el síntoma, para que el alivio dure y tu cuerpo vuelva a funcionar como debe.</p><p class="for">espalda, cuello, ciática, tensión crónica</p></div></div></div>
+      </article>
+      <article class="tcard" tabindex="0">
+        <img src="https://images.pexels.com/videos/6629719/pictures/preview-0.jpg" alt="Manos de terapeuta tratando la espalda de un paciente" loading="lazy" decoding="async" onerror="this.remove()">
+        <div class="tbody"><div class="num">03</div><h3>Terapia manual</h3>
+          <div class="tmore"><div><p>El poder de unas buenas manos: liberamos tensión, recuperamos movilidad y aceleramos tu vuelta a la normalidad.</p><p class="for">rigidez, movilidad reducida, bloqueos</p></div></div></div>
+      </article>
+      <article class="tcard" tabindex="0">
+        <img src="https://images.pexels.com/videos/9421219/pictures/preview-0.jpg" alt="Sesión de acupuntura" loading="lazy" decoding="async" onerror="this.remove()">
+        <div class="tbody"><div class="num">04</div><h3>Acupuntura</h3>
+          <div class="tmore"><div><p>Equilibrio, alivio del dolor y descanso profundo a través de una técnica milenaria en manos expertas.</p><p class="for">dolor persistente, estrés, insomnio</p></div></div></div>
+      </article>
+      <article class="tcard" tabindex="0">
+        <img src="https://images.pexels.com/videos/7342153/pictures/preview-0.jpg" alt="Vendaje funcional en la pierna de un deportista" loading="lazy" decoding="async" onerror="this.remove()">
+        <div class="tbody"><div class="num">05</div><h3>Masaje deportivo</h3>
+          <div class="tmore"><div><p>Preparamos, descargamos y recuperamos tu musculatura para que rindas y te recuperes a otro nivel.</p><p class="for">antes y después de competir, descarga</p></div></div></div>
+      </article>
+      <article class="tcard" tabindex="0">
+        <img src="https://images.pexels.com/videos/6111042/pictures/preview-0.jpg" alt="Paciente realizando ejercicios de recuperación" loading="lazy" decoding="async" onerror="this.remove()">
+        <div class="tbody"><div class="num">06</div><h3>Neuromodulación</h3>
+          <div class="tmore"><div><p>Tecnología aplicada al dolor y a la función nerviosa, para llegar donde las manos solas no llegan.</p><p class="for">dolor que no termina de irse</p></div></div></div>
+      </article>
     </div>
 
     <div class="feature reveal">
+      <img src="https://images.pexels.com/videos/6023199/pictures/preview-0.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">
       <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
       <div>
         <p class="eyebrow">Recuperación deportiva</p>
@@ -466,7 +516,7 @@
       <h3>Cada cuerpo necesita su técnica. Las tenemos todas.</h3>
     </div>
     <ul class="techs reveal">
-      <li>Punción seca</li><li>Roturas fibrilares</li><li>Ajustes articulares</li><li>Vendaje funcional</li><li>Electroterapia</li><li>Drenaje linfático</li><li>Estiramientos asistidos</li><li>Rehabilitación post-lesión</li><li>Movilizaciones articulares</li><li>Terapia del dolor</li>
+      <li>Acupuntura</li><li>Roturas fibrilares</li><li>Ajustes articulares</li><li>Vendaje funcional</li><li>Electroterapia</li><li>Drenaje linfático</li><li>Estiramientos asistidos</li><li>Rehabilitación post-lesión</li><li>Movilizaciones articulares</li><li>Terapia del dolor</li>
     </ul>
     <p class="more-line reveal">¿Buscas una técnica concreta? <a href="https://wa.me/34650000671?text=Hola%20SANZ%2C%20%C2%BFhac%C3%A9is%20esta%20t%C3%A9cnica%3F%20" target="_blank" rel="noopener">Pregúntanos</a>: lo más probable es que la tengamos.</p>
   </div>
@@ -478,16 +528,28 @@
     <div class="sec-head reveal">
       <p class="eyebrow">Tan sencillo como debería ser</p>
       <h2>Tú nos cuentas. Nosotros vamos.</h2>
+      <p>Y cuando nos vamos, seguimos contigo. Así es como se nota el cambio.</p>
     </div>
     <div class="steps reveal">
-      <div class="step"><div class="si">01</div><h3>Cuéntanos qué te pasa</h3><p>Un WhatsApp, una llamada o el formulario. Dos líneas bastan para empezar.</p></div>
-      <div class="step"><div class="si">02</div><h3>Diseñamos tu tratamiento</h3><p>Elegimos al profesional y la técnica exacta para tu caso. Día y hora a tu medida, también fuera de horario.</p></div>
-      <div class="step"><div class="si">03</div><h3>Abrimos tu puerta</h3><p>Llegamos con todo lo necesario. Tú solo tienes que dejarte cuidar.</p></div>
+      <div class="step"><div class="si">01</div><h3>Nos contactas</h3><p>Un WhatsApp, una llamada o el formulario. Nos cuentas qué te pasa: dos líneas bastan para empezar.</p></div>
+      <div class="step"><div class="si">02</div><h3>Empiezas antes de vernos</h3><p>Te enviamos ejercicios pensados para tu caso, para que tu cuerpo empiece a prepararse desde el primer día.</p></div>
+      <div class="step"><div class="si">03</div><h3>Llegamos a tu casa</h3><p>Con todo el material necesario. Aplicamos la terapia exacta que tu cuerpo necesita, a tu hora.</p></div>
+      <div class="step"><div class="si">04</div><h3>Seguimos a tu lado</h3><p>Después de la sesión no desaparecemos: revisamos cómo evolucionas y ajustamos tu plan. Nunca te sentirás solo.</p></div>
     </div>
     <div class="assure reveal">
       <div><svg aria-hidden="true"><use href="#i-check"/></svg><p><b>Sin salas de espera</b><span>Ni tráfico, ni aparcamiento, ni desplazamientos con dolor.</span></p></div>
       <div><svg aria-hidden="true"><use href="#i-check"/></svg><p><b>Profesionales titulados</b><span>La técnica que necesitas, en manos de quien mejor la domina.</span></p></div>
       <div><svg aria-hidden="true"><use href="#i-check"/></svg><p><b>A cualquier hora</b><span>Urgencias 24 h, también noches y fines de semana.</span></p></div>
+    </div>
+    <!-- EDITAR: enlaza "Condiciones" a una página con las condiciones reales de la garantía (es obligatorio que estén accesibles). -->
+    <div class="guarantee reveal" id="garantia">
+      <div class="gseal" aria-hidden="true"><b>100%</b><span>Garantía</span></div>
+      <div>
+        <p class="eyebrow">Garantía de mejora SANZ</p>
+        <h3>Notarás el cambio. Te lo garantizamos.</h3>
+        <p>Confiamos tanto en nuestro método que lo respaldamos con una garantía de mejora. Si no notas el cambio, nos ocupamos de que lo notes.</p>
+      </div>
+      <a class="cond" href="#">Condiciones</a>
     </div>
   </div>
 </section>
@@ -569,6 +631,7 @@
       <details><summary>¿Cuánto cuesta una sesión?</summary><p>Depende del tratamiento y de la zona. Te damos un precio cerrado antes de la visita, para que no haya sorpresas.</p></details>
       <details><summary>¿Necesito preparar algo en casa?</summary><p>No. Llegamos con todo el material necesario. Solo necesitas un espacio tranquilo donde estar cómodo.</p></details>
       <details><summary>¿Quién viene a mi casa?</summary><p>Un terapeuta titulado, elegido según la técnica que necesita tu caso. Antes de la visita sabrás quién es.</p></details>
+      <details><summary>¿Y si no noto mejora?</summary><p>Tienes nuestra Garantía de mejora SANZ: si no notas el cambio, nos ocupamos de que lo notes. Consulta las condiciones o pregúntanos sin compromiso.</p></details>
       <details><summary>¿Atendéis urgencias?</summary><p>Sí, las 24 horas. Llámanos o escríbenos por WhatsApp y priorizamos tu caso.</p></details>
       <details><summary>¿Atendéis a personas mayores o con movilidad reducida?</summary><p>Sí. Precisamente para ellas la atención a domicilio marca la diferencia: sin desplazamientos, en su entorno y a su ritmo.</p></details>
     </div>
