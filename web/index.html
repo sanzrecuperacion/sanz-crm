@@ -31,6 +31,9 @@
   "slogan":"El cambio llama a tu puerta."
 }
 </script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto cuesta una sesión?", "acceptedAnswer": {"@type": "Answer", "text": "Cada tratamiento tiene su precio y te lo confirmamos cerrado antes de la visita, sin sorpresas. Tu primera sesión, con valoración completa incluida, es de bienvenida: 45 €."}}, {"@type": "Question", "name": "¿En qué zonas atendéis? ¿Cobráis el desplazamiento?", "acceptedAnswer": {"@type": "Answer", "text": "Valencia, Castellón y alrededores. Los primeros 50 km de desplazamiento están incluidos en la sesión. Si vives más lejos, solo pagas los kilómetros que pasen de 50, a 0,20 € por km, ida y vuelta. Por ejemplo, si estás a 60 km pagas 10 km de ida y 10 de vuelta: 4 €."}}, {"@type": "Question", "name": "¿Quién viene a mi casa?", "acceptedAnswer": {"@type": "Answer", "text": "Al reservar te decimos el nombre y apellidos de tu terapeuta. Y será la misma persona durante todo tu proceso: alguien que conoce tu caso de principio a fin."}}, {"@type": "Question", "name": "¿Y si no noto mejora?", "acceptedAnswer": {"@type": "Answer", "text": "Te devolvemos el dinero. Medimos tu dolor en tu primera sesión y otra vez a los 4 días; si no ha bajado, recuperas lo que pagaste."}}, {"@type": "Question", "name": "¿Cuánto dura una sesión?", "acceptedAnswer": {"@type": "Answer", "text": "Entre 45 minutos y 1 hora, según la dolencia. La primera es la más larga, porque incluye la valoración, tu ficha completa y el tratamiento."}}, {"@type": "Question", "name": "¿Cuántas sesiones voy a necesitar?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de cada persona y de cada dolencia. Tras la primera valoración te daremos una estimación honesta, que iremos ajustando según cómo evoluciones."}}, {"@type": "Question", "name": "¿Necesito preparar algo en casa?", "acceptedAnswer": {"@type": "Answer", "text": "No. Llevamos todo lo necesario. Solo te pedimos un espacio en el que estés a gusto, con la luz y la temperatura que te resulten cómodas."}}, {"@type": "Question", "name": "¿Necesito un informe médico o un diagnóstico previo?", "acceptedAnswer": {"@type": "Answer", "text": "No es necesario, aunque si lo tienes, mejor. Y si durante la valoración vemos que necesitas alguna prueba de imagen, te derivaremos a tu médico para que te la pida."}}, {"@type": "Question", "name": "¿Cómo se paga?", "acceptedAnswer": {"@type": "Answer", "text": "Después de la sesión, en efectivo o por Bizum."}}, {"@type": "Question", "name": "¿Hacéis factura?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Si la necesitas, solo tienes que pedírnosla."}}, {"@type": "Question", "name": "¿Puedo cancelar o cambiar la cita?", "acceptedAnswer": {"@type": "Answer", "text": "Claro. Si nos avisas con más de 24 horas de antelación, no pagas nada. Si cancelas con menos de 24 horas, se abona el 50 % de la sesión."}}, {"@type": "Question", "name": "¿Tenéis bonos?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: bono de bienvenida, pack de 5 sesiones y bonos mensuales. Pregúntanos y te recomendamos el que mejor encaje con tu caso."}}, {"@type": "Question", "name": "¿Atendéis urgencias, noches y fines de semana?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Escríbenos o llámanos y buscamos el primer hueco posible; el tiempo de llegada depende de dónde estés. Las sesiones fuera de horario tienen un suplemento, distinto entre semana y en fin de semana, que te confirmamos antes de ir."}}, {"@type": "Question", "name": "¿Atendéis a personas mayores o con movilidad reducida?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Precisamente para ellas la atención en casa marca la diferencia: sin desplazamientos, en su entorno y a su ritmo."}}, {"@type": "Question", "name": "¿Trabajáis con deportistas o equipos?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Tratamos a deportistas en casa y también acompañamos a deportistas y equipos a sus competiciones, con activación, recuperación y tratamiento en el mismo lugar."}}]}
+</script>
 <style>
   :root{
     --ink:#0f1730; --ink2:#142139; --ink3:#1d2c47;
@@ -281,6 +284,7 @@
 
   /* FAQ */
   .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:start}
+  .faq-grid>.sec-head{position:sticky;top:110px}
   .faq-list{border-top:1px solid var(--line)}
   .faq-list details{border-bottom:1px solid var(--line)}
   .faq-list summary{list-style:none;cursor:pointer;padding:24px 40px 24px 0;font-family:var(--display);font-size:1.22rem;position:relative;color:var(--bone)}
@@ -305,6 +309,9 @@
   .form h3{font-size:1.55rem;margin-bottom:6px}
   .form .sub{color:var(--soft);font-size:.9rem;margin-bottom:26px}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .offer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--gold);border-radius:8px;padding:12px 16px;margin:-8px 0 22px;background:var(--goldsoft)}
+  .offer b{font-weight:600;color:var(--gold2);font-size:.92rem}
+  .offer span{font-size:.76rem;color:var(--soft)}
   .field{margin-bottom:16px}
   .field label{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;font-weight:600}
   .field input,.field textarea,.field select{width:100%;background:rgba(15,23,48,.55);border:1px solid var(--line);border-radius:8px;padding:13px 15px;color:var(--bone);font-family:var(--body);font-size:1rem;transition:border-color .25s,background .25s}
@@ -341,6 +348,7 @@
     .tgrid{grid-template-columns:1fr 1fr}.tgrid .tcard,.tgrid .tcard:nth-child(n+4){grid-column:auto;aspect-ratio:3/4}.tgrid .tcard:last-child{grid-column:1/-1;aspect-ratio:16/10}
     .feature{grid-template-columns:1fr;text-align:left;padding:36px 30px;gap:20px}
     .heritage .wrap,.final-grid,.faq-grid{grid-template-columns:1fr;gap:48px}
+    .faq-grid>.sec-head{position:static}
     .foot{grid-template-columns:1fr 1fr}
   }
   @media(max-width:720px){
@@ -626,6 +634,7 @@
       <div class="vs-row" role="row"><div role="cell"><span class="x" aria-hidden="true">✕</span><span>Conducir con dolor, buscar aparcamiento y esperar en una sala.</span></div><div role="cell"><span class="ok" aria-hidden="true">✓</span><span><b>Vamos a tu casa.</b> Tu única tarea es abrir la puerta.</span></div></div>
       <div class="vs-row" role="row"><div role="cell"><span class="x" aria-hidden="true">✕</span><span>Horario de oficina. Si te duele un domingo, a esperar al lunes.</span></div><div role="cell"><span class="ok" aria-hidden="true">✓</span><span><b>24 horas</b>, también urgencias, noches y fines de semana.</span></div></div>
       <div class="vs-row" role="row"><div role="cell"><span class="x" aria-hidden="true">✕</span><span>Te aplican la técnica que domina quien te toque ese día.</span></div><div role="cell"><span class="ok" aria-hidden="true">✓</span><span><b>La técnica exacta</b> para tu caso, en manos de quien mejor la domina.</span></div></div>
+      <div class="vs-row" role="row"><div role="cell"><span class="x" aria-hidden="true">✕</span><span>Cada día te puede tocar alguien distinto, y vuelta a contar tu historia.</span></div><div role="cell"><span class="ok" aria-hidden="true">✓</span><span><b>El mismo terapeuta de principio a fin</b>, con nombre y apellidos desde que reservas.</span></div></div>
       <div class="vs-row" role="row"><div role="cell"><span class="x" aria-hidden="true">✕</span><span>Terminas la sesión y hasta la próxima. Entre medias, estás solo.</span></div><div role="cell"><span class="ok" aria-hidden="true">✓</span><span><b>Ejercicios antes y seguimiento después.</b> Nunca te dejamos solo.</span></div></div>
       <div class="vs-row" role="row"><div role="cell"><span class="x" aria-hidden="true">✕</span><span>Pagas igual, mejores o no.</span></div><div role="cell"><span class="ok" aria-hidden="true">✓</span><span><b>Si no notas mejoría, te devolvemos el dinero.</b> <a href="garantia.html">Ver condiciones</a></span></div></div>
       <div class="vs-row" role="row"><div role="cell"><span class="x" aria-hidden="true">✕</span><span>Un número de historia más en una lista.</span></div><div role="cell"><span class="ok" aria-hidden="true">✓</span><span><b>Una familia</b> que lleva cuatro generaciones cuidando personas.</span></div></div>
@@ -707,13 +716,22 @@
       <p>Y si tu duda no está aquí, escríbenos. Respondemos personalmente, nunca un robot.</p>
     </div>
     <div class="faq-list reveal">
-      <details><summary>¿En qué zonas atendéis?</summary><p>En Valencia, Castellón y sus alrededores. Si vives algo más lejos, pregúntanos: muchas veces podemos organizarlo.</p></details>
-      <details><summary>¿Cuánto cuesta una sesión?</summary><p>Depende del tratamiento y de la zona. Te damos un precio cerrado antes de la visita, para que no haya sorpresas.</p></details>
-      <details><summary>¿Necesito preparar algo en casa?</summary><p>No. Llegamos con todo el material necesario. Solo necesitas un espacio tranquilo donde estar cómodo.</p></details>
-      <details><summary>¿Quién viene a mi casa?</summary><p>Un terapeuta titulado, elegido según la técnica que necesita tu caso. Antes de la visita sabrás quién es.</p></details>
-      <details><summary>¿Y si no noto mejora?</summary><p>Te devolvemos el dinero. Es nuestra Garantía de mejora SANZ: si no notas mejoría, recuperas lo que has pagado. Medimos tu dolor en tu primera sesión y a los 4 días; si no ha bajado, recuperas lo que pagaste. <a href="garantia.html" style="color:var(--gold2);border-bottom:1px solid var(--line)">Ver condiciones</a>.</p></details>
-      <details><summary>¿Atendéis urgencias?</summary><p>Sí, las 24 horas. Llámanos o escríbenos por WhatsApp y priorizamos tu caso.</p></details>
-      <details><summary>¿Atendéis a personas mayores o con movilidad reducida?</summary><p>Sí. Precisamente para ellas la atención a domicilio marca la diferencia: sin desplazamientos, en su entorno y a su ritmo.</p></details>
+      <!-- OFERTA: cuando termine, borra la última frase de esta respuesta -->
+      <details><summary>¿Cuánto cuesta una sesión?</summary><p>Cada tratamiento tiene su precio y te lo confirmamos cerrado antes de la visita, sin sorpresas. Tu primera sesión, con valoración completa incluida, es de bienvenida: 45 €.</p></details>
+      <details><summary>¿En qué zonas atendéis? ¿Cobráis el desplazamiento?</summary><p>Valencia, Castellón y alrededores. Los primeros 50 km de desplazamiento están incluidos en la sesión. Si vives más lejos, solo pagas los kilómetros que pasen de 50, a 0,20 € por km, ida y vuelta. Por ejemplo, si estás a 60 km pagas 10 km de ida y 10 de vuelta: 4 €.</p></details>
+      <details><summary>¿Quién viene a mi casa?</summary><p>Al reservar te decimos el nombre y apellidos de tu terapeuta. Y será la misma persona durante todo tu proceso: alguien que conoce tu caso de principio a fin.</p></details>
+      <details><summary>¿Y si no noto mejora?</summary><p>Te devolvemos el dinero. Medimos tu dolor en tu primera sesión y otra vez a los 4 días; si no ha bajado, recuperas lo que pagaste. <a href="garantia.html" style="color:var(--gold2);border-bottom:1px solid var(--line)">Ver condiciones</a>.</p></details>
+      <details><summary>¿Cuánto dura una sesión?</summary><p>Entre 45 minutos y 1 hora, según la dolencia. La primera es la más larga, porque incluye la valoración, tu ficha completa y el tratamiento.</p></details>
+      <details><summary>¿Cuántas sesiones voy a necesitar?</summary><p>Depende de cada persona y de cada dolencia. Tras la primera valoración te daremos una estimación honesta, que iremos ajustando según cómo evoluciones.</p></details>
+      <details><summary>¿Necesito preparar algo en casa?</summary><p>No. Llevamos todo lo necesario. Solo te pedimos un espacio en el que estés a gusto, con la luz y la temperatura que te resulten cómodas.</p></details>
+      <details><summary>¿Necesito un informe médico o un diagnóstico previo?</summary><p>No es necesario, aunque si lo tienes, mejor. Y si durante la valoración vemos que necesitas alguna prueba de imagen, te derivaremos a tu médico para que te la pida.</p></details>
+      <details><summary>¿Cómo se paga?</summary><p>Después de la sesión, en efectivo o por Bizum.</p></details>
+      <details><summary>¿Hacéis factura?</summary><p>Sí. Si la necesitas, solo tienes que pedírnosla.</p></details>
+      <details><summary>¿Puedo cancelar o cambiar la cita?</summary><p>Claro. Si nos avisas con más de 24 horas de antelación, no pagas nada. Si cancelas con menos de 24 horas, se abona el 50 % de la sesión.</p></details>
+      <details><summary>¿Tenéis bonos?</summary><p>Sí: bono de bienvenida, pack de 5 sesiones y bonos mensuales. Pregúntanos y te recomendamos el que mejor encaje con tu caso.</p></details>
+      <details><summary>¿Atendéis urgencias, noches y fines de semana?</summary><p>Sí. Escríbenos o llámanos y buscamos el primer hueco posible; el tiempo de llegada depende de dónde estés. Las sesiones fuera de horario tienen un suplemento, distinto entre semana y en fin de semana, que te confirmamos antes de ir.</p></details>
+      <details><summary>¿Atendéis a personas mayores o con movilidad reducida?</summary><p>Sí. Precisamente para ellas la atención en casa marca la diferencia: sin desplazamientos, en su entorno y a su ritmo.</p></details>
+      <details><summary>¿Trabajáis con deportistas o equipos?</summary><p>Sí. Tratamos a deportistas en casa y también acompañamos a deportistas y equipos a sus competiciones, con activación, recuperación y tratamiento en el mismo lugar.</p></details>
     </div>
   </div>
 </section>
@@ -735,6 +753,8 @@
       <form class="form" id="leadForm">
         <h3>Pide tu cita</h3>
         <p class="sub">Te respondemos por WhatsApp en cuanto leemos tu caso.</p>
+        <!-- OFERTA: cuando termine, borra la línea siguiente -->
+        <p class="offer"><b>Primera sesión de bienvenida · 45 €</b><span>Valoración completa incluida</span></p>
         <div class="row2">
           <div class="field"><label for="f_name">Nombre</label><input id="f_name" type="text" autocomplete="name" placeholder="Tu nombre" required></div>
           <div class="field"><label for="f_zone">Zona</label>
