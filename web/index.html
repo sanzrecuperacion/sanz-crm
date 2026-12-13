@@ -251,8 +251,14 @@
   .gen:last-child{border:none}
   .gen b{font-family:var(--display);font-weight:300;display:block;font-size:1.8rem;color:var(--gold)}
   .gen span{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
-  .portrait{position:relative;aspect-ratio:4/5;border-radius:6px;background:linear-gradient(135deg,#1e2d4c,#121b30);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--soft);font-size:.8rem;letter-spacing:.1em;text-align:center;padding:24px;overflow:hidden}
-  .portrait::after{content:"";position:absolute;inset:14px;border:1px solid var(--line);border-radius:3px;pointer-events:none}
+  .portrait{position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;border:1px solid var(--line);background:#121b30;margin:0}
+  .portrait picture,.portrait img{display:block;width:100%;height:100%}
+  .portrait img{object-fit:cover;object-position:50% 30%;filter:saturate(.9) contrast(1.03)}
+  .portrait::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,48,0) 55%,rgba(15,23,48,.88) 100%),linear-gradient(90deg,rgba(15,23,48,.25),transparent 40%);z-index:1;pointer-events:none}
+  .portrait::after{content:"";position:absolute;inset:14px;border:1px solid rgba(220,195,145,.35);border-radius:3px;pointer-events:none;z-index:2}
+  .portrait figcaption{position:absolute;left:34px;bottom:30px;z-index:3;display:flex;align-items:baseline;gap:14px}
+  .portrait figcaption b{font-family:var(--display);font-weight:300;font-size:2.2rem;color:var(--gold2);line-height:1}
+  .portrait figcaption span{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--bone)}
 
   /* El Círculo */
   .circle{background:radial-gradient(120% 100% at 50% 0%,#17264a 0%,#0a1228 72%);text-align:center;position:relative;overflow:hidden}
@@ -659,9 +665,15 @@
         <div class="gen"><b>IV</b><span>Hoy</span></div>
       </div>
     </div>
-    <!-- EDITAR: sustituir por una foto REAL (idealmente en blanco y negro cálido, 1200×1500, WebP < 180 KB):
-         <img src="familia.webp" alt="La familia Sanz, cuatro generaciones" width="1200" height="1500" loading="lazy"> -->
-    <div class="reveal"><div class="portrait">[ Retrato real de la familia ]</div></div>
+    <div class="reveal">
+      <figure class="portrait">
+        <picture>
+          <source srcset="img/familia-hoy.webp" type="image/webp">
+          <img src="img/familia-hoy.jpg" alt="El terapeuta de SANZ, cuarta generación de la familia, con el polo de la marca" width="620" height="775" loading="lazy" decoding="async">
+        </picture>
+        <figcaption><b>IV</b><span>La cuarta generación · Hoy</span></figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
