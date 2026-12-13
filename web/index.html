@@ -136,6 +136,7 @@
   .strip ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}
   .strip li{padding:28px 20px;text-align:center;font-size:.8rem;color:var(--soft);border-right:1px solid var(--line)}
   .strip li:last-child{border-right:none}
+  .strip a{display:block;color:inherit}.strip a:hover b{color:var(--bone)}
   .strip b{display:block;font-family:var(--display);color:var(--gold2);font-weight:400;font-size:1.3rem;margin-bottom:2px}
 
   /* ---------- Secciones ---------- */
@@ -285,11 +286,19 @@
   .cv-err{min-height:1.1em;font-size:.8rem;color:#e09a9a}
 
   /* Testimonios */
-  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:64px}
+  .quotes{columns:3;column-gap:24px;margin-top:64px}
   .quote{padding:38px 34px;border:1px solid var(--lineink);background:var(--paper);border-radius:6px;display:flex;flex-direction:column}
   .quote .stars{color:var(--golddk);letter-spacing:.2em;font-size:.82rem}
-  .quote p{font-family:var(--display);font-size:1.22rem;line-height:1.42;margin:18px 0 24px;color:var(--ink)}
-  .quote .who{margin-top:auto;font-size:.82rem;color:var(--char);padding-top:18px;border-top:1px solid var(--lineink)}
+  .quote p{font-family:var(--display);font-size:1.06rem;line-height:1.5;margin:18px 0 24px;color:var(--ink)}
+  .quotes .quote{break-inside:avoid;margin-bottom:24px}
+  .quote:first-child p{font-size:1.28rem;line-height:1.45}
+  .quote .who{font-size:.8rem;color:var(--char);padding-top:18px;border-top:1px solid var(--lineink);display:flex;align-items:center;gap:12px}
+  .quote .who b{display:block;color:var(--ink);font-size:.9rem;font-weight:600}
+  .quote .ini{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--gold2);display:grid;place-items:center;font-family:var(--display);font-size:1rem;flex:none}
+  .g-more{margin-top:20px;text-align:center;font-size:.9rem;color:var(--char);display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+  .g-more a{color:var(--ink);font-weight:600;border-bottom:1px solid var(--golddk)}
+  .g-score{color:var(--ink);font-weight:600}.g-score span{color:var(--golddk);letter-spacing:.12em;font-size:.8rem;margin-left:4px}
+  .g-badge{width:26px;height:26px;border-radius:50%;border:1px solid var(--lineink);display:grid;place-items:center;font-weight:600;font-size:.8rem;color:var(--ink)}
 
   /* FAQ */
   .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:start}
@@ -377,7 +386,8 @@
   @media(max-width:720px){
     section{padding:88px 0}
     .wrap{padding:0 22px}
-    .tgrid,.steps,.quotes,.assure{grid-template-columns:1fr}
+    .tgrid,.steps,.assure{grid-template-columns:1fr}
+    .quotes{columns:1}
     .tgrid .tcard,.tgrid .tcard:nth-child(n+4),.tgrid .tcard:last-child{grid-column:auto;aspect-ratio:4/4.4}
     .guarantee{grid-template-columns:1fr;text-align:center;padding:40px 26px}.guarantee .gseal{margin:0 auto}
     .steps{gap:36px}
@@ -520,7 +530,7 @@
 <div class="strip">
   <ul class="wrap">
     <li><b>4 generaciones</b>cuidando personas</li>
-    <li><b>Titulados</b>terapeutas en tu casa</li>
+    <li><a href="#opiniones"><b>5,0 ★ en Google</b>reseñas reales de clientes</a></li>
     <li><b>24 h</b>urgencias y fuera de horario</li>
     <li><b>Valencia &amp; Castellón</b>y alrededores</li>
   </ul>
@@ -726,12 +736,15 @@
       <p class="eyebrow">Quienes ya nos abrieron su puerta</p>
       <h2>La confianza no se pide. Se gana.</h2>
     </div>
-    <!-- EDITAR: sustituir por reseñas REALES de Google (nombre + inicial, tratamiento, ciudad) y enlazar a la ficha de Google. -->
     <div class="quotes reveal">
-      <figure class="quote"><div class="stars" aria-label="5 de 5">★★★★★</div><p>“Llegaron a casa en menos de un día. Volví a dormir sin dolor por primera vez en meses.”</p><figcaption class="who">Paciente · Terapia manual · Castellón</figcaption></figure>
-      <figure class="quote"><div class="stars" aria-label="5 de 5">★★★★★</div><p>“Trato impecable y profesional. Cuidaron a mi madre como si fuera de su propia familia.”</p><figcaption class="who">Paciente · Atención a domicilio · Valencia</figcaption></figure>
-      <figure class="quote"><div class="stars" aria-label="5 de 5">★★★★★</div><p>“La comodidad de recuperarme en mi salón, con un nivel que no había visto en ninguna clínica.”</p><figcaption class="who">Paciente · Osteopatía · Castellón</figcaption></figure>
+      <figure class="quote"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>“Llevaba tiempo con molestias en las lumbares y dorsales y no encontraba hueco para ir a consulta. Con Alex fue todo facilísimo: se adapta a tu horario, viene a casa con la camilla y todo lo necesario, y no pierdes ni un minuto en desplazamientos. Lo que más valoro es que no se limita a dar un masaje: te escucha, te explica de dónde viene el problema y te deja pautas claras para que no vuelva. Después de 1 sesión estoy muchísimo mejor.”</p></blockquote><figcaption class="who"><span class="ini" aria-hidden="true">A</span><span><b>Aaron R.</b>Lumbares y dorsales</span></figcaption></figure>
+      <figure class="quote"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>“¡Un gran profesional! Gracias a Alex me he liberado del dolor de lumbares constante. Súper eficiente para detectar el origen del dolor para tratarlo con diferentes técnicas. Con el añadido de recomendar ejercicios con vídeos súper sencillos para mejorar la recuperación.”</p></blockquote><figcaption class="who"><span class="ini" aria-hidden="true">E</span><span><b>Elena S.</b>Dolor lumbar</span></figcaption></figure>
+      <figure class="quote"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>“Soy deportista y he tenido muchas lesiones. He pasado por diferentes fisios pero ninguno de ellos había profundizado tanto en la raíz del problema. Se nota que tiene una experiencia muy amplia y que tiene ese don que todos buscamos. Repetiré 100%.”</p></blockquote><figcaption class="who"><span class="ini" aria-hidden="true">V</span><span><b>Víctor Á.</b>Deportista</span></figcaption></figure>
+      <figure class="quote"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>“Llevaba tiempo con molestias por una lesión en el manguito rotador y desde que empecé a tratarme con él he notado una mejoría enorme. Con cada sesión me ayuda a recuperar movilidad, reducir el dolor y sentir más estabilidad en el hombro. Explica todo muy bien y adapta el tratamiento a cómo te encuentras en cada momento.”</p></blockquote><figcaption class="who"><span class="ini" aria-hidden="true">M</span><span><b>Mariam M.</b>Hombro · Manguito rotador</span></figcaption></figure>
+      <figure class="quote"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>“Excelente trato y servicio, ya me he tratado varias lesiones con él y identifica el problema rápidamente y te explica todo lo que va realizando durante la sesión, las mejorías son notables en la primera sesión. Sin duda recomendable.”</p></blockquote><figcaption class="who"><span class="ini" aria-hidden="true">A</span><span><b>Aaron RM</b>Lesiones recurrentes</span></figcaption></figure>
+      <figure class="quote"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>“Alex, un gran profesional. Atención excelente, muy buena preparación de la sesión y un tratamiento espectacular. Se nota la profesionalidad, el conocimiento y el cuidado de cada detalle. ¡Sin duda, repetiré!”</p></blockquote><figcaption class="who"><span class="ini" aria-hidden="true">E</span><span><b>Academia ETTEP</b>Escuela de fútbol</span></figcaption></figure>
     </div>
+    <p class="g-more reveal"><span class="g-badge" aria-hidden="true">G</span><b class="g-score">5,0 <span aria-hidden="true">★★★★★</span></b> Nota media en Google · Reseñas reales de clientes. <a href="https://maps.app.goo.gl/HDwrge2Fy1BBN43m7" target="_blank" rel="noopener">Ver todas en Google →</a></p>
   </div>
 </section>
 
