@@ -65,18 +65,24 @@
   .btn svg{width:16px;height:16px;flex:none}
   .btn.sm{padding:11px 20px;font-size:.78rem}
 
+  .ln{display:block}
+  h1,h2,h3,h4,.eyebrow,blockquote,figcaption,summary,.btn{text-wrap:balance}
+  p,li,dd{text-wrap:pretty}
+
+
   /* ---------- Header ---------- */
   header{position:fixed;inset:0 0 auto 0;z-index:50;padding:22px 0;transition:padding .4s,background .4s,border-color .4s;border-bottom:1px solid transparent}
   header.scrolled{background:rgba(13,20,42,.82);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);padding:12px 0;border-bottom-color:var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
+  .nav>.brand{justify-self:start}.nav>.nav-cta{justify-self:end}
   .brand{display:inline-flex;flex-direction:column;align-items:center;font-family:var(--display);letter-spacing:.42em;color:var(--bone);line-height:1}
   .brand .bz{font-size:1.4rem;margin-right:-.42em}
   .brand small{font-family:var(--body);font-size:.52rem;letter-spacing:.34em;margin-right:-.34em;color:var(--gold);font-weight:600;margin-top:5px}
-  .menu{display:flex;gap:34px;font-size:.84rem;color:var(--soft)}
+  .menu{display:flex;gap:clamp(20px,2.2vw,34px);font-size:.84rem;color:var(--soft);white-space:nowrap}
   .menu a{position:relative;transition:color .25s}
   .menu a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .3s var(--ease)}
   .menu a:hover{color:var(--bone)}.menu a:hover::after{transform:scaleX(1)}
-  .nav-cta{display:flex;align-items:center;gap:18px}
+  .nav-cta{display:flex;align-items:center;gap:18px;white-space:nowrap}
   .nav-tel{font-size:.82rem;color:var(--soft);transition:color .25s}
   .nav-tel:hover{color:var(--gold)}
   .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:100px;color:var(--bone);width:44px;height:44px;cursor:pointer;align-items:center;justify-content:center}
@@ -143,7 +149,7 @@
   .js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
   .js .reveal.in{opacity:1;transform:none}
   section{padding:128px 0}
-  .sec-head{max-width:62ch}
+  .sec-head{max-width:760px}
   .sec-head h2{font-size:clamp(2.1rem,4.6vw,3.3rem);margin:18px 0 20px}
   .sec-head p{color:var(--soft);font-size:1.06rem;max-width:56ch}
   .center{text-align:center;margin-left:auto;margin-right:auto}
@@ -220,7 +226,7 @@
   .moments li{padding:22px 0 22px 34px;border-bottom:1px solid var(--line);font-family:var(--display);font-size:clamp(1.15rem,1.8vw,1.4rem);font-weight:300;line-height:1.35;position:relative;color:var(--bone)}
   .moments li::before{content:"";position:absolute;left:0;top:50%;width:16px;height:1px;background:var(--gold)}
   .turn{margin-top:90px;text-align:center}
-  .turn p{font-family:var(--display);font-weight:300;font-size:clamp(1.7rem,3.6vw,2.7rem);line-height:1.2;max-width:24ch;margin:0 auto 34px}
+  .turn p{font-family:var(--display);font-weight:300;font-size:clamp(1.7rem,3.6vw,2.7rem);line-height:1.2;max-width:32ch;margin:0 auto 34px}
   .turn p em{color:var(--gold2)}
 
   /* Comparativa */
@@ -253,6 +259,8 @@
   .gen:last-child{border:none}
   .gen b{font-family:var(--display);font-weight:300;display:block;font-size:1.8rem;color:var(--gold)}
   .gen span{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+  @media(max-width:520px){.gen span{font-size:.58rem;letter-spacing:.08em;white-space:nowrap}}
+  @media(max-width:720px){.strip b{font-size:1.05rem;line-height:1.25}.strip li{padding:22px 12px}}
   .portrait{position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;border:1px solid var(--line);background:#121b30;margin:0}
   .portrait picture,.portrait img{display:block;width:100%;height:100%}
   .portrait img{object-fit:cover;object-position:50% 30%;filter:saturate(.9) contrast(1.03)}
@@ -314,7 +322,7 @@
   /* Contacto */
   .final{background:var(--ink2)}
   .final-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
-  .final h2{font-size:clamp(2.1rem,4.4vw,3.3rem);max-width:15ch;margin:18px 0 22px}
+  .final h2{font-size:clamp(2rem,3.6vw,2.9rem);margin:18px 0 22px}
   .final p{color:var(--soft);max-width:44ch;margin-bottom:30px}
   .contact-list{list-style:none;display:grid;gap:14px;margin-top:8px}
   .contact-list a{display:flex;align-items:center;gap:14px;color:var(--bone);font-size:.98rem}
@@ -349,6 +357,7 @@
   .foot .col h4{font-family:var(--body);font-weight:600;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
   .foot .col a{display:block;color:var(--soft);font-size:.88rem;margin-bottom:10px;transition:color .2s}
   .foot .col a:hover{color:var(--gold2)}
+  .foot .brand small{margin-top:5px;font-size:.52rem;line-height:1;color:var(--gold)}
   .copy{margin-top:56px;border-top:1px solid var(--line);padding-top:24px;color:var(--soft);font-size:.76rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;opacity:.85}
   .copy nav{display:flex;gap:20px;flex-wrap:wrap}
   .copy a:hover{color:var(--gold2)}
@@ -374,9 +383,14 @@
   .wa:hover{background:var(--gold);color:var(--ink)}
   .mbar{display:none}
 
-  @media(max-width:960px){
-    .menu,.nav-tel,.nav-cta .btn{display:none}
+  @media(max-width:1180px){.nav-tel{display:none}}
+  @media(max-width:1060px){
+    .nav{display:flex;justify-content:space-between}
+    .menu{display:none}
     .menu-btn{display:inline-flex}
+  }
+  @media(max-width:960px){
+    .nav-cta .btn{display:none}
     .tgrid{grid-template-columns:1fr 1fr}.tgrid .tcard,.tgrid .tcard:nth-child(n+4){grid-column:auto;aspect-ratio:3/4}.tgrid .tcard:last-child{grid-column:1/-1;aspect-ratio:16/10}
     .feature{grid-template-columns:1fr;text-align:left;padding:36px 30px;gap:20px}
     .heritage .wrap,.final-grid,.faq-grid{grid-template-columns:1fr;gap:48px}
@@ -542,7 +556,7 @@
     <div class="pain-grid">
       <div class="reveal">
         <p class="eyebrow">Lo sabemos</p>
-        <h2>Ese dolor no es normal. <em>Aunque ya te hayas acostumbrado.</em></h2>
+        <h2><span class="ln">Ese dolor no es normal.</span> <em class="ln">Aunque ya te hayas acostumbrado.</em></h2>
         <p class="agit">Empezó como una molestia. Algo que se iría solo. Pero no se fue: <strong>se quedó a vivir contigo</strong>.</p>
         <p class="agit">Y mientras esperas a que mejore, tu cuerpo compensa. Otra zona carga más, cambias tu forma de moverte, y lo que era un dolor puntual se convierte, poco a poco, <strong>en tu nueva normalidad</strong>.</p>
       </div>
@@ -555,7 +569,7 @@
       </ul>
     </div>
     <div class="turn reveal">
-      <p>No tiene por qué seguir así. <em>El cambio llama a tu puerta.</em></p>
+      <p><span class="ln">No tiene por qué seguir así.</span> <em class="ln">El cambio llama a tu puerta.</em></p>
       <a href="https://wa.me/34650000671?text=Hola%20SANZ%2C%20me%20gustar%C3%ADa%20pedir%20cita.%20Te%20cuento%20mi%20caso%3A%20" class="btn" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Quiero dejar de convivir con mi dolor</a>
     </div>
   </div>
@@ -566,7 +580,7 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="eyebrow">Tratamientos</p>
-      <h2>Cada dolor tiene su técnica. Nosotros las dominamos.</h2>
+      <h2><span class="ln">Cada dolor tiene su técnica.</span> <span class="ln">Nosotros las dominamos.</span></h2>
       <p>Escuchamos tu caso, elegimos el tratamiento exacto y te enviamos a quien mejor lo aplica. Sin salas de espera, sin desplazamientos: la recuperación empieza en tu salón.</p>
     </div>
     <!-- IMÁGENES: ahora son fotogramas de los vídeos de Pexels que ya usabas.
@@ -613,7 +627,7 @@
 
     <div class="techs-head reveal">
       <p class="eyebrow">Y más</p>
-      <h3>Cada cuerpo necesita su técnica. Las tenemos todas.</h3>
+      <h3><span class="ln">Cada cuerpo necesita su técnica.</span> <span class="ln">Las tenemos todas.</span></h3>
     </div>
     <ul class="techs reveal">
       <li>Roturas fibrilares</li><li>Ajustes articulares</li><li>Vendaje funcional</li><li>Electroterapia</li><li>Drenaje linfático</li><li>Estiramientos asistidos</li><li>Rehabilitación post-lesión</li><li>Movilizaciones articulares</li><li>Terapia del dolor</li>
@@ -627,7 +641,7 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="eyebrow">Tan sencillo como debería ser</p>
-      <h2>Tú nos cuentas. Nosotros vamos.</h2>
+      <h2><span class="ln">Tú nos cuentas.</span> <span class="ln">Nosotros vamos.</span></h2>
       <p>Y cuando nos vamos, seguimos contigo. Así es como se nota el cambio.</p>
     </div>
     <div class="steps reveal">
@@ -659,7 +673,7 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="eyebrow">La diferencia</p>
-      <h2>La clínica de siempre te pide que vayas. Nosotros venimos.</h2>
+      <h2><span class="ln">La clínica de siempre te pide que vayas.</span> <span class="ln">Nosotros venimos.</span></h2>
       <p>Durante años nos han hecho creer que recuperarse es esto: coger el coche con dolor, esperar tu turno y volver a casa peor de lo que llegaste. Hay otra manera.</p>
     </div>
     <div class="vs-table reveal" role="table" aria-label="Clínica tradicional frente a SANZ">
@@ -681,7 +695,7 @@
   <div class="wrap">
     <div class="reveal">
       <p class="eyebrow">La Familia SANZ</p>
-      <h2>Cuatro generaciones. Un mismo apellido en tu puerta.</h2>
+      <h2><span class="ln">Cuatro generaciones.</span> <span class="ln">Un mismo apellido en tu puerta.</span></h2>
       <p>Todo empezó con una mujer que cuidaba a su gente con sus propias manos. Aquel don pasó de madre a hijo, y de hijo a hijo, sin un solo anuncio: solo el boca a boca de quien se sintió bien cuidado.</p>
       <p>Hoy ese cuidado lleva un nombre, SANZ, y una misión: llevarlo a cada hogar.</p>
       <blockquote>Cuando abres tu puerta, no recibes a un desconocido. Recibes una herencia.</blockquote>
@@ -710,7 +724,7 @@
   <div class="wrap inner reveal">
     <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="#c2a36b" stroke-width="1.3" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
     <p class="eyebrow">Por invitación</p>
-    <h2>Para algunos, el cuidado no termina <em>en una sesión.</em></h2>
+    <h2><span class="ln">Para algunos,</span> <span class="ln">el cuidado no termina</span> <em class="ln">en una sesión.</em></h2>
     <p>Existe un acompañamiento completo, continuo y discreto, reservado a un círculo reducido de pacientes.</p>
     <p>No se anuncia. No aparece en ningún menú. Se concede.</p>
     <span class="seal">El Círculo SANZ · Plazas limitadas</span>
@@ -734,7 +748,7 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <p class="eyebrow">Quienes ya nos abrieron su puerta</p>
-      <h2>La confianza no se pide. Se gana.</h2>
+      <h2><span class="ln">La confianza no se pide.</span> <span class="ln">Se gana.</span></h2>
     </div>
     <div class="quotes reveal">
       <figure class="quote"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote><p>“Llevaba tiempo con molestias en las lumbares y dorsales y no encontraba hueco para ir a consulta. Con Alex fue todo facilísimo: se adapta a tu horario, viene a casa con la camilla y todo lo necesario, y no pierdes ni un minuto en desplazamientos. Lo que más valoro es que no se limita a dar un masaje: te escucha, te explica de dónde viene el problema y te deja pautas claras para que no vuelva. Después de 1 sesión estoy muchísimo mejor.”</p></blockquote><figcaption class="who"><span class="ini" aria-hidden="true">A</span><span><b>Aaron R.</b>Lumbares y dorsales</span></figcaption></figure>
@@ -783,7 +797,7 @@
   <div class="wrap final-grid">
     <div class="reveal">
       <p class="eyebrow">Tu recuperación empieza hoy</p>
-      <h2>Cuéntanos qué te pasa. Vamos a tu casa.</h2>
+      <h2><span class="ln">Cuéntanos qué te pasa.</span> <span class="ln">Vamos a tu casa.</span></h2>
       <p>Rellena el formulario y se abrirá WhatsApp con tu mensaje ya escrito. Si prefieres, llámanos o escríbenos directamente.</p>
       <ul class="contact-list">
         <li><a href="tel:+34650000671"><span class="ic"><svg aria-hidden="true"><use href="#i-tel"/></svg></span><span>650 00 06 71<small>Llamadas · urgencias 24 h</small></span></a></li>
