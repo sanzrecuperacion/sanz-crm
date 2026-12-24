@@ -1,22 +1,50 @@
-// Devuelve un archivo de calendario (.ics) con la cita ya rellenada.
-// En iPhone, al abrir el enlace sale "Añadir al calendario" (calendario de Apple).
-// Parámetros: s/e = inicio/fin en UTC (AAAAMMDDTHHMMSSZ), t = título, l = lugar, d = detalles.
+// Enlaces cortos de calendario para los mensajes de cita.
+//   /g/AAMMDDHHMM[-min]?s=servicio&l=lugar&p=telefono  -> abre Google Calendar con la cita rellenada
+//   /a/AAMMDDHHMM[-min]?...                             -> archivo .ics (en iPhone: "Añadir al calendario")
+// La hora va en hora de España; aquí se pasa a UTC. También acepta el formato largo antiguo (s/e en UTC, t, l, d).
+const NEGOCIO = 'SANZ Recuperación Muscular';
 const STAMP = /^\d{8}T\d{6}Z$/;
 const clip = (v, n) => String(v == null ? '' : v).slice(0, n);
 const esc = v => v.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
 const fold = line => { const out = []; let rest = line; while (Buffer.byteLength(rest) > 74) { let cut = 74; while (Buffer.byteLength(rest.slice(0, cut)) > 74) cut--; out.push(rest.slice(0, cut)); rest = ' ' + rest.slice(cut); } out.push(rest); return out.join('\r\n'); };
+const stamp = ms => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+// Hora de Madrid -> milisegundos UTC (tiene en cuenta horario de verano)
+function madridUTC(y, mo, d, h, mi) {
+  const guess = Date.UTC(y, mo - 1, d, h, mi);
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date(guess)).map(x => [x.type, x.value]));
+  const asMadrid = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute);
+  return guess - (asMadrid - guess);
+}
+
+function leer(q) {
+  const c = clip(q.c, 20).match(/^(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(?:-(\d{1,3}))?$/);
+  if (c) {
+    const ini = madridUTC(2000 + +c[1], +c[2], +c[3], +c[4], +c[5]);
+    const dur = Math.min(+(c[6] || 60) || 60, 600);
+    const serv = clip(q.s, 80), tel = clip(q.p, 20);
+    return { s: stamp(ini), e: stamp(ini + dur * 60000), t: (serv || 'Sesión') + ' · ' + NEGOCIO, l: clip(q.l, 200) || NEGOCIO, d: 'Cita en ' + NEGOCIO + (tel ? '\nTeléfono: ' + tel : '') };
+  }
+  const s = clip(q.s, 16), e = clip(q.e, 16);
+  if (STAMP.test(s) && STAMP.test(e)) return { s, e, t: clip(q.t, 120) || 'Cita ' + NEGOCIO, l: clip(q.l, 200), d: clip(q.d, 500) };
+  return null;
+}
 
 module.exports = (req, res) => {
   const q = req.query || {};
-  const s = clip(q.s, 16), e = clip(q.e, 16);
-  if (!STAMP.test(s) || !STAMP.test(e)) { res.statusCode = 400; res.setHeader('Content-Type', 'text/plain; charset=utf-8'); return res.end('Enlace de cita no válido'); }
-  const t = clip(q.t, 120) || 'Cita SANZ', l = clip(q.l, 200), d = clip(q.d, 500);
-  const now = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  const ev = leer(q);
+  if (!ev) { res.statusCode = 400; res.setHeader('Content-Type', 'text/plain; charset=utf-8'); return res.end('Enlace de cita no válido'); }
+  if (q.m === 'g') {
+    const e = encodeURIComponent;
+    res.statusCode = 302;
+    res.setHeader('Location', 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + e(ev.t) + '&dates=' + ev.s + '/' + ev.e + '&details=' + e(ev.d) + (ev.l ? '&location=' + e(ev.l) : ''));
+    res.setHeader('Cache-Control', 'no-store');
+    return res.end();
+  }
   const lines = [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SANZ//Citas//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
-    'BEGIN:VEVENT', `UID:${s}-${Buffer.from(t + l).toString('hex').slice(0, 24)}@sanz-crm.vercel.app`, `DTSTAMP:${now}`,
-    `DTSTART:${s}`, `DTEND:${e}`, `SUMMARY:${esc(t)}`, l && `LOCATION:${esc(l)}`, d && `DESCRIPTION:${esc(d)}`,
-    'BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', `DESCRIPTION:${esc('Recordatorio: ' + t)}`, 'END:VALARM',
+    'BEGIN:VEVENT', `UID:${ev.s}-${Buffer.from(ev.t + ev.l).toString('hex').slice(0, 24)}@sanz-crm.vercel.app`, `DTSTAMP:${stamp(Date.now())}`,
+    `DTSTART:${ev.s}`, `DTEND:${ev.e}`, `SUMMARY:${esc(ev.t)}`, ev.l && `LOCATION:${esc(ev.l)}`, ev.d && `DESCRIPTION:${esc(ev.d)}`,
+    'BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', `DESCRIPTION:${esc('Recordatorio: ' + ev.t)}`, 'END:VALARM',
     'END:VEVENT', 'END:VCALENDAR'
   ].filter(Boolean).map(fold);
   res.statusCode = 200;

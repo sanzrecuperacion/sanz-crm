@@ -20,7 +20,7 @@ self.addEventListener('fetch', e => {
     }))));
     return;
   }
-  if (url.origin === self.location.origin && url.pathname.startsWith('/api/')) return; // archivos de calendario: siempre del servidor
+  if (url.origin === self.location.origin && (url.pathname.startsWith('/api/') || url.pathname.startsWith('/g/') || url.pathname.startsWith('/a/'))) return; // archivos de calendario: siempre del servidor
   if (url.origin === self.location.origin && (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/'))) {
     e.respondWith(caches.open(CACHE).then(c => {
       const net = fetch(req).then(res => { if (res && res.ok) c.put(req, res.clone()); return res; });
