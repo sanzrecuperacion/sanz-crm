@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/g/:c", "destination": "/api/cal?m=g&c=:c" },
+    { "source": "/a/:c", "destination": "/api/cal?m=a&c=:c" }
+  ]
+}
