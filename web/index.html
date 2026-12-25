@@ -32,7 +32,9 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto cuesta una sesión?", "acceptedAnswer": {"@type": "Answer", "text": "Cada tratamiento tiene su precio y te lo confirmamos cerrado antes de la visita, sin sorpresas. Tu primera sesión, con valoración completa incluida, es de bienvenida: 45 €."}}, {"@type": "Question", "name": "¿En qué zonas atendéis? ¿Cobráis el desplazamiento?", "acceptedAnswer": {"@type": "Answer", "text": "Valencia, Castellón y alrededores. El desplazamiento a Valencia y su área metropolitana y a Castellón de la Plana está incluido en la sesión, sin coste extra. Para el resto de zonas, salimos desde Tabernes Blanques (Valencia) y los primeros 50 km también están incluidos; si vives más lejos, solo pagas los kilómetros que pasen de 50, a 0,20 € por km, ida y vuelta. Por ejemplo, si estás a 60 km pagas 10 km de ida y 10 de vuelta: 4 €."}}, {"@type": "Question", "name": "¿Quién viene a mi casa?", "acceptedAnswer": {"@type": "Answer", "text": "Al reservar te decimos el nombre y apellidos de tu terapeuta. Y será la misma persona durante todo tu proceso: alguien que conoce tu caso de principio a fin."}}, {"@type": "Question", "name": "¿Y si no noto mejora?", "acceptedAnswer": {"@type": "Answer", "text": "Te devolvemos el dinero. Medimos tu dolor en tu primera sesión y otra vez a los 4 días; si no ha bajado, recuperas lo que pagaste."}}, {"@type": "Question", "name": "¿Cuánto dura una sesión?", "acceptedAnswer": {"@type": "Answer", "text": "Entre 45 minutos y 1 hora, según la dolencia. La primera es la más larga, porque incluye la valoración, tu ficha completa y el tratamiento."}}, {"@type": "Question", "name": "¿Cuántas sesiones voy a necesitar?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de cada persona y de cada dolencia. Tras la primera valoración te daremos una estimación honesta, que iremos ajustando según cómo evoluciones."}}, {"@type": "Question", "name": "¿Necesito preparar algo en casa?", "acceptedAnswer": {"@type": "Answer", "text": "No. Llevamos todo lo necesario. Solo te pedimos un espacio en el que estés a gusto, con la luz y la temperatura que te resulten cómodas."}}, {"@type": "Question", "name": "¿Necesito un informe médico o un diagnóstico previo?", "acceptedAnswer": {"@type": "Answer", "text": "No es necesario, aunque si lo tienes, mejor. Y si durante la valoración vemos que necesitas alguna prueba de imagen, te derivaremos a tu médico para que te la pida."}}, {"@type": "Question", "name": "¿Cómo se paga?", "acceptedAnswer": {"@type": "Answer", "text": "Después de la sesión, en efectivo o por Bizum."}}, {"@type": "Question", "name": "¿Hacéis factura?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Si la necesitas, solo tienes que pedírnosla."}}, {"@type": "Question", "name": "¿Puedo cancelar o cambiar la cita?", "acceptedAnswer": {"@type": "Answer", "text": "Claro. Si nos avisas con más de 24 horas de antelación, no pagas nada. Si cancelas con menos de 24 horas, se abona el 50 % de la sesión."}}, {"@type": "Question", "name": "¿Tenéis bonos?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: bono de bienvenida, pack de 5 sesiones y bonos mensuales. Pregúntanos y te recomendamos el que mejor encaje con tu caso."}}, {"@type": "Question", "name": "¿Atendéis urgencias, noches y fines de semana?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Escríbenos o llámanos y buscamos el primer hueco posible; el tiempo de llegada depende de dónde estés. Las sesiones fuera de horario tienen un suplemento, distinto entre semana y en fin de semana, que te confirmamos antes de ir."}}, {"@type": "Question", "name": "¿Atendéis a personas mayores o con movilidad reducida?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Precisamente para ellas la atención en casa marca la diferencia: sin desplazamientos, en su entorno y a su ritmo."}}, {"@type": "Question", "name": "¿Trabajáis con deportistas o equipos?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Tratamos a deportistas en casa y también acompañamos a deportistas y equipos a sus competiciones, con activación, recuperación y tratamiento en el mismo lugar."}}]}
 </script>
+<link rel="preconnect" href="https://images.pexels.com" crossorigin>
 <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/big-shoulders-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   :root{
     --ink:#0f1730; --ink2:#142139; --ink3:#1d2c47;
@@ -105,7 +107,6 @@
     linear-gradient(180deg,#11192f,#0b1226);
     animation:drift 22s ease-in-out infinite alternate}
   @keyframes drift{0%{transform:scale(1) translate(0,0)}50%{transform:scale(1.08) translate(-2%,-1.2%)}100%{transform:scale(1.04) translate(2%,1.2%)}}
-  .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity .8s linear}
   .hero-tint{position:absolute;inset:0;z-index:2;background:radial-gradient(120% 92% at 50% 30%,rgba(18,30,56,.55),rgba(8,14,30,.94))}
   .hero-content{position:relative;z-index:3}
   .hero-mark{display:inline-flex;flex-direction:column;align-items:center;margin-bottom:44px}
@@ -599,7 +600,7 @@
     --ick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 12.5l4.2 4.2L18.5 7.8'/%3E%3C/svg%3E")}
 
   /* Grano de papel: quita el aspecto "digital" perfecto */
-  body::after{content:"";position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  body::after{content:"";position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.035;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
   /* Fuera redondeos, sombras y brillos */
@@ -674,7 +675,7 @@
   /* ================================================================
      v4 · ARCHIVO (ancha) · PORTADA VIVA · TRANSICIONES ENTRE SECCIONES
      ================================================================ */
-  @font-face{font-family:'Archivo';src:url(fonts/archivo-latin-wdth-normal.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}
+  @font-face{font-family:'Archivo';src:url(fonts/archivo-latin-wdth-normal.woff2) format('woff2');font-weight:400 800;font-stretch:62% 112%;font-style:normal;font-display:swap}
   :root{--display:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;--body:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif}
   body{font-stretch:100%;letter-spacing:0}
   h1,h2,.turn p,.mq-track span,.mnav a{font-stretch:122%;font-weight:680;letter-spacing:-.04em}
@@ -700,7 +701,6 @@
   #como,#preguntas{background:var(--ink)}
   .sx{position:relative}
   .sx-cap{position:absolute;left:0;right:0;top:1px;height:var(--cap,0px);transform:translateY(-100%);background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0;pointer-events:none;z-index:1}
-  .sx-lag{will-change:transform,opacity}
   @media(max-width:720px){
     .techs{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;text-align:left}
     .techs li{white-space:normal;font-size:1.05rem;padding:10px 0;border-top:1px solid rgba(15,23,48,.15)!important}
@@ -711,8 +711,7 @@
   /* ================================================================
      v5 · ZONA DEL DOLOR VIVA · TRANSICIONES DISTINTAS · PRUEBA DE TIPOGRAFÍAS
      ================================================================ */
-  @font-face{font-family:'Shoulders';src:url(fonts/big-shoulders-display-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
-  @font-face{font-family:'Bricolage';src:url(fonts/bricolage-grotesque-latin-standard-normal.woff2) format('woff2');font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+  @font-face{font-family:'Shoulders';src:url(fonts/big-shoulders-display-latin-wght-normal.woff2) format('woff2');font-weight:800;font-display:swap}
 
   /* Franja de confianza: filete dorado que se dibuja y brillo que recorre las cifras */
   .strip li{position:relative}
@@ -768,8 +767,6 @@
   html[data-font=cartel] :is(h1,h2,.turn p,.mq-track span,.m-top b,.strip b){font-family:'Archivo',sans-serif;font-stretch:62%;font-weight:800;text-transform:uppercase;letter-spacing:-.005em;line-height:.9}
   /* B · Big Shoulders: rotulación de ciudad, muy alta y estrecha */
   html[data-font=shoulders] :is(h1,h2,.turn p,.mq-track span,.m-top b,.strip b){font-family:'Shoulders',sans-serif;font-stretch:100%;font-weight:800;text-transform:uppercase;letter-spacing:.005em;line-height:.88}
-  /* C · Bricolage: grotesca con carácter, compacta */
-  html[data-font=bricolage] :is(h1,h2,.turn p,.mq-track span,.m-top b,.strip b){font-family:'Bricolage',sans-serif;font-stretch:100%;font-weight:800;font-variation-settings:'opsz' 96,'wdth' 75;letter-spacing:-.03em;line-height:.92}
   html[data-font] .hero h1{font-size:clamp(3rem,7.4vw,6.8rem)}
   /* Emblema y SANZ más grandes */
   .hero-mark{margin-bottom:34px}
@@ -785,8 +782,6 @@
   html[data-font] .mq-track span{font-size:clamp(3rem,8vw,7rem)}
   html[data-font] .strip b{font-size:clamp(1.5rem,2.4vw,2.3rem)}
   html[data-font] .m-top b{font-size:3.4rem}
-  html[data-font=bricolage] .hero h1{font-size:clamp(2.8rem,6.4vw,6rem)}
-  html[data-font=bricolage] .sec-head h2{font-size:clamp(2.6rem,5.2vw,4.8rem)}
   html[data-font=shoulders] .hero h1{font-size:clamp(3.4rem,8.2vw,7.6rem)}
   html[data-font=shoulders] .sec-head h2{font-size:clamp(3rem,6.6vw,6.2rem)}
 
@@ -973,8 +968,6 @@
 <section class="hero" id="top">
   <div class="hero-media" aria-hidden="true">
     <div class="hero-fx"></div>
-    <video id="heroVidA" class="hero-video" muted playsinline preload="none" tabindex="-1"></video>
-    <video id="heroVidB" class="hero-video" muted playsinline preload="none" tabindex="-1"></video>
     <div class="hero-tint"></div>
   </div>
   <div class="wrap hero-content fade-seq">
@@ -1361,6 +1354,15 @@
 (function(){
   var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Medición en bloque: todas las posiciones se leen una vez por fotograma, antes de mover nada.
+  // Así el navegador no recalcula la página varias veces en cada fotograma de scroll.
+  var RC=new Map(), RW=[], rcPend=false;
+  function R(el){ var r=RC.get(el); if(!r){ r=el.getBoundingClientRect(); RC.set(el,r); } return r; }
+  function rcMeasure(){ rcPend=false; RC.clear(); for(var i=0;i<RW.length;i++) R(RW[i]); }
+  function rcInvalidate(){ RC.clear(); if(!rcPend){ rcPend=true; requestAnimationFrame(rcMeasure); } }
+  addEventListener('scroll',rcInvalidate,{passive:true}); addEventListener('resize',rcInvalidate);
+  function watch(list){ [].forEach.call(list,function(el){ if(el) RW.push(el); }); }
+
   // Header + botones de acción al hacer scroll
   var hd=document.getElementById('hd'), wa=document.getElementById('waFloat'), mbar=document.getElementById('mbar');
   function onScroll(){
@@ -1420,12 +1422,12 @@
     var seqKids=[];
     document.querySelectorAll('.tgrid, .steps, .vs-table, .moments, .assure').forEach(function(g){
       g.classList.remove('reveal'); g.classList.add('seq');
-      [].slice.call(g.children).forEach(function(c){ seqKids.push(c); });
+      [].slice.call(g.children).forEach(function(c){ seqKids.push(c); RW.push(c); });
     });
     function seqUpd(){
       var vh=innerHeight, prevTop=null, col=0;
       seqKids.forEach(function(c){
-        var t=c.getBoundingClientRect().top;
+        var t=R(c).top;
         col=(prevTop!==null && Math.abs(t-prevTop)<6)?col+1:0; prevTop=t;
         var on=vh*(.86-col*.11), off=vh*(.98-col*.11);
         if(t<on) c.classList.add('on'); else if(t>off) c.classList.remove('on');
@@ -1461,12 +1463,14 @@
     var scrubs=[].slice.call(document.querySelectorAll('.vs-close, .heritage blockquote')).map(function(el){
       el.classList.add('scrub');
       el.innerHTML=el.textContent.trim().split(/\s+/).map(function(w){ return '<span class="sw">'+w+'</span>'; }).join(' ');
+      RW.push(el);
       return {el:el, ws:[].slice.call(el.querySelectorAll('.sw'))};
     });
 
     // 6 · Scroll: progreso, cabecera, paralaje y frases
     var prog=document.getElementById('prog'), heroC=document.querySelector('.hero-content'),
         portrait=document.querySelector('.portrait img'), lastY=scrollY, ticking=false;
+    if(portrait) watch([portrait.parentNode]);
     function frame(){
       ticking=false;
       var y=scrollY, vh=innerHeight, max=document.documentElement.scrollHeight-vh;
@@ -1474,9 +1478,9 @@
       if(!document.body.classList.contains('menu-open')) hd.classList.toggle('hide', y>lastY && y>vh*.9);
       lastY=y;
       if(heroC && y<vh*1.2){ heroC.style.transform='translate3d(0,'+(y*.32).toFixed(1)+'px,0)'; heroC.style.opacity=Math.max(0,1-y/(vh*.75)).toFixed(3); }
-      if(portrait){ var r=portrait.parentNode.getBoundingClientRect(); if(r.bottom>0 && r.top<vh){ var p=(r.top+r.height/2-vh/2)/vh; portrait.style.setProperty('--py',(p*-14).toFixed(1)+'px'); } }
+      if(portrait){ var r=R(portrait.parentNode); if(r.bottom>0 && r.top<vh){ var p=(r.top+r.height/2-vh/2)/vh; portrait.style.setProperty('--py',(p*-14).toFixed(1)+'px'); } }
       scrubs.forEach(function(s){
-        var r=s.el.getBoundingClientRect(), p=(vh*.88-r.top)/(vh*.45), n=Math.round(Math.max(0,Math.min(1,p))*s.ws.length);
+        var r=R(s.el), p=(vh*.88-r.top)/(vh*.45), n=Math.round(Math.max(0,Math.min(1,p))*s.ws.length);
         s.ws.forEach(function(w,k){ w.classList.toggle('on',k<n); });
       });
     }
@@ -1490,23 +1494,23 @@
       var cv=document.createElement('canvas'); cv.className='hero-lines'; cv.setAttribute('aria-hidden','true');
       media.appendChild(cv);
       var ctx=cv.getContext('2d'), W=0, H=0, dpr=1, t=0, run=true, mx=0, my=0, tmx=0, tmy=0;
-      var mark=hero.querySelector('.hero-mark svg'), hm=hero.querySelector('.hero-mark');
-      function size(){ dpr=Math.min(devicePixelRatio||1,2); W=cv.clientWidth; H=cv.clientHeight; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+      var mark=hero.querySelector('.hero-mark svg'), hm=hero.querySelector('.hero-mark'); watch([hero,mark]);
+      function size(){ dpr=Math.min(devicePixelRatio||1,innerWidth<700?1.5:2); W=cv.clientWidth; H=cv.clientHeight; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
       size(); addEventListener('resize',size);
       function draw(){
         if(!run) return;
         t+=0.0042; mx+=(tmx-mx)*.04; my+=(tmy-my)*.04;
         ctx.clearRect(0,0,W,H);
-        var r=mark?mark.getBoundingClientRect():null, hr=hero.getBoundingClientRect();
-        var cx=r?r.left+r.width/2-hr.left:W/2, cy=r?r.top+r.height/2-hr.top:H*.32, R=r?r.width*.62:150;
+        var r=mark?R(mark):null, hr=R(hero);
+        var cx=r?r.left+r.width/2-hr.left:W/2, cy=r?r.top+r.height/2-hr.top:H*.32, Rr=r?r.width*.62:150;
         var N=W<700?16:26, step=W<700?10:12;
         for(var i=0;i<N;i++){
           var k=i/(N-1), y0=H*(.04+.92*k), side=y0<cy?-1:1;
           var a=.07+.2*Math.pow(1-Math.abs(k-.5)*2,1.4);
           ctx.beginPath(); ctx.strokeStyle='rgba(206,176,118,'+a.toFixed(3)+')'; ctx.lineWidth=1;
           for(var x=-20;x<=W+20;x+=step){
-            var dx=x-cx, g=Math.exp(-(dx*dx)/(2*R*R*1.6));
-            var push=side*g*Math.max(0,R*1.15-Math.abs(y0-cy))*0.9;
+            var dx=x-cx, g=Math.exp(-(dx*dx)/(2*Rr*Rr*1.6));
+            var push=side*g*Math.max(0,Rr*1.15-Math.abs(y0-cy))*0.9;
             var y=y0+push
               +Math.sin(x*.0036+t*1.6+i*.42+mx*.8)*(14+10*k)
               +Math.sin(x*.0012-t*.9+i*.21)*26
@@ -1573,7 +1577,7 @@
           var lag=prev.classList.contains('hero')?null:prev.querySelector(':scope > .wrap, :scope > ul.wrap');
           if(lag){ lag.classList.add('sx-lag'); p.lag=lag; }
         }
-        pairs.push(p);
+        pairs.push(p); RW.push(s);
       });
 
       var t=0, looping=false;
@@ -1588,7 +1592,7 @@
       function upd(){
         var vh=innerHeight, vw=innerWidth, maxCap=Math.max(54,Math.min(130,vw*.11)), anyWave=false;
         pairs.forEach(function(p){
-          var top=p.s.getBoundingClientRect().top, q=Math.max(0,Math.min(1,(vh-top)/(vh*.85)));
+          var top=R(p.s).top, q=Math.max(0,Math.min(1,(vh-top)/(vh*.85)));
           var e=1-Math.pow(1-q,2);
           var near=top<vh*1.1 && top>-vh*.3;
           if(p.kind==='curve' || p.kind==='slash'){
@@ -1605,9 +1609,9 @@
             p.halves[0].style.transform='translate3d('+(-ed*101).toFixed(2)+'%,0,0)';
             p.halves[1].style.transform='translate3d('+(ed*101).toFixed(2)+'%,0,0)';
           } else if(p.kind==='iris'){
-            var q3=Math.max(0,Math.min(1,(vh-top)/(vh*.8))), R=Math.hypot(vw,vh)*1.1*Math.max(.02,Math.pow(q3,vw<760?3.2:2.3)), cy=Math.min(vh*.45,200), e=q3;
+            var q3=Math.max(0,Math.min(1,(vh-top)/(vh*.8))), Ri=Math.hypot(vw,vh)*1.1*Math.max(.02,Math.pow(q3,vw<760?3.2:2.3)), cy=Math.min(vh*.45,200), e=q3;
             p.veil.style.display= e>=.999?'none':'';
-            p.veil.style.background='radial-gradient(circle at 50% '+cy+'px, transparent '+R.toFixed(0)+'px, #c9a96b '+R.toFixed(0)+'px, #c9a96b '+(R+2).toFixed(0)+'px, '+p.pbg+' '+(R+2.5).toFixed(0)+'px)';
+            p.veil.style.background='radial-gradient(circle at 50% '+cy+'px, transparent '+Ri.toFixed(0)+'px, #c9a96b '+Ri.toFixed(0)+'px, #c9a96b '+(Ri+2).toFixed(0)+'px, '+p.pbg+' '+(Ri+2.5).toFixed(0)+'px)';
           } else if(p.kind==='card'){
             var pr=p.prev;
             pr.style.transformOrigin='50% 100%';
@@ -1661,7 +1665,7 @@
     (function(){
       var meter=document.querySelector('.meter'); if(!meter) return;
       var segs=[].slice.call(meter.querySelectorAll('.m-bar i')), num=meter.querySelector('.m-num'), note=meter.querySelector('.m-note');
-      var list=document.querySelector('.moments'), items=[].slice.call(list.querySelectorAll('li')), turn=document.querySelector('.turn');
+      var list=document.querySelector('.moments'), items=[].slice.call(list.querySelectorAll('li')), turn=document.querySelector('.turn'); watch([list,turn]); watch(items);
       var cur=-1, good=false;
       function set(v,g){
         if(v===cur && g===good) return; cur=v; good=g;
@@ -1673,12 +1677,12 @@
       var tk=false;
       function upd(){
         tk=false;
-        var vh=innerHeight, r=list.getBoundingClientRect(), p=Math.max(0,Math.min(1,(vh*.85-r.top)/(r.height+vh*.15)));
-        var tr=turn.getBoundingClientRect().top;
+        var vh=innerHeight, r=R(list), p=Math.max(0,Math.min(1,(vh*.85-r.top)/(r.height+vh*.15)));
+        var tr=R(turn).top;
         if(tr<vh*.62) set(1,true); else set(Math.round(3+p*5),false);
         // la frase que lees se enciende; las demás se apagan
         var mid=vh*.5;
-        items.forEach(function(li){ var b=li.getBoundingClientRect(), d=Math.abs(b.top+b.height/2-mid)/(vh*.5); li.style.opacity=li.classList.contains('on')?Math.max(.32,1-d*.85).toFixed(3):''; });
+        items.forEach(function(li){ var b=R(li), d=Math.abs(b.top+b.height/2-mid)/(vh*.5); li.style.opacity=li.classList.contains('on')?Math.max(.32,1-d*.85).toFixed(3):''; });
       }
       addEventListener('scroll',function(){ if(!tk){ tk=true; requestAnimationFrame(upd); } },{passive:true});
       addEventListener('resize',upd); upd();
@@ -1798,48 +1802,6 @@
     else if(document.body.classList.contains('menu-open')) setMenu(false);
   });
 
-  // ▼▼ MONTAJE DE VÍDEOS DE LA CABECERA ▼▼
-  // Solo en escritorio, con buena conexión y sin "reducir movimiento".
-  // En móvil se ve el fondo animado: carga instantánea y sin gastar datos.
-  // RECOMENDADO: sustituir estos clips por UN vídeo propio (10–15 s, 1280 px, < 3 MB) alojado en tu servidor.
-  var a=document.getElementById('heroVidA'), b=document.getElementById('heroVidB');
-  var conn=navigator.connection||{};
-  var canPlay=!reduced && matchMedia('(min-width: 961px)').matches && !conn.saveData && !/(^|-)2g$/.test(conn.effectiveType||'');
-  if(!canPlay) return;
-  var CLIPS=[
-    { src:'https://videos.pexels.com/video-files/6629719/6629719-uhd_2732_1440_25fps.mp4', start:0,  dur:5 }, // Masaje
-    { src:'https://videos.pexels.com/video-files/29807382/12805176_2560_1440_30fps.mp4',   start:0,  dur:7 }, // Ventosas
-    { src:'https://videos.pexels.com/video-files/9421219/9421219-hd_1920_1080_25fps.mp4',   start:0,  dur:6 }, // Acupuntura
-    { src:'https://videos.pexels.com/video-files/6023199/6023199-uhd_2560_1440_25fps.mp4',  start:0,  dur:5 }, // Ejercicio
-    { src:'https://videos.pexels.com/video-files/7342153/7342153-uhd_2732_1440_25fps.mp4',  start:12, dur:6 }  // Vendaje
-  ];
-  var els=[a,b], vis=0, idx=0, timer=null, running=false;
-  function prep(el,clip,onReady){
-    var done=false;
-    function ready(){ if(done)return; done=true; try{ if(clip.start>0) el.currentTime=clip.start; }catch(e){} if(onReady) onReady(); }
-    el.preload='auto'; el.src=clip.src; el.load();
-    el.addEventListener('loadeddata',ready,{once:true});
-    setTimeout(ready,2500);
-  }
-  function schedule(){ clearTimeout(timer); timer=setTimeout(swap,CLIPS[idx].dur*1000); }
-  function preloadOther(){ prep(els[1-vis],CLIPS[(idx+1)%CLIPS.length]); }
-  function swap(){
-    idx=(idx+1)%CLIPS.length; vis=1-vis;
-    var cur=els[vis], prev=els[1-vis];
-    cur.style.opacity='1'; var p=cur.play(); if(p&&p.catch)p.catch(function(){});
-    prev.style.opacity='0';
-    schedule();
-    setTimeout(function(){ try{prev.pause();}catch(e){} preloadOther(); },900);
-  }
-  function pause(){ clearTimeout(timer); els.forEach(function(v){ try{v.pause();}catch(e){} }); running=false; }
-  function resume(){ if(running) return; running=true; var p=els[vis].play(); if(p&&p.catch)p.catch(function(){}); schedule(); }
-  // Arranca cuando el navegador está libre, para no competir con la carga de la página
-  (window.requestIdleCallback||function(f){setTimeout(f,1200)})(function(){
-    prep(a,CLIPS[0],function(){ a.style.opacity='1'; running=true; var p=a.play(); if(p&&p.catch)p.catch(function(){}); schedule(); preloadOther(); });
-  });
-  // Ahorro: pausa cuando la cabecera no se ve o la pestaña está oculta
-  new IntersectionObserver(function(es){ es[0].isIntersecting?resume():pause(); }).observe(document.getElementById('top'));
-  document.addEventListener('visibilitychange',function(){ document.hidden?pause():resume(); });
 })();
 </script>
 </body>
