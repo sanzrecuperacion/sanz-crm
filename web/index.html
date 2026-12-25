@@ -927,6 +927,47 @@
   .motion .gens.stagger.in>.gen .gph-mem svg{transform:none;opacity:.85}
   .gen:hover .gph{border-color:var(--gold)}
   @media(max-width:520px){.gen{padding:0 4px}.gph{margin-bottom:8px}}
+
+  /* La Familia: ficha emergente */
+  .gen[data-g]{cursor:pointer;outline-offset:4px}
+  .gen[data-g] .gph::after{content:"+";position:absolute;right:6px;bottom:6px;width:20px;height:20px;line-height:20px;text-align:center;font-size:.9rem;font-weight:700;background:var(--gold);color:var(--ink);opacity:0;transform:scale(.6);transition:opacity .3s,transform .3s var(--out)}
+  .gen[data-g]:hover .gph::after,.gen[data-g]:focus-visible .gph::after{opacity:1;transform:none}
+  .gen[data-g]:hover .gph{border-color:var(--gold)}
+  @media(hover:none){.gen[data-g] .gph::after{opacity:1;transform:none}}
+  .gen-dlg{margin:auto;inset:0;padding:0;background:#0f1730;color:var(--bone);width:min(860px,92vw);max-width:none;max-height:90vh;display:none;grid-template-columns:1fr 1.1fr;border:1px solid rgba(201,169,107,.45);box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden}
+  .gen-dlg[open]{display:grid;animation:gdIn .45s var(--out)}
+  .gen-dlg.closing{animation:gdOut .22s ease-in forwards}
+  .gen-dlg::backdrop{background:rgba(6,10,22,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  @keyframes gdIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+  @keyframes gdOut{to{opacity:0;transform:translateY(12px) scale(.98)}}
+  .gd-ph{background:#121b33;aspect-ratio:3/4;overflow:hidden;position:relative}
+  .gd-ph picture,.gd-ph img{display:block;width:100%;height:100%;object-fit:cover}
+  .gd-mem{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 42%,#1c2a4d,#0f1730)}
+  .gd-mem svg{width:55%}
+  .gd-mem span{font-size:.8rem;color:var(--gold);letter-spacing:.06em}
+  .gd-tx{padding:48px 40px 36px;display:flex;flex-direction:column;justify-content:center}
+  .gd-n{font-family:'Shoulders',sans-serif;font-weight:800;font-size:3.4rem;line-height:1;color:var(--gold)}
+  .gen-dlg h3{font-family:'Shoulders',sans-serif;font-weight:800;text-transform:uppercase;font-size:clamp(2rem,3.4vw,2.8rem);line-height:.95;margin:10px 0 8px;color:var(--bone)}
+  .gd-sub{font-size:.86rem;color:var(--gold);margin:0 0 18px}
+  .gd-tx p:not(.gd-sub){color:var(--soft);font-size:1.02rem;line-height:1.7;margin:0}
+  .gd-nav{display:flex;gap:8px;margin-top:26px}
+  .gd-nav button,.gd-x{all:unset;box-sizing:border-box;cursor:pointer;width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(201,169,107,.45);color:var(--bone);transition:background .25s,color .25s}
+  .gd-nav button:hover,.gd-x:hover{background:var(--gold);color:var(--ink)}
+  .gd-nav button:focus-visible,.gd-x:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .gd-x{position:absolute;top:12px;right:12px;z-index:2;background:rgba(15,23,48,.7)}
+  .gen-dlg.swap .gd-ph>*{animation:gdPh .6s var(--out)}
+  .gen-dlg.swap .gd-tx>*{animation:gdTx .5s var(--out) both}
+  .gen-dlg.swap .gd-tx>:nth-child(2){animation-delay:.05s}.gen-dlg.swap .gd-tx>:nth-child(3){animation-delay:.1s}.gen-dlg.swap .gd-tx>:nth-child(4){animation-delay:.15s}
+  @keyframes gdPh{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+  @keyframes gdTx{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @media(max-width:720px){
+    .gen-dlg{grid-template-columns:1fr;width:94vw;max-height:92vh;overflow-y:auto}
+    .gd-ph{aspect-ratio:1/1}
+    .gd-ph img{object-position:50% 20%}
+    .gd-tx{padding:22px 22px 24px}
+    .gd-n{font-size:2.4rem}
+  }
+  @media(prefers-reduced-motion:reduce){.gen-dlg[open],.gen-dlg.closing,.gen-dlg.swap *{animation:none!important}}
   @media(prefers-reduced-motion:reduce){
     .mq-track{animation:none}
     header.hide{transform:none}
@@ -1172,10 +1213,10 @@
       <p>Hoy ese cuidado lleva un nombre, SANZ, y una misión: llevarlo a cada hogar.</p>
       <blockquote>Cuando abres tu puerta, no recibes a un desconocido. Recibes una herencia.</blockquote>
       <div class="gens">
-        <div class="gen"><div class="gph gph-mem" aria-hidden="true"><svg viewBox="0 0 562 562"><use href="#sanz-struct" fill="#c9a96b"/><use href="#sanz-flows" fill="#dcc391"/></svg></div><b>I</b><span>La bisabuela</span></div>
-        <div class="gen"><div class="gph"><picture><source srcset="img/abuelo.webp" type="image/webp"><img src="img/abuelo.jpg" alt="El abuelo, segunda generación de la familia Sanz" width="448" height="560" loading="lazy" decoding="async"></picture></div><b>II</b><span>El abuelo</span></div>
-        <div class="gen"><div class="gph"><picture><source srcset="img/padre.webp" type="image/webp"><img src="img/padre.jpg" alt="El padre, tercera generación de la familia Sanz" width="448" height="560" loading="lazy" decoding="async"></picture></div><b>III</b><span>El padre</span></div>
-        <div class="gen"><div class="gph"><picture><source srcset="img/alex-gen.webp" type="image/webp"><img src="img/alex-gen.jpg" alt="Alex Sanz, cuarta generación" width="448" height="560" loading="lazy" decoding="async"></picture></div><b>IV</b><span>Hoy</span></div>
+        <div class="gen" role="button" tabindex="0" data-g="0" aria-label="Ver la historia de la bisabuela, la Vespa"><div class="gph gph-mem" aria-hidden="true"><svg viewBox="0 0 562 562"><use href="#sanz-struct" fill="#c9a96b"/><use href="#sanz-flows" fill="#dcc391"/></svg></div><b>I</b><span>La bisabuela</span></div>
+        <div class="gen" role="button" tabindex="0" data-g="1" aria-label="Ver la historia del abuelo, Vicente Sanz"><div class="gph"><picture><source srcset="img/abuelo.webp" type="image/webp"><img src="img/abuelo.jpg" alt="El abuelo, segunda generación de la familia Sanz" width="448" height="560" loading="lazy" decoding="async"></picture></div><b>II</b><span>El abuelo</span></div>
+        <div class="gen" role="button" tabindex="0" data-g="2" aria-label="Ver la historia del padre, Ángel Sanz"><div class="gph"><picture><source srcset="img/padre.webp" type="image/webp"><img src="img/padre.jpg" alt="El padre, tercera generación de la familia Sanz" width="448" height="560" loading="lazy" decoding="async"></picture></div><b>III</b><span>El padre</span></div>
+        <div class="gen" role="button" tabindex="0" data-g="3" aria-label="Ver la historia de Alex Sanz"><div class="gph"><picture><source srcset="img/alex-gen.webp" type="image/webp"><img src="img/alex-gen.jpg" alt="Alex Sanz, cuarta generación" width="448" height="560" loading="lazy" decoding="async"></picture></div><b>IV</b><span>Hoy</span></div>
       </div>
     </div>
     <div class="reveal">
@@ -1324,6 +1365,19 @@
   </div>
 </footer>
 
+
+<!-- LA FAMILIA · ficha de cada generación (se abre al pulsar una foto). EDITAR: textos en GENS, en el script del final. -->
+<dialog class="gen-dlg" id="genDlg" aria-labelledby="genDlgT">
+  <button type="button" class="gd-x" id="genDlgX" aria-label="Cerrar">✕</button>
+  <div class="gd-ph" id="genDlgPh"></div>
+  <div class="gd-tx">
+    <b class="gd-n" id="genDlgN"></b>
+    <h3 id="genDlgT"></h3>
+    <p class="gd-sub" id="genDlgS"></p>
+    <p id="genDlgP"></p>
+    <div class="gd-nav"><button type="button" id="genPrev" aria-label="Generación anterior">←</button><button type="button" id="genNext" aria-label="Generación siguiente">→</button></div>
+  </div>
+</dialog>
 <a class="wa" id="waFloat" href="https://wa.me/34650000671?text=Hola%20SANZ%2C%20me%20gustar%C3%ADa%20pedir%20cita.%20Te%20cuento%20mi%20caso%3A%20" target="_blank" rel="noopener" aria-label="Pedir cita por WhatsApp"><span class="av"><picture><source srcset="img/avatar.webp" type="image/webp"><img src="img/avatar.jpg" alt="" width="40" height="40" loading="lazy" decoding="async"></picture><i aria-hidden="true"></i></span><span class="wa-t"><b>Pedir cita</b><small>Alex · Te respondo yo</small></span></a>
 <div class="mbar" id="mbar">
   <a class="btn ghost" href="tel:+34650000671"><svg aria-hidden="true"><use href="#i-tel"/></svg>Llamar</a>
@@ -1719,6 +1773,49 @@
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in')}else if(document.documentElement.classList.contains('motion')){e.target.classList.remove('in')}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
     document.querySelectorAll('.reveal,.stagger,.split').forEach(function(el){io.observe(el)});
   } else document.querySelectorAll('.reveal,.stagger,.split').forEach(function(el){el.classList.add('in')});
+
+
+  // La Familia: ficha de cada generación
+  (function(){
+    var GENS=[
+      {n:'I',t:'La Vespa',s:'Primera generación · La Llosa (Castellón)',img:null,
+       p:'En La Llosa todos la conocían como «la Vespa», la arreglaosos del pueblo. La gente llamaba a su puerta, ella los sentaba en una pequeña silla de mimbre y allí, con sus manos, los trataba. Así empezó todo.'},
+      {n:'II',t:'Vicente Sanz',s:'«El Bruixo» · Segunda generación · Xilxes',img:'abuelo-xl',
+       p:'Cuando ella faltó, dejó su trabajo en la obra para atender a la gente que seguía llegando cada día a casa. Al principio cobraba la voluntad; con los años hizo de ello su oficio, con consulta en Xilxes y en Nules, hasta sus últimos días en Xilxes Playa.'},
+      {n:'III',t:'Ángel Sanz',s:'«El Bruixet» · Tercera generación',img:'padre-xl',
+       p:'En cuanto tuvo edad, entró en la consulta junto a su padre, que le enseñó todo. Trabajaron codo con codo durante años y, cuando el abuelo lo dejó, él siguió cuidando a la gente de la comarca. Después abrió la puerta a su hijo.'},
+      {n:'IV',t:'Alex Sanz',s:'«El Bruixico» · Cuarta generación · Hoy',img:'alex-xl',
+       p:'Tras muchos años trabajando junto a su padre, quiso darle la vuelta a todo: cuidar a la gente todavía más y sorprenderla. Así nació SANZ Recuperación a domicilio, la herencia de cuatro generaciones, ahora en la puerta de tu casa.'}
+    ];
+    var d=document.getElementById('genDlg'); if(!d || !d.showModal) return;
+    var ph=document.getElementById('genDlgPh'), cur=0, last=null;
+    function fill(i){
+      cur=(i+GENS.length)%GENS.length; var g=GENS[cur];
+      document.getElementById('genDlgN').textContent=g.n;
+      document.getElementById('genDlgT').textContent=g.t;
+      document.getElementById('genDlgS').textContent=g.s;
+      document.getElementById('genDlgP').textContent=g.p;
+      ph.innerHTML=g.img?'<picture><source srcset="img/'+g.img+'.webp" type="image/webp"><img src="img/'+g.img+'.jpg" alt="'+g.t+'" width="720" height="960"></picture>'
+        :'<div class="gd-mem"><svg viewBox="0 0 562 562" aria-hidden="true"><use href="#sanz-struct" fill="#c9a96b"/><use href="#sanz-flows" fill="#dcc391"/></svg><span>En el recuerdo</span></div>';
+      d.classList.remove('swap'); void d.offsetWidth; d.classList.add('swap');
+    }
+    function open(i){ last=document.activeElement; fill(i); d.showModal(); document.documentElement.style.overflow='hidden'; }
+    function close(){ d.classList.add('closing'); setTimeout(function(){ d.classList.remove('closing'); d.close(); },220); }
+    d.addEventListener('close',function(){ document.documentElement.style.overflow=''; if(last) last.focus({preventScroll:true}); });
+    document.querySelectorAll('.gen[data-g]').forEach(function(el){
+      el.addEventListener('click',function(){ open(+el.dataset.g); });
+      el.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(+el.dataset.g); } });
+    });
+    document.getElementById('genDlgX').addEventListener('click',close);
+    document.getElementById('genPrev').addEventListener('click',function(){ fill(cur-1); });
+    document.getElementById('genNext').addEventListener('click',function(){ fill(cur+1); });
+    d.addEventListener('click',function(e){ if(e.target===d) close(); });
+    d.addEventListener('cancel',function(e){ e.preventDefault(); close(); });
+    d.addEventListener('keydown',function(e){ if(e.key==='ArrowRight') fill(cur+1); else if(e.key==='ArrowLeft') fill(cur-1); });
+    // Precarga de las fotos grandes cuando la sección está cerca, para que se abran al instante
+    var fam=document.getElementById('familia');
+    if(fam && 'IntersectionObserver' in window) new IntersectionObserver(function(es,o){ if(es[0].isIntersecting){ o.disconnect(); GENS.forEach(function(g){ if(g.img){ var l=document.createElement('link'); l.rel='prefetch'; l.href='img/'+g.img+'.webp'; document.head.appendChild(l); } }); } },{rootMargin:'600px'}).observe(fam);
+  })();
 
   document.getElementById('yr').textContent=new Date().getFullYear();
 
