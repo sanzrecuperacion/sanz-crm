@@ -974,6 +974,17 @@
   .portrait figcaption span{color:#d9dbe3}
   .portrait figcaption strong,.portrait figcaption b{text-shadow:0 1px 8px rgba(0,0,0,.35)}
   @media(max-width:520px){.portrait figcaption{left:22px;bottom:22px;padding:12px 16px 12px 14px}}
+
+  /* Ficha de la familia: el texto siempre sobre su propio recuadro (esmerilado en móvil, encima de la foto) */
+  .gd-tx{position:relative;z-index:1;background:#0f1730}
+  @media(max-width:720px){
+    .gen-dlg[open]{display:block}
+    .gen-dlg{width:min(94vw,480px)}
+    .gd-ph{aspect-ratio:auto;height:min(62vh,470px)}
+    .gd-ph img{object-position:50% 12%}
+    .gd-tx{margin:-44px 12px 12px;padding:20px 20px 22px;background:rgba(12,19,40,.74);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);border:1px solid rgba(220,195,145,.3);border-left:2px solid var(--gold);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+    .gd-tx p:not(.gd-sub){color:#d9dbe3}
+  }
   @media(prefers-reduced-motion:reduce){
     .mq-track{animation:none}
     header.hide{transform:none}
