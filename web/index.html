@@ -590,6 +590,87 @@
   /* Retrato: leve paralaje dentro del marco */
   .portrait img{transform:scale(1.12) translate3d(0,var(--py,0px),0);transition:none}
 
+
+  /* ================================================================
+     v3 · DIRECCIÓN EDITORIAL
+     Ángulos rectos, filetes finos, sin brillos ni cristal, grano sutil.
+     ================================================================ */
+  :root{--red:#d2483c;--green:#2f9e63;
+    --icx:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E");
+    --ick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 12.5l4.2 4.2L18.5 7.8'/%3E%3C/svg%3E")}
+
+  /* Grano de papel: quita el aspecto "digital" perfecto */
+  body::after{content:"";position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  /* Fuera redondeos, sombras y brillos */
+  .tcard,.feature,.guarantee,.assure,.vs-table,.quote,.portrait,.form,.offer,.field input,.field textarea,.field select,.cv-login input,.personal,.circle .seal,.wa{border-radius:0!important}
+  .portrait::after{border-radius:0}
+  .form{box-shadow:none}
+  .hero-mark svg{filter:none}
+  .hero-fx{background:linear-gradient(180deg,#0f1832 0%,#0b1227 100%);animation:none}
+  .circle .ringc{display:none}
+  .circle{background:#0b1227}
+  header.scrolled{background:var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .wa{box-shadow:none}
+
+  /* Botones rectos con flecha */
+  .btn{border-radius:2px;padding:16px 24px}
+  .btn.sm{padding:11px 18px}
+  .btn:not(.sm)::after{content:"→";font-weight:500;margin-left:2px;transition:transform .35s var(--out)}
+  .btn:hover::after{transform:translateX(5px)}
+  .btn:hover{transform:none}
+
+  /* Cabeceras de sección: filete a todo lo ancho, etiqueta a la izquierda y titular a la derecha */
+  .eyebrow::before{width:7px;height:7px;opacity:1;background:currentColor}
+  .sec-head.ed{max-width:none;display:grid;grid-template-columns:minmax(150px,1fr) 3.2fr;column-gap:40px;border-top:1px solid var(--line);padding-top:26px}
+  .light .sec-head.ed{border-top-color:rgba(15,23,48,.22)}
+  .sec-head.ed>.eyebrow{grid-column:1;grid-row:1/span 3;align-self:start;margin-top:.5em}
+  .sec-head.ed>:not(.eyebrow){grid-column:2}
+  .sec-head.ed h2{margin-top:0}
+  @media(max-width:760px){.sec-head.ed{grid-template-columns:1fr}.sec-head.ed>.eyebrow,.sec-head.ed>:not(.eyebrow){grid-column:1;grid-row:auto}.sec-head.ed>.eyebrow{margin:0 0 18px}}
+
+  /* Franja de confianza: cifras grandes, alineadas a la izquierda */
+  .strip{background:var(--ink)}
+  .strip li{text-align:left;padding:34px 28px 30px;font-size:.86rem}
+  .strip b{font-size:clamp(1.3rem,1.9vw,1.8rem);color:var(--bone);margin-bottom:6px;letter-spacing:-.035em;font-weight:600}
+  @media(max-width:720px){.strip b{font-size:1.25rem}.strip li{padding:22px 18px}}
+
+  /* Técnicas: lista tipográfica en lugar de píldoras */
+  .techs{display:block;text-align:center;max-width:980px;margin-left:auto;margin-right:auto}
+  .techs li{display:inline-block;border:0!important;padding:4px 0;border-radius:0;background:none!important;font-size:clamp(1.15rem,2.2vw,1.75rem);font-weight:500;letter-spacing:-.025em;color:var(--ink)!important;white-space:nowrap}
+  .techs li:not(:last-child)::after{content:"/";margin:0 .55em;color:var(--golddk);font-weight:400}
+  .techs li:hover{color:var(--golddk)!important}
+
+  /* Reseñas: sin cajas, con filete superior */
+  .quote{background:none;border:0;border-top:1px solid rgba(15,23,48,.22);padding:26px 0 10px}
+  .quote .who{border-top:0;padding-top:4px}
+
+  /* Tarjetas de tratamientos: esquinas rectas también en la animación */
+  .motion .tgrid.stagger>.tcard{clip-path:inset(18% 8% 0 8%)}
+  .motion .tgrid.stagger.in>.tcard{clip-path:inset(0)}
+
+  /* ---------- PROS Y CONTRAS: X en rojo, ticks en verde ---------- */
+  .vs-row .x,.vs-row .ok{font-size:0;border:0!important;background:var(--red) var(--icx) center/62% no-repeat;width:24px;height:24px}
+  .vs-row .ok{background:var(--green) var(--ick) center/64% no-repeat}
+  @media(max-width:720px){.vs-row .x,.vs-row .ok{width:20px;height:20px}}
+  .moments li{padding-left:40px}
+  .moments li::before{width:22px;height:22px;border-radius:50%;top:50%;margin-top:-11px;background:var(--red) var(--icx) center/62% no-repeat}
+  .assure svg{display:none}
+  .assure div::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;margin-top:1px;background:var(--green) var(--ick) center/64% no-repeat}
+
+  /* Aparecen con un golpe elástico, fila a fila */
+  .motion .vs-table.stagger .x,.motion .vs-table.stagger .ok,.motion .moments.stagger>li::before,.motion .assure.stagger>div::before{transform:scale(0) rotate(-120deg);transition:transform .7s cubic-bezier(.34,1.7,.5,1)}
+  .motion .vs-table.stagger .x{transition-delay:calc(var(--i,0)*140ms + 350ms)}
+  .motion .vs-table.stagger .ok{transition-delay:calc(var(--i,0)*140ms + 650ms)}
+  .motion .moments.stagger>li::before{transition-delay:calc(var(--i,0)*120ms + 380ms)}
+  .motion .assure.stagger>div::before{transition-delay:calc(var(--i,0)*150ms + 400ms)}
+  .motion .vs-table.stagger.in .x,.motion .vs-table.stagger.in .ok,.motion .moments.stagger.in>li::before,.motion .assure.stagger.in>div::before{transform:none}
+  .motion .vs-table.stagger>*{transition-delay:calc(var(--i,0)*140ms)}
+  .motion .vs-table.stagger.in .ok{animation:okGlow 1.2s ease-out both;animation-delay:calc(var(--i,0)*140ms + 650ms)}
+  .motion .vs-table.stagger.in .x{animation:xGlow 1.2s ease-out both;animation-delay:calc(var(--i,0)*140ms + 350ms)}
+  @keyframes okGlow{0%{box-shadow:0 0 0 0 rgba(47,158,99,.55)}100%{box-shadow:0 0 0 12px rgba(47,158,99,0)}}
+  @keyframes xGlow{0%{box-shadow:0 0 0 0 rgba(210,72,60,.45)}100%{box-shadow:0 0 0 12px rgba(210,72,60,0)}}
   @media(prefers-reduced-motion:reduce){
     .mq-track{animation:none}
     header.hide{transform:none}
@@ -704,7 +785,7 @@
 <!-- TRATAMIENTOS -->
 <section id="tratamientos" class="light">
   <div class="wrap">
-    <div class="sec-head reveal">
+    <div class="sec-head ed reveal">
       <p class="eyebrow">Tratamientos</p>
       <h2><span class="ln">Cada dolor tiene su técnica.</span> <span class="ln">Nosotros las dominamos.</span></h2>
       <p>Escuchamos tu caso, elegimos el tratamiento exacto y te enviamos a quien mejor lo aplica. Sin salas de espera, sin desplazamientos: la recuperación empieza en tu salón.</p>
@@ -765,7 +846,7 @@
 <!-- CÓMO FUNCIONA -->
 <section id="como">
   <div class="wrap">
-    <div class="sec-head reveal">
+    <div class="sec-head ed reveal">
       <p class="eyebrow">Tan sencillo como debería ser</p>
       <h2><span class="ln">Tú nos cuentas.</span> <span class="ln">Nosotros vamos.</span></h2>
       <p>Y cuando nos vamos, seguimos contigo. Así es como se nota el cambio.</p>
@@ -797,7 +878,7 @@
 <!-- Comparamos con el modelo de clínica tradicional en general, sin nombrar a nadie: así es publicidad comparativa legal. -->
 <section class="light" id="diferencia">
   <div class="wrap">
-    <div class="sec-head reveal">
+    <div class="sec-head ed reveal">
       <p class="eyebrow">La diferencia</p>
       <h2><span class="ln">La clínica de siempre te pide que vayas.</span> <span class="ln">Nosotros venimos.</span></h2>
       <p>Durante años nos han hecho creer que recuperarse es esto: coger el coche con dolor, esperar tu turno y volver a casa peor de lo que llegaste. Hay otra manera.</p>
@@ -872,7 +953,7 @@
 <!-- TESTIMONIOS -->
 <section class="light" id="opiniones">
   <div class="wrap">
-    <div class="sec-head reveal">
+    <div class="sec-head ed reveal">
       <p class="eyebrow">Quienes ya nos abrieron su puerta</p>
       <h2><span class="ln">La confianza no se pide.</span> <span class="ln">Se gana.</span></h2>
     </div>
