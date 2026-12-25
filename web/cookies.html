@@ -8,13 +8,17 @@
 <meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#0f1730">
 <link rel="icon" href="../icons/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+  @font-face{font-family:'Schibsted';src:url(fonts/schibsted-grotesk-latin-wght-normal.woff2) format('woff2');font-weight:400 900;font-display:swap}
+  @font-face{font-family:'SanzSerif';src:url(fonts/fraunces-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+  h1,h2{font-weight:600!important;letter-spacing:-.035em!important;line-height:1.04!important}
+  .brand{font-family:var(--brand)!important}
+  .eyebrow{letter-spacing:0!important;text-transform:none!important;font-size:.88rem!important;font-weight:500!important}
+  .seal span,.how b,.seal b{letter-spacing:0}
+
   h1,h2,h3,.lead{text-wrap:balance}p,li{text-wrap:pretty}
   :root{--ink:#0f1730;--ink2:#142139;--gold:#c2a36b;--gold2:#dcc391;--bone:#f4eee3;--soft:#a3aec3;--line:rgba(194,163,107,.22);
-    --display:'Fraunces',Georgia,serif;--body:'Manrope',system-ui,-apple-system,sans-serif}
+    --display:'Schibsted',system-ui,-apple-system,'Segoe UI',sans-serif;--body:'Schibsted',system-ui,-apple-system,'Segoe UI',sans-serif;--brand:'SanzSerif',Georgia,serif}
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--ink);color:var(--bone);font-family:var(--body);line-height:1.7;-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
@@ -84,9 +88,8 @@
 
   <section>
     <h2>2. Contenidos de terceros</h2>
-    <p>Para mostrarse correctamente, la web carga algunos recursos de otros proveedores. Al hacerlo, tu navegador se conecta con sus servidores y les comunica datos técnicos como tu dirección IP:</p>
+    <p>Las tipografías de la web están alojadas en nuestro propio servidor. Solo algunas imágenes y vídeos ilustrativos se cargan desde otro proveedor. Al hacerlo, tu navegador se conecta con sus servidores y les comunica datos técnicos como tu dirección IP:</p>
     <ul>
-      <li><strong>Google Fonts</strong> (Google): tipografías de la web.</li>
       <li><strong>Pexels</strong>: algunas imágenes y vídeos ilustrativos.</li>
     </ul>
     <p>Si pulsas un enlace de <strong>WhatsApp</strong> o de <strong>Google</strong>, saldrás a sus servicios, que tienen sus propias políticas de cookies y privacidad.</p>
