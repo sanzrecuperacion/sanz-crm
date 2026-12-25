@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-font="shoulders">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,7 +14,6 @@
 <!-- EDITAR: <meta property="og:image" content="https://TU-DOMINIO/og.jpg"> (1200×630, foto real de la familia o de una sesión) -->
 <link rel="icon" href="../icons/favicon.png">
 <!-- En WordPress: aloja estas fuentes en tu propio servidor (RGPD + velocidad). -->
-<script>(function(){var f='cartel';try{f=localStorage.getItem('sanzFont2')||f}catch(e){}document.documentElement.setAttribute('data-font',f)})();</script>
 <script>document.documentElement.className+=' js'+(matchMedia('(prefers-reduced-motion: reduce)').matches?'':' motion');</script>
 <script type="application/ld+json">
 {
@@ -762,14 +761,6 @@
   .door-veil i::after{content:"";position:absolute;top:min(38vh,300px);width:5px;height:56px;background:#c9a96b;border-radius:3px}
   .door-veil i:first-child::after{right:18px}.door-veil i:last-child::after{left:18px}
 
-  /* Selector para comparar tipografías (temporal) */
-  .fontpick{position:fixed;left:16px;bottom:16px;z-index:90;display:flex;align-items:center;gap:4px;padding:6px;background:#0b1227;border:1px solid rgba(201,169,107,.45);font:500 .74rem/1 'Archivo',system-ui,sans-serif;color:var(--soft);box-shadow:0 10px 30px rgba(0,0,0,.35)}
-  .fontpick span{padding:0 8px 0 6px;letter-spacing:.02em}
-  .fontpick button{all:unset;cursor:pointer;padding:8px 10px;color:var(--bone);font-size:.8rem}
-  .fontpick button[data-f=cartel]{font-family:'Archivo';font-stretch:62%;font-weight:800;text-transform:uppercase}
-  .fontpick button[data-f=shoulders]{font-family:'Shoulders';font-weight:800;text-transform:uppercase;font-size:.9rem}.fontpick button[data-f=bricolage]{font-family:'Bricolage';font-weight:800;font-variation-settings:'opsz' 96,'wdth' 75}
-  .fontpick button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
-  @media(max-width:1060px){.fontpick{bottom:calc(80px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}.fontpick span{display:none}}
 
   /* Titulares grandes de cartel. La portada sin cambio de color. */
   .hero h1 em{opacity:1!important;font-weight:inherit!important;font-style:normal}
@@ -798,6 +789,26 @@
   html[data-font=bricolage] .sec-head h2{font-size:clamp(2.6rem,5.2vw,4.8rem)}
   html[data-font=shoulders] .hero h1{font-size:clamp(3.4rem,8.2vw,7.6rem)}
   html[data-font=shoulders] .sec-head h2{font-size:clamp(3rem,6.6vw,6.2rem)}
+
+  /* ================================================================
+     v6 · SHOULDERS + CARTEL EN PORTADA · TARJETAS VIVAS · FOTO NÍTIDA
+     ================================================================ */
+  html[data-font=shoulders] .hero h1{font-family:'Archivo',sans-serif;font-stretch:62%;font-weight:800;text-transform:uppercase;letter-spacing:-.005em;line-height:.9;font-size:clamp(3rem,7.4vw,6.8rem)}
+  /* Tarjetas: emblema que gira, luz que sigue al ratón y foto con zoom lento */
+  .tcard{transition:transform .5s var(--out);transform-style:preserve-3d;background:linear-gradient(160deg,#16234a 0%,#0c1430 70%)}
+  .tc-art{position:absolute;width:120%;left:-10%;top:-12%;color:#c9a96b;opacity:.3;z-index:-3;pointer-events:none}
+  .motion .tc-art{animation:tcSpin 40s linear infinite;animation-delay:var(--d,0s)}
+  @keyframes tcSpin{to{transform:rotate(360deg)}}
+  .tcard::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,30%),rgba(201,169,107,.22),transparent 60%);opacity:.7;transition:opacity .4s}
+  .motion .tcard img{animation:kb 22s ease-in-out infinite alternate}
+  .motion .tcard:nth-child(2n) img{animation-direction:alternate-reverse}
+  @keyframes kb{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.14) translate3d(-2%,-2%,0)}}
+  .motion .tcard .tbody h3{transition:transform .5s var(--out)}
+  .tcard:hover .tbody h3{transform:translateY(-4px)}
+  /* Foto de Alex: tamaño contenido para que se vea nítida */
+  .portrait{max-width:460px;justify-self:end;width:100%}
+  .motion .portrait img{transform:scale(1.05) translate3d(0,var(--py,0px),0)}
+  @media(max-width:900px){.portrait{justify-self:center}}
   @media(prefers-reduced-motion:reduce){
     .mq-track{animation:none}
     header.hide{transform:none}
@@ -1050,7 +1061,7 @@
       <figure class="portrait">
         <picture>
           <source srcset="img/familia-hoy.webp" type="image/webp">
-          <img src="img/familia-hoy.jpg" alt="Alex Sanz, cuarta generación de la familia Sanz" width="620" height="775" loading="lazy" decoding="async">
+          <img src="img/familia-hoy.jpg" alt="Alex Sanz, cuarta generación de la familia Sanz" width="864" height="1080" loading="lazy" decoding="async">
         </picture>
         <figcaption><b>IV</b><span><strong>Alex Sanz</strong>La cuarta generación · Hoy</span></figcaption>
       </figure>
@@ -1188,7 +1199,6 @@
 </footer>
 
 <a class="wa" id="waFloat" href="https://wa.me/34650000671?text=Hola%20SANZ%2C%20me%20gustar%C3%ADa%20pedir%20cita.%20Te%20cuento%20mi%20caso%3A%20" target="_blank" rel="noopener" aria-label="Pedir cita por WhatsApp"><span class="av"><picture><source srcset="img/avatar.webp" type="image/webp"><img src="img/avatar.jpg" alt="" width="40" height="40" loading="lazy" decoding="async"></picture><i aria-hidden="true"></i></span><span class="wa-t"><b>Pedir cita</b><small>Alex · Te respondo yo</small></span></a>
-<div class="fontpick" role="group" aria-label="Probar tipografía"><span>Tipografía</span><button type="button" data-f="cartel">Cartel</button><button type="button" data-f="shoulders">Shoulders</button><button type="button" data-f="bricolage">Bricolage</button></div>
 <div class="mbar" id="mbar">
   <a class="btn ghost" href="tel:+34650000671"><svg aria-hidden="true"><use href="#i-tel"/></svg>Llamar</a>
   <a class="btn" href="https://wa.me/34650000671?text=Hola%20SANZ%2C%20me%20gustar%C3%ADa%20pedir%20cita.%20Te%20cuento%20mi%20caso%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
@@ -1296,15 +1306,16 @@
     function countUp(b){
       var tn=null; [].slice.call(b.childNodes).some(function(n){ if(n.nodeType===3 && /\d/.test(n.textContent)){ tn=n; return true; } });
       if(!tn) return;
-      var txt=tn.textContent, m=txt.match(/\d+(,\d+)?/); if(!m) return;
+      if(!b.dataset.t) b.dataset.t=tn.textContent; if(b.dataset.run==='1') return; b.dataset.run='1';
+      var txt=b.dataset.t, m=txt.match(/\d+(,\d+)?/); if(!m) return;
       var dec=m[1]?1:0, end=parseFloat(m[0].replace(',','.')), t0=null, dur=1600;
       function fmt(v){ return dec? v.toFixed(1).replace('.',','): String(Math.round(v)); }
       tn.textContent=txt.replace(m[0],fmt(0));
       function step(ts){ if(!t0)t0=ts; var p=Math.min((ts-t0)/dur,1), e=1-Math.pow(1-p,4);
-        tn.textContent=txt.replace(m[0],fmt(end*e)); if(p<1) requestAnimationFrame(step); }
+        tn.textContent=txt.replace(m[0],fmt(end*e)); if(p<1) requestAnimationFrame(step); else b.dataset.run='0'; }
       requestAnimationFrame(step);
     }
-    var cio=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ countUp(e.target); cio.unobserve(e.target); } }); },{threshold:.6});
+    var cio=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ countUp(e.target); } }); },{threshold:.6});
     document.querySelectorAll('.strip b').forEach(function(b){ cio.observe(b); });
 
     // 5 · Frases que se iluminan con el scroll
@@ -1324,7 +1335,7 @@
       if(!document.body.classList.contains('menu-open')) hd.classList.toggle('hide', y>lastY && y>vh*.9);
       lastY=y;
       if(heroC && y<vh*1.2){ heroC.style.transform='translate3d(0,'+(y*.32).toFixed(1)+'px,0)'; heroC.style.opacity=Math.max(0,1-y/(vh*.75)).toFixed(3); }
-      if(portrait){ var r=portrait.parentNode.getBoundingClientRect(); if(r.bottom>0 && r.top<vh){ var p=(r.top+r.height/2-vh/2)/vh; portrait.style.setProperty('--py',(p*-40).toFixed(1)+'px'); } }
+      if(portrait){ var r=portrait.parentNode.getBoundingClientRect(); if(r.bottom>0 && r.top<vh){ var p=(r.top+r.height/2-vh/2)/vh; portrait.style.setProperty('--py',(p*-14).toFixed(1)+'px'); } }
       scrubs.forEach(function(s){
         var r=s.el.getBoundingClientRect(), p=(vh*.88-r.top)/(vh*.45), n=Math.round(Math.max(0,Math.min(1,p))*s.ws.length);
         s.ws.forEach(function(w,k){ w.classList.toggle('on',k<n); });
@@ -1477,6 +1488,17 @@
       addEventListener('resize',upd); upd();
     })();
 
+    // 11 · Tarjetas de tratamientos: emblema dorado vivo detrás de cada foto y leve inclinación con el ratón
+    document.querySelectorAll('.tcard').forEach(function(c,k){
+      var a=document.createElementNS('http://www.w3.org/2000/svg','svg'); a.setAttribute('class','tc-art'); a.setAttribute('viewBox','0 0 562 562'); a.setAttribute('aria-hidden','true');
+      a.innerHTML='<use href="#sanz-flows"/>'; a.style.setProperty('--d',(k*-7)+'s'); c.insertBefore(a,c.firstChild);
+      if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+        c.addEventListener('mousemove',function(e){ var r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+          c.style.transform='perspective(900px) rotateY('+(x*7).toFixed(2)+'deg) rotateX('+(-y*7).toFixed(2)+'deg)'; c.style.setProperty('--mx',(x*100+50).toFixed(1)+'%'); c.style.setProperty('--my',(y*100+50).toFixed(1)+'%'); });
+        c.addEventListener('mouseleave',function(){ c.style.transform=''; });
+      }
+    });
+
     // 10 · El dolor: la escala sube mientras lees y baja cuando llega el cambio
     (function(){
       var meter=document.querySelector('.meter'); if(!meter) return;
@@ -1519,17 +1541,9 @@
 
   // Aparición de secciones
   if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in')}else if(document.documentElement.classList.contains('motion')){e.target.classList.remove('in')}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
     document.querySelectorAll('.reveal,.stagger,.split').forEach(function(el){io.observe(el)});
   } else document.querySelectorAll('.reveal,.stagger,.split').forEach(function(el){el.classList.add('in')});
-
-  // Selector temporal de tipografías
-  (function(){
-    var bs=[].slice.call(document.querySelectorAll('.fontpick button'));
-    function mark(){ var f=document.documentElement.getAttribute('data-font'); bs.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.f===f?'true':'false'); }); }
-    bs.forEach(function(b){ b.addEventListener('click',function(){ document.documentElement.setAttribute('data-font',b.dataset.f); try{localStorage.setItem('sanzFont2',b.dataset.f);}catch(e){} mark(); }); });
-    mark();
-  })();
 
   document.getElementById('yr').textContent=new Date().getFullYear();
 
