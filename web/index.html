@@ -809,6 +809,30 @@
   .portrait{max-width:460px;justify-self:end;width:100%}
   .motion .portrait img{transform:scale(1.05) translate3d(0,var(--py,0px),0)}
   @media(max-width:900px){.portrait{justify-self:center}}
+
+  /* El Círculo: un emblema que lo engloba todo, con la familia SANZ girando alrededor */
+  .orbit{width:min(420px,80vw);margin:0 auto 26px;position:relative}
+  .orbit svg{display:block;width:100%;height:auto;overflow:visible}
+  .o-ring{fill:none;stroke:rgba(201,169,107,.35);stroke-width:1}
+  .o1{stroke-dasharray:2 6}
+  .o-glow{fill:rgba(201,169,107,.06);stroke:rgba(201,169,107,.25)}
+  .o-links line{stroke:rgba(201,169,107,.22);stroke-width:1;stroke-dasharray:3 4}
+  .pp circle,.pp path{fill:#0b1227;stroke:#c9a96b;stroke-width:1.4}
+  .pp.gold circle,.pp.gold path{fill:#c9a96b}
+  .o-spin1,.o-spin2{transform-origin:200px 200px}
+  .motion .o-spin1{animation:spin 60s linear infinite}
+  .motion .o-spin2{animation:spin 42s linear infinite reverse}
+  .pp{transform-box:fill-box;transform-origin:50% 50%}
+  .motion .o-spin1 .pp{animation:spin 60s linear infinite reverse}
+  .motion .o-spin2 .pp{animation:spin 42s linear infinite}
+  .motion .o-glow{animation:oPulse 4s ease-in-out infinite;transform-origin:200px 200px}
+  @keyframes oPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.06);opacity:.6}}
+  .motion .orbit .pp{opacity:0;transition:opacity .6s}
+  .motion .circle :is(.inner.in,.orbit.in) .pp{opacity:1}
+  .motion .circle :is(.inner.in,.orbit.in) .pp:nth-of-type(2n){transition-delay:.25s}
+  .motion .circle :is(.inner.in,.orbit.in) .pp:nth-of-type(3n){transition-delay:.5s}
+  .motion .orbit .o-core{opacity:0;transition:opacity 1s .2s}
+  .motion .circle :is(.inner.in,.orbit.in) .o-core{opacity:1}
   @media(prefers-reduced-motion:reduce){
     .mq-track{animation:none}
     header.hide{transform:none}
@@ -1073,7 +1097,12 @@
 <section id="circulo" class="circle">
   <div class="ringc" aria-hidden="true"></div><div class="ringc b" aria-hidden="true"></div>
   <div class="wrap inner reveal">
-    <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="#c2a36b" stroke-width="1.3" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+    <div class="orbit" aria-hidden="true"><svg viewBox="0 0 400 400">
+      <circle class="o-ring o1" cx="200" cy="200" r="182"/><circle class="o-ring o2" cx="200" cy="200" r="128"/><circle class="o-glow" cx="200" cy="200" r="96"/>
+      <g class="o-spin1"><g class="o-links"><line x1="300.0" y1="200.0" x2="368.0" y2="200.0"/><line x1="270.7" y1="270.7" x2="318.8" y2="318.8"/><line x1="200.0" y1="300.0" x2="200.0" y2="368.0"/><line x1="129.3" y1="270.7" x2="81.2" y2="318.8"/><line x1="100.0" y1="200.0" x2="32.0" y2="200.0"/><line x1="129.3" y1="129.3" x2="81.2" y2="81.2"/><line x1="200.0" y1="100.0" x2="200.0" y2="32.0"/><line x1="270.7" y1="129.3" x2="318.8" y2="81.2"/></g><g transform="translate(382.0 200.0)"><g class="pp"><circle cx="0" cy="-8" r="6"/><path d="M-11 10a11 11 0 0 1 22 0z"/></g></g><g transform="translate(328.7 328.7)"><g class="pp"><circle cx="0" cy="-8" r="6"/><path d="M-11 10a11 11 0 0 1 22 0z"/></g></g><g transform="translate(200.0 382.0)"><g class="pp"><circle cx="0" cy="-8" r="6"/><path d="M-11 10a11 11 0 0 1 22 0z"/></g></g><g transform="translate(71.3 328.7)"><g class="pp"><circle cx="0" cy="-8" r="6"/><path d="M-11 10a11 11 0 0 1 22 0z"/></g></g><g transform="translate(18.0 200.0)"><g class="pp"><circle cx="0" cy="-8" r="6"/><path d="M-11 10a11 11 0 0 1 22 0z"/></g></g><g transform="translate(71.3 71.3)"><g class="pp"><circle cx="0" cy="-8" r="6"/><path d="M-11 10a11 11 0 0 1 22 0z"/></g></g><g transform="translate(200.0 18.0)"><g class="pp gold"><circle cx="0" cy="-8" r="6"/><path d="M-11 10a11 11 0 0 1 22 0z"/></g></g><g transform="translate(328.7 71.3)"><g class="pp"><circle cx="0" cy="-8" r="6"/><path d="M-11 10a11 11 0 0 1 22 0z"/></g></g></g>
+      <g class="o-spin2"><g transform="translate(310.9 264.0)"><g class="pp"><circle cx="0" cy="-8" r="6"/><path d="M-11 10a11 11 0 0 1 22 0z"/></g></g><g transform="translate(136.0 310.9)"><g class="pp"><circle cx="0" cy="-8" r="6"/><path d="M-11 10a11 11 0 0 1 22 0z"/></g></g><g transform="translate(89.1 136.0)"><g class="pp"><circle cx="0" cy="-8" r="6"/><path d="M-11 10a11 11 0 0 1 22 0z"/></g></g><g transform="translate(264.0 89.1)"><g class="pp"><circle cx="0" cy="-8" r="6"/><path d="M-11 10a11 11 0 0 1 22 0z"/></g></g></g>
+      <g class="o-core" transform="translate(128 128) scale(.256)"><use href="#sanz-struct" fill="#c2a36b"/><use href="#sanz-flows" fill="#dcc391"/></g>
+    </svg></div>
     <p class="eyebrow">Por invitación</p>
     <h2><span class="ln">Para algunos,</span> <span class="ln">el cuidado no termina</span> <em class="ln">en una sesión.</em></h2>
     <p>Existe un acompañamiento completo, continuo y discreto, reservado a un círculo reducido de pacientes.</p>
