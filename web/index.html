@@ -14,6 +14,7 @@
 <!-- EDITAR: <meta property="og:image" content="https://TU-DOMINIO/og.jpg"> (1200×630, foto real de la familia o de una sesión) -->
 <link rel="icon" href="../icons/favicon.png">
 <!-- En WordPress: aloja estas fuentes en tu propio servidor (RGPD + velocidad). -->
+<script>(function(){var f='gloock';try{f=localStorage.getItem('sanzFont')||f}catch(e){}document.documentElement.setAttribute('data-font',f)})();</script>
 <script>document.documentElement.className+=' js'+(matchMedia('(prefers-reduced-motion: reduce)').matches?'':' motion');</script>
 <script type="application/ld+json">
 {
@@ -699,7 +700,6 @@
   /* Transiciones: la sección nueva sube por encima con borde curvo; la anterior se queda atrás */
   #como,#preguntas{background:var(--ink)}
   .sx{position:relative}
-  .marquee.sx,.circle.sx{overflow-x:clip;overflow-y:visible}
   .sx-cap{position:absolute;left:0;right:0;top:1px;height:var(--cap,0px);transform:translateY(-100%);background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0;pointer-events:none;z-index:1}
   .sx-lag{will-change:transform,opacity}
   @media(max-width:720px){
@@ -708,6 +708,88 @@
     .techs li:not(:last-child)::after{content:none}
   }
   @media(max-width:520px){h1,h2,.turn p{font-stretch:110%}}
+
+  /* ================================================================
+     v5 · ZONA DEL DOLOR VIVA · TRANSICIONES DISTINTAS · PRUEBA DE TIPOGRAFÍAS
+     ================================================================ */
+  @font-face{font-family:'Gloock';src:url(fonts/gloock-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'Bodoni';src:url(fonts/bodoni-moda-latin-wght-normal.woff2) format('woff2');font-weight:400 900;font-display:swap}
+  @font-face{font-family:'Familjen';src:url(fonts/familjen-grotesk-latin-wght-normal.woff2) format('woff2');font-weight:400 700;font-display:swap}
+
+  /* Franja de confianza: filete dorado que se dibuja y brillo que recorre las cifras */
+  .strip li{position:relative}
+  .strip li::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 1.1s var(--out)}
+  .strip li:nth-child(2)::before{transition-delay:.15s}.strip li:nth-child(3)::before{transition-delay:.3s}.strip li:nth-child(4)::before{transition-delay:.45s}
+  .strip.lit li::before{transform:none}
+  .motion .strip b{background:linear-gradient(100deg,var(--bone) 42%,var(--gold2) 50%,var(--bone) 58%) 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s ease-in-out infinite}
+  .motion .strip li:nth-child(2) b{animation-delay:.5s}.motion .strip li:nth-child(3) b{animation-delay:1s}.motion .strip li:nth-child(4) b{animation-delay:1.5s}
+  @keyframes shine{0%,55%{background-position:100% 0}85%,100%{background-position:0 0}}
+
+  /* El dolor: emblema que gira muy lento al fondo */
+  .pain-bg{position:absolute;right:-14vw;top:8%;width:min(62vw,760px);height:auto;color:var(--gold);opacity:.06;pointer-events:none;z-index:0}
+  .pain .wrap{position:relative;z-index:1}
+  .motion .pain-bg{animation:spin 90s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* Escala del dolor 0–10 */
+  .meter{margin-top:34px;max-width:420px;border-top:1px solid var(--line);padding-top:20px}
+  .m-top{display:flex;justify-content:space-between;align-items:baseline;font-size:.86rem;color:var(--soft)}
+  .m-top b{font-family:var(--display);font-weight:600;font-size:2.6rem;line-height:1;color:var(--bone);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+  .m-top b small{font-size:.9rem;color:var(--soft);font-weight:400;letter-spacing:0;margin-left:2px}
+  .m-bar{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:14px 0 10px}
+  .m-bar i{height:10px;background:rgba(244,239,228,.1);transform-origin:bottom;transition:background .5s,transform .5s var(--out)}
+  .m-bar i.on{background:var(--red);transform:scaleY(1.5)}
+  .m-bar i.on:nth-child(-n+3){background:#e2913b}
+  .m-bar i.on:nth-child(-n+1){background:#d9b24a}
+  .meter.good .m-bar i.on{background:var(--green)!important}
+  .meter.good .m-num{color:#56c98a}
+  .m-num{font-style:normal;transition:color .5s}
+  .m-note{font-size:.84rem;color:var(--soft);margin:0}
+  .moments li{transition:opacity .35s linear}
+  /* El botón de "cambio" late suavemente */
+  .motion .turn .btn{animation:ctaPulse 2.6s ease-out infinite}
+  @keyframes ctaPulse{0%{box-shadow:0 0 0 0 rgba(201,169,107,.55)}70%,100%{box-shadow:0 0 0 20px rgba(201,169,107,0)}}
+
+  /* Transiciones: base común + un gesto por sección */
+  .sx{overflow-x:clip;overflow-y:visible}
+  .sx-slash .sx-cap,.sx-wave .sx-cap,.sx-teeth .sx-cap{background:none;border-radius:0}
+  .sx-cap svg{display:block;width:100%;height:100%;overflow:visible}
+  .sx-teeth .sx-cap{display:flex}
+  .sx-teeth .sx-cap i{flex:1;height:100%;margin-right:-1px;transform-origin:50% 100%;transform:scaleY(0)}
+  .iris-veil{position:absolute;inset:0;z-index:5;pointer-events:none}
+
+  /* Selector para comparar tipografías (temporal) */
+  .fontpick{position:fixed;left:16px;bottom:16px;z-index:90;display:flex;align-items:center;gap:4px;padding:6px;background:#0b1227;border:1px solid rgba(201,169,107,.45);font:500 .74rem/1 'Archivo',system-ui,sans-serif;color:var(--soft);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .fontpick span{padding:0 8px 0 6px;letter-spacing:.02em}
+  .fontpick button{all:unset;cursor:pointer;padding:8px 10px;color:var(--bone);font-size:.8rem}
+  .fontpick button[data-f=gloock]{font-family:'Gloock',serif}.fontpick button[data-f=ancha]{font-family:'Archivo';font-stretch:122%;font-weight:680}
+  .fontpick button[data-f=bodoni]{font-family:'Bodoni',serif;font-weight:600}.fontpick button[data-f=familjen]{font-family:'Familjen';font-weight:600}
+  .fontpick button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+  @media(max-width:1060px){.fontpick{bottom:calc(80px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}.fontpick span{display:none}}
+
+  /* Opción B · Gloock: serif editorial de alto contraste */
+  html[data-font=gloock]{--display:'Gloock',Georgia,serif}
+  html[data-font=gloock] :is(h1,h2,.turn p,.mq-track span,.mnav a,.m-top b){font-family:'Gloock',Georgia,serif;font-weight:400;font-stretch:100%;letter-spacing:-.018em;line-height:1.04}
+  html[data-font=gloock] .hero h1{font-size:clamp(2.5rem,6.2vw,5.4rem)}
+  html[data-font=gloock] .sec-head h2{font-size:clamp(2.3rem,4.8vw,3.9rem)}
+  html[data-font=gloock] :is(h3,.strip b,.step h3,.tcard h3,.feature h3,.faq-list summary,.btn,.eyebrow){font-stretch:100%}
+  html[data-font=gloock] .strip b{font-family:'Gloock',serif;font-weight:400;letter-spacing:-.01em}
+
+  /* Opción C · Bodoni Moda: lujo de revista */
+  html[data-font=bodoni]{--display:'Bodoni',Didot,serif}
+  html[data-font=bodoni] :is(h1,h2,.turn p,.mq-track span,.mnav a,.m-top b){font-family:'Bodoni',Didot,serif;font-weight:560;font-stretch:100%;letter-spacing:-.02em;line-height:1.02}
+  html[data-font=bodoni] .hero h1{font-size:clamp(2.6rem,6.4vw,5.6rem)}
+  html[data-font=bodoni] .sec-head h2{font-size:clamp(2.4rem,5vw,4rem)}
+  html[data-font=bodoni] :is(h3,.strip b,.step h3,.tcard h3,.feature h3,.faq-list summary,.btn,.eyebrow){font-stretch:100%}
+  html[data-font=bodoni] .strip b{font-family:'Bodoni',serif;font-weight:600;letter-spacing:-.01em}
+
+  /* Opción D · Familjen Grotesk: grotesca con carácter, para todo */
+  html[data-font=familjen]{--display:'Familjen',system-ui,sans-serif;--body:'Familjen',system-ui,sans-serif}
+  html[data-font=familjen] body{font-family:'Familjen',system-ui,sans-serif}
+  html[data-font=familjen] :is(h1,h2,.turn p,.mq-track span,.mnav a,.m-top b){font-family:'Familjen',system-ui,sans-serif;font-weight:600;font-stretch:100%;letter-spacing:-.045em;line-height:1}
+  html[data-font=familjen] .hero h1{font-size:clamp(2.5rem,6.2vw,5.4rem)}
+  html[data-font=familjen] .sec-head h2{font-size:clamp(2.3rem,4.8vw,3.9rem)}
+  html[data-font=familjen] *{font-stretch:100%!important}
   @media(prefers-reduced-motion:reduce){
     .mq-track{animation:none}
     header.hide{transform:none}
@@ -793,6 +875,7 @@
 
 <!-- EL DOLOR -->
 <section class="pain" id="dolor">
+  <svg class="pain-bg" viewBox="0 0 562 562" aria-hidden="true"><use href="#sanz-flows"/></svg>
   <div class="wrap">
     <div class="pain-grid">
       <div class="reveal">
@@ -800,6 +883,11 @@
         <h2><span class="ln">Ese dolor no es normal.</span> <em class="ln">Aunque ya te hayas acostumbrado.</em></h2>
         <p class="agit">Empezó como una molestia. Algo que se iría solo. Pero no se fue: <strong>se quedó a vivir contigo</strong>.</p>
         <p class="agit">Y mientras esperas a que mejore, tu cuerpo compensa. Otra zona carga más, cambias tu forma de moverte, y lo que era un dolor puntual se convierte, poco a poco, <strong>en tu nueva normalidad</strong>.</p>
+        <div class="meter" aria-hidden="true">
+          <div class="m-top"><span>Tu dolor hoy, del 0 al 10</span><b><i class="m-num">7</i><small>/10</small></b></div>
+          <div class="m-bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="m-note">Y sube cada día que lo dejas pasar.</p>
+        </div>
       </div>
       <ul class="moments reveal">
         <li>Te levantas y lo primero que notas no es el día. Es la espalda.</li>
@@ -1092,6 +1180,7 @@
 </footer>
 
 <a class="wa" id="waFloat" href="https://wa.me/34650000671?text=Hola%20SANZ%2C%20me%20gustar%C3%ADa%20pedir%20cita.%20Te%20cuento%20mi%20caso%3A%20" target="_blank" rel="noopener" aria-label="Pedir cita por WhatsApp"><span class="av"><picture><source srcset="img/avatar.webp" type="image/webp"><img src="img/avatar.jpg" alt="" width="40" height="40" loading="lazy" decoding="async"></picture><i aria-hidden="true"></i></span><span class="wa-t"><b>Pedir cita</b><small>Alex · Te respondo yo</small></span></a>
+<div class="fontpick" role="group" aria-label="Probar tipografía"><span>Tipografía</span><button type="button" data-f="gloock">Gloock</button><button type="button" data-f="ancha">Archivo</button><button type="button" data-f="bodoni">Bodoni</button><button type="button" data-f="familjen">Familjen</button></div>
 <div class="mbar" id="mbar">
   <a class="btn ghost" href="tel:+34650000671"><svg aria-hidden="true"><use href="#i-tel"/></svg>Llamar</a>
   <a class="btn" href="https://wa.me/34650000671?text=Hola%20SANZ%2C%20me%20gustar%C3%ADa%20pedir%20cita.%20Te%20cuento%20mi%20caso%3A%20" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
@@ -1282,8 +1371,9 @@
       }
     })();
 
-    // 9 · Transiciones entre secciones
+    // 9 · Transiciones entre secciones: cada cambio de color tiene su propio gesto
     (function(){
+      var NS='http://www.w3.org/2000/svg';
       var secs=[].slice.call(document.querySelectorAll('main > section, main > .strip, main > .marquee'));
       function lum(c){ var m=c.match(/[\d.]+/g); if(!m) return 0; return (0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255; }
       function bgOf(el){
@@ -1291,33 +1381,116 @@
         if(!c || /rgba\(0, 0, 0, 0\)|transparent/.test(c)){ var m=cs.backgroundImage.match(/rgba?\([^)]+\)/); c=m?m[0]:'rgb(15, 23, 48)'; }
         return c;
       }
+      // Qué gesto usa cada sección al entrar
+      var KIND={'marquee':'curve','como':'slash','diferencia':'wave','familia':'iris','opiniones':'teeth','preguntas':'card'};
+      var ORDER=[0,.42,.14,.56,.28,.7,.07,.49,.21,.63,.35,.77];
       var pairs=[];
       secs.forEach(function(s,k){
         s.style.position=s.style.position||'relative'; s.style.zIndex=k+1;
         if(!k) return;
         var prev=secs[k-1], a=bgOf(prev), b=bgOf(s);
         if(Math.abs(lum(a)-lum(b))<.3) return;
-        s.classList.add('sx'); s.style.setProperty('--bg',b);
-        var cap=document.createElement('div'); cap.className='sx-cap'; cap.setAttribute('aria-hidden','true'); s.insertBefore(cap,s.firstChild);
-        var lag=prev.classList.contains('hero')?null:prev.querySelector(':scope > .wrap, :scope > ul.wrap');
-        if(lag) lag.classList.add('sx-lag');
-        pairs.push({s:s,lag:lag});
+        var kind=KIND[s.id]||(s.classList.contains('marquee')?'curve':'curve');
+        s.classList.add('sx','sx-'+kind); s.style.setProperty('--bg',b);
+        var p={s:s,prev:prev,kind:kind,bg:b,lag:null};
+        if(kind!=='card' && kind!=='iris'){
+          var cap=document.createElement('div'); cap.className='sx-cap'; cap.setAttribute('aria-hidden','true');
+          if(kind==='slash' || kind==='wave'){
+            var svg=document.createElementNS(NS,'svg'); svg.setAttribute('preserveAspectRatio','none');
+            svg.setAttribute('viewBox', kind==='slash'?'0 0 100 100':'0 0 1000 100');
+            var shape=document.createElementNS(NS,'path'); shape.setAttribute('fill',b);
+            var line=document.createElementNS(NS,'path'); line.setAttribute('fill','none'); line.setAttribute('stroke','#c9a96b'); line.setAttribute('stroke-width','1.2'); line.setAttribute('vector-effect','non-scaling-stroke');
+            if(kind==='slash'){ shape.setAttribute('d','M0 100 L100 0 L100 100 Z'); line.setAttribute('d','M0 100 L100 0'); }
+            svg.appendChild(shape); svg.appendChild(line); cap.appendChild(svg); p.shape=shape; p.line=line;
+          } else if(kind==='teeth'){
+            for(var i=0;i<12;i++){ var t=document.createElement('i'); t.style.background=b; cap.appendChild(t); }
+            p.teeth=[].slice.call(cap.children);
+          }
+          s.insertBefore(cap,s.firstChild); p.cap=cap;
+        }
+        if(kind==='iris'){ var v=document.createElement('div'); v.className='iris-veil'; v.setAttribute('aria-hidden','true'); s.appendChild(v); p.veil=v; p.pbg=a; }
+        if(kind!=='card'){
+          var lag=prev.classList.contains('hero')?null:prev.querySelector(':scope > .wrap, :scope > ul.wrap');
+          if(lag){ lag.classList.add('sx-lag'); p.lag=lag; }
+        }
+        pairs.push(p);
       });
+
+      var t=0, looping=false;
+      function wavePath(amp,phase){
+        var d='M0 100 L0 '+(100-amp).toFixed(1), top='';
+        for(var x=0;x<=1000;x+=25){
+          var y=100-amp*.7+Math.sin(x/1000*Math.PI*3+phase)*amp*.24+Math.sin(x/1000*Math.PI*7-phase*1.6)*amp*.08;
+          d+=' L'+x+' '+y.toFixed(1); top+=(x?' L':'M')+x+' '+y.toFixed(1);
+        }
+        return [d+' L1000 100 Z', top];
+      }
       function upd(){
-        var vh=innerHeight, maxCap=Math.min(120,innerWidth*.1);
+        var vh=innerHeight, vw=innerWidth, maxCap=Math.max(54,Math.min(130,vw*.11)), anyWave=false;
         pairs.forEach(function(p){
           var top=p.s.getBoundingClientRect().top, q=Math.max(0,Math.min(1,(vh-top)/(vh*.85)));
           var e=1-Math.pow(1-q,2);
-          p.s.style.setProperty('--cap',(maxCap*(1-e)).toFixed(1)+'px');
+          var near=top<vh*1.1 && top>-vh*.3;
+          if(p.kind==='curve' || p.kind==='slash'){
+            p.s.style.setProperty('--cap',(maxCap*(1-e)).toFixed(1)+'px');
+          } else if(p.kind==='wave'){
+            p.s.style.setProperty('--cap',maxCap+'px');
+            if(near){ anyWave=true; var w=wavePath(Math.max(0,(1-e))*95, t); p.shape.setAttribute('d',w[0]); p.line.setAttribute('d',w[1]); p.line.style.opacity=(1-e).toFixed(2); }
+          } else if(p.kind==='teeth'){
+            p.s.style.setProperty('--cap',(maxCap*1.3).toFixed(1)+'px');
+            var q2=Math.max(0,Math.min(1,(vh-top)/(vh*.75))); p.teeth.forEach(function(el,k){ var v=Math.max(0,Math.min(1,(q2*1.8)-ORDER[k])); el.style.transform='scaleY('+v.toFixed(3)+')'; });
+          } else if(p.kind==='iris'){
+            var q3=Math.max(0,Math.min(1,(vh-top)/(vh*.8))), R=Math.hypot(vw,vh)*1.1*Math.max(.02,Math.pow(q3,vw<760?3.2:2.3)), cy=Math.min(vh*.45,200), e=q3;
+            p.veil.style.display= e>=.999?'none':'';
+            p.veil.style.background='radial-gradient(circle at 50% '+cy+'px, transparent '+R.toFixed(0)+'px, #c9a96b '+R.toFixed(0)+'px, #c9a96b '+(R+2).toFixed(0)+'px, '+p.pbg+' '+(R+2.5).toFixed(0)+'px)';
+          } else if(p.kind==='card'){
+            var pr=p.prev;
+            pr.style.transformOrigin='50% 100%';
+            pr.style.transform=e>0?'scale('+(1-e*.07).toFixed(4)+')':'';
+            pr.style.clipPath=e>0?'inset(-400px 0 0 0 round 0 0 '+(e*48).toFixed(1)+'px '+(e*48).toFixed(1)+'px)':'';
+          }
           if(p.lag){
             if(top<vh && top>-vh*.2){ p.lag.style.transform='translate3d(0,'+(e*90).toFixed(1)+'px,0) scale('+(1-e*.04).toFixed(4)+')'; p.lag.style.opacity=(1-e*.45).toFixed(3); }
             else if(top>=vh){ p.lag.style.transform=''; p.lag.style.opacity=''; }
           }
         });
+        if(anyWave && !looping){ looping=true; requestAnimationFrame(loop); }
+        return anyWave;
       }
+      function loop(){ t+=.018; if(upd()) requestAnimationFrame(loop); else looping=false; }
       var tk=false;
       addEventListener('scroll',function(){ if(!tk){ tk=true; requestAnimationFrame(function(){ tk=false; upd(); }); } },{passive:true});
       addEventListener('resize',upd); upd();
+    })();
+
+    // 10 · El dolor: la escala sube mientras lees y baja cuando llega el cambio
+    (function(){
+      var meter=document.querySelector('.meter'); if(!meter) return;
+      var segs=[].slice.call(meter.querySelectorAll('.m-bar i')), num=meter.querySelector('.m-num'), note=meter.querySelector('.m-note');
+      var list=document.querySelector('.moments'), items=[].slice.call(list.querySelectorAll('li')), turn=document.querySelector('.turn');
+      var cur=-1, good=false;
+      function set(v,g){
+        if(v===cur && g===good) return; cur=v; good=g;
+        meter.classList.toggle('good',g);
+        num.textContent=v;
+        segs.forEach(function(s,k){ s.classList.toggle('on',k<v); });
+        note.textContent=g?'Así se nota el cambio.':'Y sube cada día que lo dejas pasar.';
+      }
+      var tk=false;
+      function upd(){
+        tk=false;
+        var vh=innerHeight, r=list.getBoundingClientRect(), p=Math.max(0,Math.min(1,(vh*.85-r.top)/(r.height+vh*.15)));
+        var tr=turn.getBoundingClientRect().top;
+        if(tr<vh*.62) set(1,true); else set(Math.round(3+p*5),false);
+        // la frase que lees se enciende; las demás se apagan
+        var mid=vh*.5;
+        items.forEach(function(li){ var b=li.getBoundingClientRect(), d=Math.abs(b.top+b.height/2-mid)/(vh*.5); li.style.opacity=Math.max(.32,1-d*.85).toFixed(3); });
+      }
+      addEventListener('scroll',function(){ if(!tk){ tk=true; requestAnimationFrame(upd); } },{passive:true});
+      addEventListener('resize',upd); upd();
+      // la franja de confianza: un barrido dorado recorre las cifras
+      var strip=document.querySelector('.strip');
+      if(strip) new IntersectionObserver(function(es){ if(es[0].isIntersecting){ strip.classList.add('lit'); } },{threshold:.5}).observe(strip);
     })();
 
     // 7 · Botones principales con leve efecto magnético (solo ratón)
@@ -1335,6 +1508,14 @@
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
     document.querySelectorAll('.reveal,.stagger,.split').forEach(function(el){io.observe(el)});
   } else document.querySelectorAll('.reveal,.stagger,.split').forEach(function(el){el.classList.add('in')});
+
+  // Selector temporal de tipografías
+  (function(){
+    var bs=[].slice.call(document.querySelectorAll('.fontpick button'));
+    function mark(){ var f=document.documentElement.getAttribute('data-font'); bs.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.f===f?'true':'false'); }); }
+    bs.forEach(function(b){ b.addEventListener('click',function(){ document.documentElement.setAttribute('data-font',b.dataset.f); try{localStorage.setItem('sanzFont',b.dataset.f);}catch(e){} mark(); }); });
+    mark();
+  })();
 
   document.getElementById('yr').textContent=new Date().getFullYear();
 
