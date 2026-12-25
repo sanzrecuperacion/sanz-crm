@@ -833,6 +833,44 @@
   .motion .circle :is(.inner.in,.orbit.in) .pp:nth-of-type(3n){transition-delay:.5s}
   .motion .orbit .o-core{opacity:0;transition:opacity 1s .2s}
   .motion .circle :is(.inner.in,.orbit.in) .o-core{opacity:1}
+
+  /* ================================================================
+     v7 · SECUENCIAS AL RITMO DEL SCROLL
+     ================================================================ */
+  .motion .seq>*{opacity:0;transform:translate3d(0,34px,0);transition:opacity .7s var(--out),transform .9s var(--out)}
+  .motion .seq>.on{opacity:1;transform:none}
+  /* Tratamientos: cada tarjeta se abre al llegar */
+  .motion .tgrid.seq>.tcard{opacity:1;transform:translate3d(0,60px,0);clip-path:inset(22% 10% 0 10%);transition:clip-path 1.2s var(--out),transform 1.2s var(--out)}
+  .motion .tgrid.seq>.tcard.on{clip-path:inset(0);transform:none}
+  .motion .tgrid.seq>.tcard img{transform:scale(1.25);transition:transform 1.8s var(--out),filter .6s}
+  .motion .tgrid.seq>.tcard.on img{transform:scale(1)}
+  .motion .tgrid.seq>.tcard h3{opacity:0;transform:translateY(20px);transition:opacity .7s .35s,transform .8s var(--out) .35s}
+  .motion .tgrid.seq>.tcard.on h3{opacity:1;transform:none}
+  /* Pasos: línea que se dibuja, número grande, "Paso", titular y texto en cadena */
+  .steps{counter-reset:st}
+  .step{position:relative;counter-increment:st}
+  .motion .steps.seq>.step{opacity:1;transform:none;border-top-color:transparent}
+  .motion .steps.seq>.step::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.1s var(--out)}
+  .motion .steps.seq>.step.on::before{transform:scaleX(1)}
+  .step::after{content:"0" counter(st);position:absolute;right:0;top:14px;font-family:'Shoulders',sans-serif;font-weight:800;font-size:3.2rem;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(201,169,107,.45);pointer-events:none}
+  .motion .steps.seq>.step::after{opacity:0;transform:translateY(40px);transition:opacity .8s .15s,transform 1s var(--out) .15s}
+  .motion .steps.seq>.step.on::after{opacity:1;transform:none}
+  .motion .steps.seq .si{opacity:0;transform:translateX(-24px);transition:opacity .6s .2s,transform .7s var(--out) .2s}
+  .motion .steps.seq h3{opacity:0;transform:translateY(26px);clip-path:inset(0 0 100% 0);transition:opacity .6s .35s,transform .8s var(--out) .35s,clip-path .8s var(--out) .35s}
+  .motion .steps.seq p{opacity:0;transform:translateY(16px);transition:opacity .7s .55s,transform .8s var(--out) .55s}
+  .motion .steps.seq .on :is(.si,h3,p){opacity:1;transform:none;clip-path:inset(0 0 0 0)}
+  /* Pros y contras: fila a fila; primero la X roja y luego el tick verde */
+  .motion .seq .x,.motion .seq .ok,.motion .moments.seq>li::before,.motion .assure.seq>div::before{transform:scale(0) rotate(-120deg);transition:transform .7s cubic-bezier(.34,1.7,.5,1)}
+  .motion .seq .x{transition-delay:.2s}.motion .seq .ok{transition-delay:.55s}
+  .motion .moments.seq>li::before,.motion .assure.seq>div::before{transition-delay:.25s}
+  .motion .seq>.on .x,.motion .seq>.on .ok,.motion .moments.seq>li.on::before,.motion .assure.seq>div.on::before{transform:none}
+  .motion .seq>.on .x{animation:xGlow 1.2s ease-out .2s both}
+  .motion .seq>.on .ok{animation:okGlow 1.2s ease-out .55s both}
+  .motion .vs-table.seq>.vs-row>div:last-child{transition:background .6s}
+  .step h3{padding-right:3.2rem}
+  .motion .assure.seq>div{opacity:1;transform:none}
+  .motion .assure.seq>div>p{opacity:0;transform:translateY(18px);transition:opacity .7s .15s,transform .8s var(--out) .15s}
+  .motion .assure.seq>div.on>p{opacity:1;transform:none}
   @media(prefers-reduced-motion:reduce){
     .mq-track{animation:none}
     header.hide{transform:none}
@@ -1320,10 +1358,29 @@
     });
 
     // 2 · Grupos en cascada
-    document.querySelectorAll('.tgrid, .steps, .assure, .moments, .techs, .quotes, .faq-list, .vs-table, .gens, .contact-list, .foot').forEach(function(g){
+    document.querySelectorAll('.techs, .quotes, .faq-list, .gens, .contact-list, .foot').forEach(function(g){
       g.classList.remove('reveal'); g.classList.add('stagger');
       [].slice.call(g.children).forEach(function(c,k){ c.style.setProperty('--i',Math.min(k,10)); });
     });
+
+    // 2b · Secuencias ligadas al scroll: cada elemento aparece cuando llega a su sitio, al bajar y al subir
+    var seqKids=[];
+    document.querySelectorAll('.tgrid, .steps, .vs-table, .moments, .assure').forEach(function(g){
+      g.classList.remove('reveal'); g.classList.add('seq');
+      [].slice.call(g.children).forEach(function(c){ seqKids.push(c); });
+    });
+    function seqUpd(){
+      var vh=innerHeight, prevTop=null, col=0;
+      seqKids.forEach(function(c){
+        var t=c.getBoundingClientRect().top;
+        col=(prevTop!==null && Math.abs(t-prevTop)<6)?col+1:0; prevTop=t;
+        var on=vh*(.86-col*.11), off=vh*(.98-col*.11);
+        if(t<on) c.classList.add('on'); else if(t>off) c.classList.remove('on');
+      });
+    }
+    var seqT=false;
+    addEventListener('scroll',function(){ if(!seqT){ seqT=true; requestAnimationFrame(function(){ seqT=false; seqUpd(); }); } },{passive:true});
+    addEventListener('resize',seqUpd); setTimeout(seqUpd,60);
     // Lo que quedaba dentro de un bloque "reveal" que hemos repartido, entra solo
     document.querySelectorAll('.reveal-host > :not(.split)').forEach(function(c){ c.classList.add('reveal'); });
 
@@ -1448,7 +1505,8 @@
             svg.setAttribute('viewBox', kind==='slash'?'0 0 100 100':'0 0 1000 100');
             var shape=document.createElementNS(NS,'path'); shape.setAttribute('fill',b);
             var line=document.createElementNS(NS,'path'); line.setAttribute('fill','none'); line.setAttribute('stroke','#c9a96b'); line.setAttribute('stroke-width','1.2'); line.setAttribute('vector-effect','non-scaling-stroke');
-            if(kind==='slash'){ shape.setAttribute('d','M0 100 L100 0 L100 100 Z'); line.setAttribute('d','M0 100 L100 0'); }
+            if(kind==='slash'){ shape.setAttribute('d','M0 100.5 L100 0 L100 100.5 Z'); line.setAttribute('d',''); line.style.display='none'; }
+            svg.setAttribute('shape-rendering','geometricPrecision');
             svg.appendChild(shape); svg.appendChild(line); cap.appendChild(svg); p.shape=shape; p.line=line;
           } else if(kind==='teeth'){
             for(var i=0;i<12;i++){ var t=document.createElement('i'); t.style.background=b; cap.appendChild(t); }
@@ -1549,7 +1607,7 @@
         if(tr<vh*.62) set(1,true); else set(Math.round(3+p*5),false);
         // la frase que lees se enciende; las demás se apagan
         var mid=vh*.5;
-        items.forEach(function(li){ var b=li.getBoundingClientRect(), d=Math.abs(b.top+b.height/2-mid)/(vh*.5); li.style.opacity=Math.max(.32,1-d*.85).toFixed(3); });
+        items.forEach(function(li){ var b=li.getBoundingClientRect(), d=Math.abs(b.top+b.height/2-mid)/(vh*.5); li.style.opacity=li.classList.contains('on')?Math.max(.32,1-d*.85).toFixed(3):''; });
       }
       addEventListener('scroll',function(){ if(!tk){ tk=true; requestAnimationFrame(upd); } },{passive:true});
       addEventListener('resize',upd); upd();
