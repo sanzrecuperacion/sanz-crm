@@ -871,6 +871,25 @@
   .motion .assure.seq>div{opacity:1;transform:none}
   .motion .assure.seq>div>p{opacity:0;transform:translateY(18px);transition:opacity .7s .15s,transform .8s var(--out) .15s}
   .motion .assure.seq>div.on>p{opacity:1;transform:none}
+
+  /* El Círculo: la persona elegida entra y el logo se ilumina y late */
+  .o-halo{opacity:0;transform-origin:200px 200px}
+  .o-burst{fill:none;stroke:#e6c98c;stroke-width:2;opacity:0;transform-origin:200px 200px}
+  .o-beat{transform-origin:200px 200px}
+  .chosen{transform-box:view-box}
+  .motion .circle :is(.inner.in,.orbit.in) .chosen{animation:chosenIn 9s cubic-bezier(.65,0,.35,1) 1.6s infinite}
+  .motion .circle :is(.inner.in,.orbit.in) .o-halo{animation:haloOn 9s ease-out 1.6s infinite}
+  .motion .circle :is(.inner.in,.orbit.in) .o-burst{animation:burst 9s ease-out 1.6s infinite}
+  .motion .circle :is(.inner.in,.orbit.in) .o-beat{animation:beat 9s ease-in-out 1.6s infinite}
+  @keyframes chosenIn{
+    0%,14%{transform:translateY(0) scale(1);opacity:1}
+    44%{transform:translateY(118px) scale(.9);opacity:1}
+    52%{transform:translateY(150px) scale(.35);opacity:0}
+    88%{transform:translateY(0) scale(.6);opacity:0}
+    100%{transform:translateY(0) scale(1);opacity:1}}
+  @keyframes haloOn{0%,46%{opacity:0;transform:scale(.6)}54%{opacity:1;transform:scale(1)}64%{opacity:.55;transform:scale(.92)}72%{opacity:.9;transform:scale(1.02)}88%,100%{opacity:0;transform:scale(.7)}}
+  @keyframes burst{0%,50%{opacity:0;transform:scale(1)}52%{opacity:.9;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.9)}}
+  @keyframes beat{0%,50%{transform:scale(1)}55%{transform:scale(1.1)}61%{transform:scale(.98)}67%{transform:scale(1.07)}75%,100%{transform:scale(1)}}
   @media(prefers-reduced-motion:reduce){
     .mq-track{animation:none}
     header.hide{transform:none}
@@ -1136,10 +1155,10 @@
   <div class="ringc" aria-hidden="true"></div><div class="ringc b" aria-hidden="true"></div>
   <div class="wrap inner reveal">
     <div class="orbit" aria-hidden="true"><svg viewBox="0 0 400 400">
-      <circle class="o-ring o1" cx="200" cy="200" r="182"/><circle class="o-ring o2" cx="200" cy="200" r="128"/><circle class="o-glow" cx="200" cy="200" r="96"/>
-      <g class="o-spin1"><g class="o-links"><line x1="300.0" y1="200.0" x2="368.0" y2="200.0"/><line x1="270.7" y1="270.7" x2="318.8" y2="318.8"/><line x1="200.0" y1="300.0" x2="200.0" y2="368.0"/><line x1="129.3" y1="270.7" x2="81.2" y2="318.8"/><line x1="100.0" y1="200.0" x2="32.0" y2="200.0"/><line x1="129.3" y1="129.3" x2="81.2" y2="81.2"/><line x1="200.0" y1="100.0" x2="200.0" y2="32.0"/><line x1="270.7" y1="129.3" x2="318.8" y2="81.2"/></g><g transform="translate(382.0 200.0)"><g class="pp"><circle cx="0" cy="-8" r="6"/><path d="M-11 10a11 11 0 0 1 22 0z"/></g></g><g transform="translate(328.7 328.7)"><g class="pp"><circle cx="0" cy="-8" r="6"/><path d="M-11 10a11 11 0 0 1 22 0z"/></g></g><g transform="translate(200.0 382.0)"><g class="pp"><circle cx="0" cy="-8" r="6"/><path d="M-11 10a11 11 0 0 1 22 0z"/></g></g><g transform="translate(71.3 328.7)"><g class="pp"><circle cx="0" cy="-8" r="6"/><path d="M-11 10a11 11 0 0 1 22 0z"/></g></g><g transform="translate(18.0 200.0)"><g class="pp"><circle cx="0" cy="-8" r="6"/><path d="M-11 10a11 11 0 0 1 22 0z"/></g></g><g transform="translate(71.3 71.3)"><g class="pp"><circle cx="0" cy="-8" r="6"/><path d="M-11 10a11 11 0 0 1 22 0z"/></g></g><g transform="translate(200.0 18.0)"><g class="pp gold"><circle cx="0" cy="-8" r="6"/><path d="M-11 10a11 11 0 0 1 22 0z"/></g></g><g transform="translate(328.7 71.3)"><g class="pp"><circle cx="0" cy="-8" r="6"/><path d="M-11 10a11 11 0 0 1 22 0z"/></g></g></g>
+      <circle class="o-ring o1" cx="200" cy="200" r="182"/><circle class="o-ring o2" cx="200" cy="200" r="128"/><defs><radialGradient id="oHalo"><stop offset="0" stop-color="#f3dca4" stop-opacity=".75"/><stop offset=".55" stop-color="#c9a96b" stop-opacity=".25"/><stop offset="1" stop-color="#c9a96b" stop-opacity="0"/></radialGradient></defs><circle class="o-halo" cx="200" cy="200" r="150" fill="url(#oHalo)"/><circle class="o-glow" cx="200" cy="200" r="96"/><circle class="o-burst" cx="200" cy="200" r="96"/>
+      <g class="o-spin1"><g class="o-links"><line x1="300.0" y1="200.0" x2="368.0" y2="200.0"/><line x1="270.7" y1="270.7" x2="318.8" y2="318.8"/><line x1="200.0" y1="300.0" x2="200.0" y2="368.0"/><line x1="129.3" y1="270.7" x2="81.2" y2="318.8"/><line x1="100.0" y1="200.0" x2="32.0" y2="200.0"/><line x1="129.3" y1="129.3" x2="81.2" y2="81.2"/><line x1="200.0" y1="100.0" x2="200.0" y2="32.0"/><line x1="270.7" y1="129.3" x2="318.8" y2="81.2"/></g><g transform="translate(382.0 200.0)"><g class="pp"><circle cx="0" cy="-8" r="6"/><path d="M-11 10a11 11 0 0 1 22 0z"/></g></g><g transform="translate(328.7 328.7)"><g class="pp"><circle cx="0" cy="-8" r="6"/><path d="M-11 10a11 11 0 0 1 22 0z"/></g></g><g transform="translate(200.0 382.0)"><g class="pp"><circle cx="0" cy="-8" r="6"/><path d="M-11 10a11 11 0 0 1 22 0z"/></g></g><g transform="translate(71.3 328.7)"><g class="pp"><circle cx="0" cy="-8" r="6"/><path d="M-11 10a11 11 0 0 1 22 0z"/></g></g><g transform="translate(18.0 200.0)"><g class="pp"><circle cx="0" cy="-8" r="6"/><path d="M-11 10a11 11 0 0 1 22 0z"/></g></g><g transform="translate(71.3 71.3)"><g class="pp"><circle cx="0" cy="-8" r="6"/><path d="M-11 10a11 11 0 0 1 22 0z"/></g></g><g transform="translate(200.0 18.0)"><g class="chosen"><g class="pp gold"><circle cx="0" cy="-8" r="6"/><path d="M-11 10a11 11 0 0 1 22 0z"/></g></g></g><g transform="translate(328.7 71.3)"><g class="pp"><circle cx="0" cy="-8" r="6"/><path d="M-11 10a11 11 0 0 1 22 0z"/></g></g></g>
       <g class="o-spin2"><g transform="translate(310.9 264.0)"><g class="pp"><circle cx="0" cy="-8" r="6"/><path d="M-11 10a11 11 0 0 1 22 0z"/></g></g><g transform="translate(136.0 310.9)"><g class="pp"><circle cx="0" cy="-8" r="6"/><path d="M-11 10a11 11 0 0 1 22 0z"/></g></g><g transform="translate(89.1 136.0)"><g class="pp"><circle cx="0" cy="-8" r="6"/><path d="M-11 10a11 11 0 0 1 22 0z"/></g></g><g transform="translate(264.0 89.1)"><g class="pp"><circle cx="0" cy="-8" r="6"/><path d="M-11 10a11 11 0 0 1 22 0z"/></g></g></g>
-      <g class="o-core" transform="translate(128 128) scale(.256)"><use href="#sanz-struct" fill="#c2a36b"/><use href="#sanz-flows" fill="#dcc391"/></g>
+      <g class="o-beat"><g class="o-core" transform="translate(128 128) scale(.256)"><use href="#sanz-struct" fill="#c2a36b"/><use href="#sanz-flows" fill="#dcc391"/></g></g>
     </svg></div>
     <p class="eyebrow">Por invitación</p>
     <h2><span class="ln">Para algunos,</span> <span class="ln">el cuidado no termina</span> <em class="ln">en una sesión.</em></h2>
