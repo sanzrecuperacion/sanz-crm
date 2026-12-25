@@ -890,6 +890,35 @@
   @keyframes haloOn{0%,46%{opacity:0;transform:scale(.6)}54%{opacity:1;transform:scale(1)}64%{opacity:.55;transform:scale(.92)}72%{opacity:.9;transform:scale(1.02)}88%,100%{opacity:0;transform:scale(.7)}}
   @keyframes burst{0%,50%{opacity:0;transform:scale(1)}52%{opacity:.9;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.9)}}
   @keyframes beat{0%,50%{transform:scale(1)}55%{transform:scale(1.1)}61%{transform:scale(.98)}67%{transform:scale(1.07)}75%,100%{transform:scale(1)}}
+
+  /* Garantía: sello grande que se estampa, cuenta hasta 100 y gira */
+  .guarantee{position:relative;overflow:hidden;border-color:rgba(201,169,107,.45)}
+  .guarantee::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(232,206,150,.12),transparent);transform:skewX(-18deg);pointer-events:none}
+  .motion .guarantee::after{animation:gShine 6s ease-in-out 2s infinite}
+  @keyframes gShine{0%,60%{left:-40%}100%{left:130%}}
+  .gseal{width:230px;height:230px;border:0;position:relative}
+  .gseal::before{content:none}
+  .gs-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .gs-rot{transform-origin:100px 100px}
+  .gs-rot text{font:700 10.5px 'Archivo',sans-serif;letter-spacing:.12em;fill:#c9a96b}
+  .motion .gs-rot{animation:spin 26s linear infinite}
+  .gs-disc{fill:rgba(201,169,107,.08)}
+  .gs-track{fill:none;stroke:rgba(201,169,107,.22);stroke-width:3}
+  .gs-prog{fill:none;stroke:#e2c487;stroke-width:3;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:0;transform:rotate(-90deg);transform-origin:100px 100px}
+  .gseal b{position:relative;font-family:"Shoulders",sans-serif;font-weight:800;font-size:4.2rem;letter-spacing:0;color:#f0d9a6;line-height:.9;font-variant-numeric:tabular-nums}
+  .gseal .gs-num{font:inherit;color:inherit;letter-spacing:0;margin:0;text-transform:none}
+  .gseal .gs-lbl{position:relative;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-top:6px;font-weight:700}
+  .motion .gseal{opacity:0;transform:scale(1.5) rotate(-14deg)}
+  .motion .gseal.go{animation:stamp .7s cubic-bezier(.2,1.4,.4,1) forwards}
+  .motion .gseal.go .gs-prog{animation:gsProg 1.6s cubic-bezier(.3,0,.2,1) .25s both}
+  .motion .gseal.done .gs-disc{animation:gsPulse 2.4s ease-in-out infinite;transform-origin:100px 100px}
+  .motion .gseal.done b{animation:gsGlow 2.4s ease-in-out infinite}
+  @keyframes stamp{0%{opacity:0;transform:scale(1.5) rotate(-14deg)}70%{opacity:1;transform:scale(.94) rotate(2deg)}100%{opacity:1;transform:none}}
+  @keyframes gsProg{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+  @keyframes gsPulse{0%,100%{fill:rgba(201,169,107,.08);transform:scale(1)}50%{fill:rgba(201,169,107,.2);transform:scale(1.05)}}
+  @keyframes gsGlow{0%,100%{text-shadow:0 0 0 rgba(240,217,166,0)}50%{text-shadow:0 0 22px rgba(240,217,166,.55)}}
+  .guarantee h3{font-size:clamp(1.9rem,3.2vw,2.8rem)}
+  @media(max-width:720px){.gseal{width:180px;height:180px}.gseal b{font-size:3.2rem}}
   @media(prefers-reduced-motion:reduce){
     .mq-track{animation:none}
     header.hide{transform:none}
@@ -1088,7 +1117,12 @@
       <div><svg aria-hidden="true"><use href="#i-check"/></svg><p><b>A cualquier hora</b><span>Urgencias 24 h, también noches y fines de semana.</span></p></div>
     </div>
     <div class="guarantee reveal" id="garantia">
-      <div class="gseal" aria-hidden="true"><b>100%</b><span>Garantía</span></div>
+      <div class="gseal" aria-hidden="true">
+        <svg class="gs-svg" viewBox="0 0 200 200"><defs><path id="gsPath" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0"/></defs>
+          <g class="gs-rot"><text><textPath href="#gsPath" textLength="520" lengthAdjust="spacing">GARANTÍA DE MEJORA · TE DEVOLVEMOS EL DINERO ·</textPath></text></g>
+          <circle class="gs-disc" cx="100" cy="100" r="66"/><circle class="gs-track" cx="100" cy="100" r="66"/><circle class="gs-prog" cx="100" cy="100" r="66" pathLength="100"/></svg>
+        <b><span class="gs-num">100</span>%</b><span class="gs-lbl">Garantía</span>
+      </div>
       <div>
         <p class="eyebrow">Garantía de mejora · Primera sesión</p>
         <h3>Si no notas el cambio, te devolvemos el dinero.</h3>
@@ -1604,6 +1638,24 @@
         c.addEventListener('mouseleave',function(){ c.style.transform=''; });
       }
     });
+
+
+    // 12 · Sello de garantía: se estampa, cuenta de 0 a 100 y late (se repite al volver)
+    (function(){
+      var g=document.querySelector('.gseal'); if(!g) return; var n=g.querySelector('.gs-num'), raf=0;
+      new IntersectionObserver(function(es){
+        var e=es[0];
+        if(e.isIntersecting){
+          if(g.classList.contains('go')) return;
+          g.classList.add('go'); var t0=null;
+          function st(ts){ if(!t0) t0=ts+250; var p=Math.max(0,Math.min(1,(ts-t0)/1600)), v=1-Math.pow(1-p,3);
+            n.textContent=Math.round(v*100); if(p<1) raf=requestAnimationFrame(st); else g.classList.add('done'); }
+          n.textContent='0'; raf=requestAnimationFrame(st);
+        } else if(e.boundingClientRect.top>innerHeight || e.boundingClientRect.bottom<0){
+          cancelAnimationFrame(raf); g.classList.remove('go','done'); n.textContent='100';
+        }
+      },{threshold:.5}).observe(g);
+    })();
 
     // 10 · El dolor: la escala sube mientras lees y baja cuando llega el cambio
     (function(){
