@@ -914,6 +914,19 @@
   @keyframes gsGlow{0%,100%{text-shadow:0 0 0 rgba(240,217,166,0)}50%{text-shadow:0 0 22px rgba(240,217,166,.55)}}
   .guarantee h3{font-size:clamp(1.9rem,3.2vw,2.8rem)}
   @media(max-width:720px){.gseal{width:180px;height:180px}.gseal b{font-size:3.2rem}}
+
+  /* La Familia: las cuatro generaciones con cara */
+  .gen{padding:0 8px}
+  .gph{position:relative;aspect-ratio:4/5;width:100%;max-width:118px;margin:0 auto 12px;overflow:hidden;background:#111a2f;border:1px solid rgba(201,169,107,.35)}
+  .gph picture,.gph img{display:block;width:100%;height:100%;object-fit:cover}
+  .gph-mem{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#1c2a4d,#0f1730)}
+  .gph-mem svg{width:62%;height:auto;opacity:.85}
+  .motion .gens.stagger>.gen .gph img{transform:scale(1.18);filter:grayscale(1) brightness(.8);transition:transform 1.4s var(--out),filter 1.4s ease;transition-delay:calc(var(--i,0)*180ms + 200ms)}
+  .motion .gens.stagger.in>.gen .gph img{transform:none;filter:none}
+  .motion .gens.stagger>.gen .gph-mem svg{transform:scale(.6) rotate(-40deg);opacity:0;transition:transform 1.2s var(--out) .2s,opacity 1s .2s}
+  .motion .gens.stagger.in>.gen .gph-mem svg{transform:none;opacity:.85}
+  .gen:hover .gph{border-color:var(--gold)}
+  @media(max-width:520px){.gen{padding:0 4px}.gph{margin-bottom:8px}}
   @media(prefers-reduced-motion:reduce){
     .mq-track{animation:none}
     header.hide{transform:none}
@@ -1159,10 +1172,10 @@
       <p>Hoy ese cuidado lleva un nombre, SANZ, y una misión: llevarlo a cada hogar.</p>
       <blockquote>Cuando abres tu puerta, no recibes a un desconocido. Recibes una herencia.</blockquote>
       <div class="gens">
-        <div class="gen"><b>I</b><span>La bisabuela</span></div>
-        <div class="gen"><b>II</b><span>El abuelo</span></div>
-        <div class="gen"><b>III</b><span>El padre</span></div>
-        <div class="gen"><b>IV</b><span>Hoy</span></div>
+        <div class="gen"><div class="gph gph-mem" aria-hidden="true"><svg viewBox="0 0 562 562"><use href="#sanz-struct" fill="#c9a96b"/><use href="#sanz-flows" fill="#dcc391"/></svg></div><b>I</b><span>La bisabuela</span></div>
+        <div class="gen"><div class="gph"><picture><source srcset="img/abuelo.webp" type="image/webp"><img src="img/abuelo.jpg" alt="El abuelo, segunda generación de la familia Sanz" width="448" height="560" loading="lazy" decoding="async"></picture></div><b>II</b><span>El abuelo</span></div>
+        <div class="gen"><div class="gph"><picture><source srcset="img/padre.webp" type="image/webp"><img src="img/padre.jpg" alt="El padre, tercera generación de la familia Sanz" width="448" height="560" loading="lazy" decoding="async"></picture></div><b>III</b><span>El padre</span></div>
+        <div class="gen"><div class="gph"><picture><source srcset="img/alex-gen.webp" type="image/webp"><img src="img/alex-gen.jpg" alt="Alex Sanz, cuarta generación" width="448" height="560" loading="lazy" decoding="async"></picture></div><b>IV</b><span>Hoy</span></div>
       </div>
     </div>
     <div class="reveal">
