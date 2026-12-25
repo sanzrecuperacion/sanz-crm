@@ -877,19 +877,19 @@
   .o-burst{fill:none;stroke:#e6c98c;stroke-width:2;opacity:0;transform-origin:200px 200px}
   .o-beat{transform-origin:200px 200px}
   .chosen{transform-box:view-box}
-  .motion .circle :is(.inner.in,.orbit.in) .chosen{animation:chosenIn 9s cubic-bezier(.65,0,.35,1) 1.6s infinite}
-  .motion .circle :is(.inner.in,.orbit.in) .o-halo{animation:haloOn 9s ease-out 1.6s infinite}
-  .motion .circle :is(.inner.in,.orbit.in) .o-burst{animation:burst 9s ease-out 1.6s infinite}
-  .motion .circle :is(.inner.in,.orbit.in) .o-beat{animation:beat 9s ease-in-out 1.6s infinite}
+  .motion .circle :is(.inner.in,.orbit.in) .chosen{animation:chosenIn 7s cubic-bezier(.65,0,.35,1) .4s infinite}
+  .motion .circle :is(.inner.in,.orbit.in) .o-halo{animation:haloOn 7s ease-out .4s infinite}
+  .motion .circle :is(.inner.in,.orbit.in) .o-burst{animation:burst 7s ease-out .4s infinite}
+  .motion .circle :is(.inner.in,.orbit.in) .o-beat{animation:beat 7s ease-in-out .4s infinite}
   @keyframes chosenIn{
-    0%,14%{transform:translateY(0) scale(1);opacity:1}
-    44%{transform:translateY(118px) scale(.9);opacity:1}
-    52%{transform:translateY(150px) scale(.35);opacity:0}
-    88%{transform:translateY(0) scale(.6);opacity:0}
+    0%,5%{transform:translateY(0) scale(1);opacity:1}
+    36%{transform:translateY(118px) scale(.9);opacity:1}
+    44%{transform:translateY(150px) scale(.35);opacity:0}
+    84%{transform:translateY(0) scale(.6);opacity:0}
     100%{transform:translateY(0) scale(1);opacity:1}}
-  @keyframes haloOn{0%,46%{opacity:0;transform:scale(.6)}54%{opacity:1;transform:scale(1)}64%{opacity:.55;transform:scale(.92)}72%{opacity:.9;transform:scale(1.02)}88%,100%{opacity:0;transform:scale(.7)}}
-  @keyframes burst{0%,50%{opacity:0;transform:scale(1)}52%{opacity:.9;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.9)}}
-  @keyframes beat{0%,50%{transform:scale(1)}55%{transform:scale(1.1)}61%{transform:scale(.98)}67%{transform:scale(1.07)}75%,100%{transform:scale(1)}}
+  @keyframes haloOn{0%,38%{opacity:0;transform:scale(.6)}46%{opacity:1;transform:scale(1)}56%{opacity:.55;transform:scale(.92)}64%{opacity:.9;transform:scale(1.02)}82%,100%{opacity:0;transform:scale(.7)}}
+  @keyframes burst{0%,42%{opacity:0;transform:scale(1)}44%{opacity:.9;transform:scale(1)}62%,100%{opacity:0;transform:scale(1.9)}}
+  @keyframes beat{0%,42%{transform:scale(1)}47%{transform:scale(1.1)}53%{transform:scale(.98)}59%{transform:scale(1.07)}67%,100%{transform:scale(1)}}
 
   /* Garantía: sello grande que se estampa, cuenta hasta 100 y gira */
   .guarantee{position:relative;overflow:hidden;border-color:rgba(201,169,107,.45)}
