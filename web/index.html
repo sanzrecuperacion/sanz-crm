@@ -700,7 +700,7 @@
   /* Transiciones: la sección nueva sube por encima con borde curvo; la anterior se queda atrás */
   #como,#preguntas{background:var(--ink)}
   .sx{position:relative}
-  .sx-cap{position:absolute;left:0;right:0;top:1px;height:var(--cap,0px);transform:translateY(-100%);background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0;pointer-events:none;z-index:1}
+  .sx-cap{position:absolute;left:0;right:0;top:2px;height:var(--cap,0px);transform:translateY(-100%);background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0;pointer-events:none;z-index:1}
   @media(max-width:720px){
     .techs{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;text-align:left}
     .techs li{white-space:normal;font-size:1.05rem;padding:10px 0;border-top:1px solid rgba(15,23,48,.15)!important}
@@ -1440,6 +1440,8 @@
 
   // Medición en bloque: todas las posiciones se leen una vez por fotograma, antes de mover nada.
   // Así el navegador no recalcula la página varias veces en cada fotograma de scroll.
+  // En móvil/tablet el scroll lo mueve el sistema por su cuenta: los efectos que desplazan texto con JS van un fotograma por detrás y tiemblan. Ahí se omiten.
+  var TOUCH=matchMedia('(hover: none), (pointer: coarse)').matches;
   var RC=new Map(), RW=[], rcPend=false;
   function R(el){ var r=RC.get(el); if(!r){ r=el.getBoundingClientRect(); RC.set(el,r); } return r; }
   function rcMeasure(){ rcPend=false; RC.clear(); for(var i=0;i<RW.length;i++) R(RW[i]); }
@@ -1559,10 +1561,11 @@
       ticking=false;
       var y=scrollY, vh=innerHeight, max=document.documentElement.scrollHeight-vh;
       prog.style.transform='scaleX('+(max>0?y/max:0)+')';
-      if(!document.body.classList.contains('menu-open')) hd.classList.toggle('hide', y>lastY && y>vh*.9);
-      lastY=y;
-      if(heroC && y<vh*1.2){ heroC.style.transform='translate3d(0,'+(y*.32).toFixed(1)+'px,0)'; heroC.style.opacity=Math.max(0,1-y/(vh*.75)).toFixed(3); }
-      if(portrait){ var r=R(portrait.parentNode); if(r.bottom>0 && r.top<vh){ var p=(r.top+r.height/2-vh/2)/vh; portrait.style.setProperty('--py',(p*-14).toFixed(1)+'px'); } }
+      // La cabecera solo se esconde o aparece con un gesto claro, no con el rebote al parar
+      var dy=y-lastY;
+      if(Math.abs(dy)>12 || y<vh*.9){ if(!document.body.classList.contains('menu-open')) hd.classList.toggle('hide', dy>0 && y>vh*.9); lastY=y; }
+      if(heroC && y<vh*1.2){ if(!TOUCH) heroC.style.transform='translate3d(0,'+(y*.32).toFixed(1)+'px,0)'; heroC.style.opacity=Math.max(0,1-y/(vh*.75)).toFixed(3); }
+      if(portrait && !TOUCH){ var r=R(portrait.parentNode); if(r.bottom>0 && r.top<vh){ var p=(r.top+r.height/2-vh/2)/vh; portrait.style.setProperty('--py',(p*-14).toFixed(1)+'px'); } }
       scrubs.forEach(function(s){
         var r=R(s.el), p=(vh*.88-r.top)/(vh*.45), n=Math.round(Math.max(0,Math.min(1,p))*s.ws.length);
         s.ws.forEach(function(w,k){ w.classList.toggle('on',k<n); });
@@ -1657,7 +1660,7 @@
         }
         if(kind==='door'){ var dv=document.createElement('div'); dv.className='door-veil'; dv.setAttribute('aria-hidden','true'); dv.innerHTML='<i></i><i></i>'; dv.style.setProperty('--pbg',a); s.appendChild(dv); p.door=dv; p.halves=[].slice.call(dv.children); }
         if(kind==='iris'){ var v=document.createElement('div'); v.className='iris-veil'; v.setAttribute('aria-hidden','true'); s.appendChild(v); p.veil=v; p.pbg=a; }
-        if(kind!=='card'){
+        if(kind!=='card' && !TOUCH){
           var lag=prev.classList.contains('hero')?null:prev.querySelector(':scope > .wrap, :scope > ul.wrap');
           if(lag){ lag.classList.add('sx-lag'); p.lag=lag; }
         }
@@ -1787,8 +1790,17 @@
 
   // Aparición de secciones
   if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in')}else if(document.documentElement.classList.contains('motion')){e.target.classList.remove('in')}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
-    document.querySelectorAll('.reveal,.stagger,.split').forEach(function(el){io.observe(el)});
+    // Entra al asomar por abajo. Se reinicia solo cuando ya está bien lejos (por abajo al subir, o 200px por encima de la pantalla),
+    // para que lo que queda pegado al borde superior no se apague y encienda sin parar.
+    var RV=document.querySelectorAll('.reveal,.stagger,.split'), motionOn=document.documentElement.classList.contains('motion');
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting) e.target.classList.add('in');
+      else if(motionOn && e.boundingClientRect.top>0) e.target.classList.remove('in');
+    })},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    var ioTop=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting && motionOn && e.boundingClientRect.bottom<0) e.target.classList.remove('in');
+    })},{rootMargin:'200px 0px 0px 0px'});
+    RV.forEach(function(el){io.observe(el); ioTop.observe(el)});
   } else document.querySelectorAll('.reveal,.stagger,.split').forEach(function(el){el.classList.add('in')});
 
 
