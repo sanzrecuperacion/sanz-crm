@@ -1,5 +1,5 @@
 // Enlaces cortos de calendario para los mensajes de cita.
-//   /g/AAMMDDHHMM[-min]?l=lugar&p=telefono (todo opcional)  -> abre Google Calendar con la cita rellenada
+//   /g/AAMMDDHHMM[-min][d]?l=enlace&p=telefono (d = a domicilio; todo opcional; nunca direcciones)  -> abre Google Calendar con la cita rellenada
 //   /a/AAMMDDHHMM[-min]?...                             -> archivo .ics (en iPhone: "Añadir al calendario")
 // La hora va en hora de España; aquí se pasa a UTC. También acepta el formato largo antiguo (s/e en UTC, t, l, d).
 const NEGOCIO = 'SANZ Recuperación Muscular';
@@ -18,12 +18,12 @@ function madridUTC(y, mo, d, h, mi) {
 }
 
 function leer(q) {
-  const c = clip(q.c, 20).match(/^(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(?:-(\d{1,3}))?$/);
+  const c = clip(q.c, 20).match(/^(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(?:-(\d{1,3}))?(d)?$/);
   if (c) {
     const ini = madridUTC(2000 + +c[1], +c[2], +c[3], +c[4], +c[5]);
     const dur = Math.min(+(c[6] || 60) || 60, 600);
     const serv = clip(q.s, 80), tel = q.p === '0' ? '' : (clip(q.p, 20) || TEL_EMPRESA);
-    return { s: stamp(ini), e: stamp(ini + dur * 60000), t: (serv ? serv + ' · ' : 'Cita · ') + NEGOCIO, l: clip(q.l, 200), d: 'Cita en ' + NEGOCIO + (tel ? '\nTeléfono: ' + tel : '') };
+    return { s: stamp(ini), e: stamp(ini + dur * 60000), t: (serv ? serv + ' · ' : 'Cita · ') + NEGOCIO, l: clip(q.l, 200) || (c[7] ? 'A domicilio' : ''), d: 'Cita' + (c[7] ? ' a domicilio' : '') + ' con ' + NEGOCIO + (tel ? '\nTeléfono: ' + tel : '') };
   }
   const s = clip(q.s, 16), e = clip(q.e, 16);
   if (STAMP.test(s) && STAMP.test(e)) return { s, e, t: clip(q.t, 120) || 'Cita ' + NEGOCIO, l: clip(q.l, 200), d: clip(q.d, 500) };
